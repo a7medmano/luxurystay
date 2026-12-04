@@ -8,6 +8,15 @@ reservations are saved in the browser's localStorage only, and no payment is tak
 
 Live: https://luxurystay-ng.vercel.app/
 
+## Screenshots
+
+Live demo: https://luxurystay-ng.vercel.app/
+
+<p>
+  <img src="docs/screenshots/desktop.webp" alt="luxurystay on desktop" width="68%" />
+  <img src="docs/screenshots/mobile.webp" alt="luxurystay on a phone" width="22%" />
+</p>
+
 ## Stack
 
 - Angular 22.3 (standalone components, signals, built-in control flow), TypeScript 6.0, RxJS 7.8
