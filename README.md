@@ -6,7 +6,7 @@ A hotel booking front end built with Angular. Search real hotels by city, dates 
 the results, open a hotel page with rooms and rates, and reserve a room in a few steps. It has no backend:
 reservations are saved in the browser's localStorage only, and no payment is taken.
 
-Live: https://luxurystay-ahmed.vercel.app/
+Live: https://luxurystay-ng.vercel.app/
 
 ## Stack
 
