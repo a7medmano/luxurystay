@@ -4,6 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HotelService, ROOM_TYPES } from '../core/hotel.service';
 import { Hotel, Booking as B } from '../core/models';
 import { defaultDates } from '../core/search-bar';
+import { formatDay, stayError } from '../core/dates';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -126,8 +127,8 @@ import { defaultDates } from '../core/search-bar';
           <h3>Your stay</h3>
           <p style="font-size:15px;font-weight:700;margin-bottom:2px">{{ hotel()!.name }}</p>
           <p class="small mut" style="margin-bottom:12px">{{ room().name }} · {{ room().beds }}</p>
-          <div class="srow"><span>Check in</span><span>{{ ci() }}</span></div>
-          <div class="srow"><span>Check out</span><span>{{ co() }}</span></div>
+          <div class="srow"><span>Check in</span><span>{{ day(ci()) }}</span></div>
+          <div class="srow"><span>Check out</span><span>{{ day(co()) }}</span></div>
           <div class="srow"><span>Guests / rooms</span><span>{{ adults() }} / {{ rooms() }}</span></div>
           <div class="srow"><span>Rate</span><span>\${{ nightly(roomId()) }} × {{ nights() }} night{{ nights() > 1 ? 's' : '' }} × {{ rooms() }}</span></div>
           <div class="srow"><span>Subtotal</span><span>\${{ sub() }}</span></div>
@@ -174,7 +175,8 @@ export class Booking {
 
   nights = computed(() => this.svc.nights(this.ci(), this.co()));
   room = computed(() => ROOM_TYPES.find(r => r.id === this.roomId()) ?? ROOM_TYPES[0]);
-  dateErr = computed(() => this.nights() < 1 ? 'Check-out must be after check-in.' : this.nights() > 30 ? 'Stays are limited to 30 nights.' : '');
+  dateErr = computed(() => stayError(this.ci(), this.co()));
+  day = formatDay;
   capErr = computed(() => this.room().sleeps * this.rooms() < this.adults()
     ? `${ this.room().name } sleeps ${ this.room().sleeps }. Add a room or pick a larger one.` : '');
   sub = computed(() => this.nightly(this.roomId()) * this.nights() * this.rooms());

@@ -1,14 +1,15 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { DomSanitizer } from '@angular/platform-browser';
 import { toSignal, toObservable } from '@angular/core/rxjs-interop';
 import { switchMap, of, catchError, map } from 'rxjs';
 import { HotelService, ROOM_TYPES } from '../core/hotel.service';
 import { Hotel } from '../core/models';
 import { HotelPhoto } from '../core/hotel-photo';
+import { HotelMap } from '../core/hotel-map';
+import { formatRange, offsetLabel, timeInZone } from '../core/dates';
 
 @Component({
-  imports: [RouterLink, HotelPhoto],
+  imports: [RouterLink, HotelPhoto, HotelMap],
   template: `
   <div class="wrap detail">
     <a class="back" routerLink="/hotels" [queryParams]="back()">
@@ -77,6 +78,7 @@ import { HotelPhoto } from '../core/hotel-photo';
               }
               @if (h.checkin) { <li><span class="k">Check-in</span>{{ h.checkin }}</li> }
               @if (h.checkout) { <li><span class="k">Check-out</span>{{ h.checkout }}</li> }
+              @if (h.tz) { <li><span class="k">Local time</span>{{ localTime() }} · {{ offset() }} · {{ h.tz }}</li> }
               @for (f of amenities(); track f) {
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span class="k">Amenity</span>{{ f }}</li>
               }
@@ -89,7 +91,7 @@ import { HotelPhoto } from '../core/hotel-photo';
           <div class="block" id="rooms">
             <h2>Rooms &amp; rates</h2>
             <p class="mut small" style="margin-bottom:14px">
-              {{ nights() }} night{{ nights() > 1 ? 's' : '' }} · {{ adults() }} guest{{ adults() > 1 ? 's' : '' }} · {{ rooms() }} room{{ rooms() > 1 ? 's' : '' }}.
+              @if (stay()) { {{ stay() }} · }{{ nights() }} night{{ nights() > 1 ? 's' : '' }} · {{ adults() }} guest{{ adults() > 1 ? 's' : '' }} · {{ rooms() }} room{{ rooms() > 1 ? 's' : '' }}.
               Room types and rates are illustrative estimates; the free data source has no live inventory.
             </p>
             <div class="rooms">
@@ -121,7 +123,7 @@ import { HotelPhoto } from '../core/hotel-photo';
           </div>
           <div class="side-card">
             <h3>Location</h3>
-            <iframe class="map" title="Map of {{ h.name }}" [src]="map()"></iframe>
+            <app-hotel-map [lat]="h.lat" [lon]="h.lon" [name]="h.name" />
             <a class="map-link" [href]="'https://www.openstreetmap.org/?mlat=' + h.lat + '&mlon=' + h.lon + '#map=16/' + h.lat + '/' + h.lon" target="_blank" rel="noopener">
               Open larger map
               <svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -135,7 +137,6 @@ import { HotelPhoto } from '../core/hotel-photo';
 export class Detail {
   private route = inject(ActivatedRoute);
   private svc = inject(HotelService);
-  private san = inject(DomSanitizer);
 
   id = toSignal(this.route.paramMap.pipe(map(p => p.get('id')!)), { requireSync: true });
   q = toSignal(this.route.queryParamMap, { requireSync: true });
@@ -163,11 +164,10 @@ export class Detail {
     if (!h) return '';
     return [h.address, h.area, h.city, h.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', ');
   });
-  map = computed(() => {
-    const h = this.hotel()!, d = 0.006;
-    return this.san.bypassSecurityTrustResourceUrl(
-      `https://www.openstreetmap.org/export/embed.html?bbox=${h.lon - d},${h.lat - d},${h.lon + d},${h.lat + d}&layer=mapnik&marker=${h.lat},${h.lon}`);
-  });
+  
+  localTime = computed(() => timeInZone(this.hotel()?.tz));
+  offset = computed(() => offsetLabel(this.hotel()?.tz));
+  stay = computed(() => { const a = this.q().get('in'), b = this.q().get('out'); return a && b ? formatRange(a, b) : ''; });
 
   url(u: string) { return /^https?:/.test(u) ? u : 'https://' + u; }
   bq(room: string) { return { room, city: this.q().get('city'), in: this.q().get('in'), out: this.q().get('out'), adults: this.adults(), rooms: this.rooms() }; }

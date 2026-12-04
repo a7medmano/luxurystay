@@ -13,15 +13,23 @@ Live: https://luxurystay-ahmed.vercel.app/
 - Angular 22.3 (standalone components, signals, built-in control flow), TypeScript 6.0, RxJS 7.8
 - `HttpClient` with a functional interceptor that drives the loading bar
 - Hash routing (`withHashLocation`), so the build runs from any static host or subfolder
-- Plain SCSS, no UI library. Fonts: Bricolage Grotesque and Archivo from Google Fonts
+- **PrimeNG 21** (Aura theme, dark): date pickers in the search bar, toast notifications, tags
+- **FullCalendar 6**: month calendar of saved reservations on the My trips page
+- **Leaflet**: interactive hotel map (OpenStreetMap tiles) on the hotel page
+- **Angular CDK**: Dialog (focus trap, Escape to close) for the cancel confirmation, `LiveAnnouncer` for screen-reader result counts
+- **Storybook 11**: stories for the hotel card, trip calendar and confirm dialog
+- **Date and time handling** in `core/dates.ts`: stay dates are plain calendar days, nights are counted in UTC so DST never changes them, ranges use `Intl.DateTimeFormat.formatRange`, relative text uses `Intl.RelativeTimeFormat`, and the hotel page shows the hotel's local time and UTC offset from its IANA time zone
+- Plain SCSS for the design system, fonts Bricolage Grotesque and Archivo from Google Fonts
 - No backend, no API keys, no environment variables
-- Built and tested with Node 20+ and npm 10+
+- Node 20+ and npm 10+. `.npmrc` sets `legacy-peer-deps` because PrimeNG 21 declares Angular 21 as its peer; it runs on Angular 22 here. (PrimeNG 22 shows a licence banner without a key, so 21, which is MIT, is used.)
 
 ## Run locally
 
 ```bash
 npm install
 npm start        # http://localhost:4200
+npm test         # unit tests (Vitest through the Angular test builder)
+npm run storybook   # component stories on http://localhost:6006
 ```
 
 ## Build
@@ -38,13 +46,23 @@ Any static host works. Upload the contents of `dist/luxurystay/browser` so `inde
 On Vercel: framework preset Angular (or Other), output directory `dist/luxurystay/browser`.
 This folder is not a git repository and has no `.vercel` link, so nothing deploys automatically.
 
+## Tests
+
+20 unit tests (Vitest, run with `npm test`): date maths across DST and leap days, stay validation, time zone offsets,
+the search bar (seeding, check-out follows check-in, past dates and empty city rejected, ISO query params), and the
+booking storage in `HotelService`. There is no automated end-to-end suite in the repo; the search, hotel page, booking,
+calendar and cancel flow was driven in headless Chrome by hand-written scripts during development and is not included.
+
 ## Folder structure
 
 ```
 src/app/
   app.ts, app.html     shell: header, footer, mobile menu, loading bar
   app.routes.ts        routes: /, /hotels, /hotel/:id, /book/:id, /trips
-  core/                models, hotel.service (API calls), photo.service, search bar, hotel card, loading interceptor
+  core/                models, hotel.service (API calls), dates (date/time helpers), photo.service, search bar (PrimeNG),
+                       hotel card, hotel map (Leaflet), trip calendar (FullCalendar), confirm dialog (CDK), loading interceptor
+  core/*.stories.ts    Storybook stories
+  core/*.spec.ts       unit tests
   pages/               home, results, detail, booking, trips
 src/styles.scss        design tokens and all styles
 public/img/            hero, city, hotel and fallback photos, plus manifest.json
@@ -58,7 +76,7 @@ public/img/            hero, city, hotel and fallback photos, plus manifest.json
 - Hotel details (stars, website, phone, amenities): Nominatim (nominatim.openstreetmap.org)
 - City geocoding: Open-Meteo geocoding API
 - Hotel descriptions: Wikipedia summary API, when the OSM entry links a Wikipedia page
-- Map: OpenStreetMap embed
+- Map: Leaflet with OpenStreetMap tiles
 - Photos for hotels without a bundled one: live Wikimedia Commons lookup, cached in localStorage
 - Bundled photos: 16 hotels have a freely licensed Wikimedia Commons photo of that exact hotel, with author and licence credited on the image
 - Hero and city photos: Wikimedia Commons, credited on the home page

@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, of, shareReplay, catchError, tap, switchMap } from 'rxjs';
 import { Hotel, RoomType, Booking } from './models';
+import { nightsBetween } from './dates';
 
 const NOM = 'https://nominatim.openstreetmap.org';
 const PHOTON = 'https://photon.komoot.io/api/';
@@ -72,7 +73,7 @@ export class HotelService {
               return (r.features as any[]).filter(f => f.properties.name).map(f => this.build(f.properties.osm_type + f.properties.osm_id, f.properties.name, f.properties, f.geometry.coordinates[1], f.geometry.coordinates[0]))
                 .filter(h => !seen.has(h.id) && seen.add(h.id));
             }),
-            switchMap(hs => this.enrich(hs)), tap(hs => this.remember(hs)));
+            switchMap(hs => this.enrich(hs)), map(hs => hs.map(h => ({ ...h, tz: c.timezone as string | undefined }))), tap(hs => this.remember(hs)));
         })));
   }
 
@@ -98,7 +99,7 @@ export class HotelService {
         catchError(() => of(null))));
   }
 
-  nights(a: string, b: string) { return Math.max(0, Math.round((+new Date(b) - +new Date(a)) / 86400000)); }
+  nights(a: string, b: string) { return nightsBetween(a, b); }
 
   // Bookings are stored in this browser only (no backend).
   bookings(): Booking[] { try { return JSON.parse(localStorage.getItem('ls_bookings') || '[]'); } catch { return []; } }

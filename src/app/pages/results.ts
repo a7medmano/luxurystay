@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, inject, signal, computed, effect } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { toSignal, toObservable } from '@angular/core/rxjs-interop';
@@ -7,6 +7,8 @@ import { HotelService } from '../core/hotel.service';
 import { Hotel } from '../core/models';
 import { SearchBar } from '../core/search-bar';
 import { HotelCard } from '../core/hotel-card';
+import { LiveAnnouncer } from '@angular/cdk/a11y';
+import { formatRange } from '../core/dates';
 import { Reveal } from '../core/reveal';
 
 @Component({
@@ -139,9 +141,14 @@ export class Results {
   datesLabel = computed(() => {
     const a = this.p().get('in'), b = this.p().get('out');
     if (!a || !b) return '';
-    const f = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    return `${f(a)} → ${f(b)}`;
+    return formatRange(a, b);
   });
+
+  private live = inject(LiveAnnouncer);
+  constructor() {
+    // Screen readers hear how many hotels match after each filter change.
+    effect(() => { if (!this.loading() && !this.err()) this.live.announce(`${this.shown().length} hotel${this.shown().length === 1 ? '' : 's'} found in ${this.city()}`, 'polite'); });
+  }
 
   loading = signal(true);
   err = signal('');

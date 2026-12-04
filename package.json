@@ -6,25 +6,44 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "storybook": "ng run luxurystay:storybook",
+    "build-storybook": "ng run luxurystay:build-storybook"
   },
   "private": true,
   "packageManager": "npm@10.9.9",
   "dependencies": {
+    "@angular/cdk": "^22.3.2",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@primeuix/themes": "^2.0.3",
+    "leaflet": "^1.9.4",
+    "primeicons": "^8.1.0",
+    "primeng": "^21.1.10",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-devkit/build-angular": "^22.3.0",
+    "@angular/animations": "^22.3.2",
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@angular/platform-browser-dynamic": "^22.3.2",
+    "@storybook/angular": "^11.0.2",
+    "@types/leaflet": "^1.9.23",
+    "jsdom": "^31.0.1",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2"
+    "storybook": "^11.0.2",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.2",
+    "zone.js": "^0.16.3"
   }
 }

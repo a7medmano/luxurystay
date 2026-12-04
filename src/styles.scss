@@ -1,3 +1,5 @@
+@import "@angular/cdk/overlay-prebuilt.css";
+@import "@angular/cdk/a11y-prebuilt.css";
 /* LuxuryStay — design system
    Same visual family as the portfolio build: black base, violet accent,
    Bricolage Grotesque display type, pill buttons, 1px hairline cards. */
@@ -910,3 +912,27 @@ small.err, .field-err {
   .dgrid { grid-template-columns: 1fr 320px; gap: 32px; }
   .dhero { height: 420px; }
 }
+
+/* ---- Leaflet pin ---- */
+.ls-pin span { display: block; width: 26px; height: 26px; background: var(--acc); border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
+.leaflet-container { font-family: var(--font); }
+
+/* ---- PrimeNG date pickers sit inside the existing search fields ---- */
+.search .f .p-datepicker { width: 100%; }
+.search .f .p-datepicker-input, .f .p-inputtext { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; color: var(--fg); font: inherit; font-weight: 600; width: 100%; }
+.p-datepicker-panel { font-family: var(--font); }
+
+/* ---- FullCalendar, themed to match ---- */
+.trip-cal { margin-bottom: 26px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); --fc-border-color: var(--line2); --fc-page-bg-color: transparent; --fc-neutral-bg-color: #111116; --fc-today-bg-color: rgba(139, 92, 246, .12); --fc-event-bg-color: var(--acc-d); --fc-event-border-color: var(--acc-d); --fc-button-bg-color: #17171f; --fc-button-border-color: var(--line); --fc-button-hover-bg-color: #20202b; --fc-button-hover-border-color: var(--line); --fc-button-active-bg-color: var(--acc-d); --fc-button-active-border-color: var(--acc-d); }
+.trip-cal .fc-toolbar-title { font-size: 1.05rem; font-weight: 700; }
+.trip-cal .fc-event { cursor: pointer; font-size: 12px; padding: 1px 4px; }
+.trip-cal a { color: inherit; }
+.trip.hl { outline: 2px solid var(--acc); outline-offset: 3px; transition: outline-color .3s; }
+
+/* ---- CDK dialog ---- */
+.dlg-backdrop { background: rgba(0, 0, 0, .65); }
+.dlg { width: min(420px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card2); box-shadow: var(--shadow); }
+.dlg h2 { font-size: 1.2rem; margin: 0 0 8px; }
+.dlg p { color: var(--mut); font-size: .92rem; line-height: 1.5; margin: 0 0 18px; }
+.dlg-acts { display: flex; gap: 10px; justify-content: flex-end; }
+.trip .p-tag { background: rgba(139, 92, 246, .16); color: var(--acc2); font-weight: 600; border-radius: var(--pill); }
