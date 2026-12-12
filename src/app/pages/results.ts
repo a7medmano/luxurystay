@@ -9,7 +9,6 @@ import { SearchBar } from '../core/search-bar';
 import { HotelCard } from '../core/hotel-card';
 import { LiveAnnouncer } from '@angular/cdk/a11y';
 import { formatRange } from '../core/dates';
-import { Reveal } from '../core/reveal';
 
 @Component({
   imports: [SearchBar, HotelCard, FormsModule, RouterLink],
