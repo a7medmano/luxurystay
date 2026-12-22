@@ -3,7 +3,7 @@
 Built: 2026
 
 A hotel booking app: search hotels by city, dates and guests, filter and sort the results, open a hotel page
-with rooms and rates, and reserve a room in a few steps.
+with rooms, rates and a month-by-month availability calendar, and reserve a room in a few steps.
 
 The catalogue, rates, availability and reservations all come from a real ASP.NET Core API backed by PostgreSQL,
 so the app works the same on any device and "My trips" survives a cleared browser.
@@ -35,7 +35,7 @@ Base URL `https://luxurystay-api-tmb8.onrender.com/api`. Interactive docs at `/s
 | --- | --- | --- |
 | `GET` | `/health` | Service and database status, plus the seeded hotel count |
 | `GET` | `/cities` | Cities with a hotel count, for the search bar and the destinations grid |
-| `GET` | `/hotels` | Search: `city`, `q`, `minStars`, `type`, `amenities` (repeatable), `minPrice`, `maxPrice`, `checkIn`, `checkOut`, `adults`, `rooms`, `sort`, `page`, `pageSize` |
+| `GET` | `/hotels` | Search (each result carries `roomsAvailable` and `roomTypesAvailable` for the dates): `city`, `q`, `minStars`, `type`, `amenities` (repeatable), `minPrice`, `maxPrice`, `checkIn`, `checkOut`, `adults`, `rooms`, `sort`, `page`, `pageSize` |
 | `GET` | `/hotels/{id}` | One hotel with photos, amenities and its room types |
 | `GET` | `/hotels/{id}/rooms` | Room types with the nightly rate for a stay (`checkIn`, `checkOut`) |
 | `GET` | `/hotels/{id}/availability` | Rooms left for one night (`date`) or each night of a range (`checkIn`, `checkOut`) |
@@ -66,6 +66,10 @@ Errors follow RFC 9457 (`application/problem+json`) with `type`, `title`, `statu
 404; a room that is no longer available is 409.
 
 ## Data
+
+The app reads availability live: search cards show how many room types are bookable for the chosen dates, the
+hotel page lists rooms left on each night of the stay and a calendar of rooms left per night for the next
+months, and a room that is sold out says which night it frees up on.
 
 `api/LuxuryStay.Api/Data/seed-hotels.json` is an embedded resource with 48 properties across eight cities
 (Bangkok, Cairo, Dubai, Istanbul, London, New York, Paris, Rome). Each hotel has its address and coordinates
