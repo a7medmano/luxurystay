@@ -9,6 +9,10 @@ import { describeError } from '../core/api';
 import { defaultDates } from '../core/search-bar';
 import { formatDay, stayError } from '../core/dates';
 
+const FALLBACK_ROOM: RoomType = {
+  id: 'std', name: 'Standard Room', beds: '1 queen bed', size: 24, sleeps: 2, mult: 1, perks: [], refundable: true,
+};
+
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
   template: `
@@ -146,10 +150,6 @@ import { formatDay, stayError } from '../core/dates';
     }
   </div>`,
 })
-const FALLBACK_ROOM: RoomType = {
-  id: 'std', name: 'Standard Room', beds: '1 queen bed', size: 24, sleeps: 2, mult: 1, perks: [], refundable: true,
-};
-
 export class Booking {
   private route = inject(ActivatedRoute);
   private svc = inject(HotelService);

@@ -48,3 +48,7 @@ storybook-static
 api/**/bin/
 api/**/obj/
 *.user
+
+# Vercel CLI
+.vercel
+.env*

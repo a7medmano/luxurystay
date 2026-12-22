@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, retry, throwError, timeout } from 'rxjs';
-import { Booking, Hotel, Photo, RoomOffer, SearchParams } from './models';
+import { Booking, Hotel, Photo, RoomOffer } from './models';
 
 /** Where the API lives. The deployed app talks to the Render service; a dev server proxies /api. */
 const DEPLOYED_API = 'https://luxurystay-api-tmb8.onrender.com/api';
@@ -108,7 +108,11 @@ export class Api {
     );
   }
 
-  search(q: SearchParams & { q?: string; minStars?: number; type?: string; amenities?: string; minPrice?: number; maxPrice?: number; sort?: string; pageSize?: number }): Observable<Hotel[]> {
+  search(q: {
+    city: string; checkIn?: string; checkOut?: string; adults?: number; rooms?: number;
+    q?: string; minStars?: number; type?: string; amenities?: string;
+    minPrice?: number; maxPrice?: number; sort?: string; pageSize?: number;
+  }): Observable<Hotel[]> {
     return this.get<Paged<HotelDto>>('/hotels', {
       city: q.city, checkIn: q.checkIn, checkOut: q.checkOut, adults: q.adults, rooms: q.rooms,
       q: q.q, minStars: q.minStars, type: q.type, amenities: q.amenities,

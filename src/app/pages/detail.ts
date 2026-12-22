@@ -141,12 +141,12 @@ export class Detail {
   id = toSignal(this.route.paramMap.pipe(map(p => p.get('id')!)), { requireSync: true });
   q = toSignal(this.route.queryParamMap, { requireSync: true });
   err = signal('');
-  private stay = computed(() => {
+  private stayQuery = computed(() => {
     const a = this.q().get('in'), b = this.q().get('out');
     return a && b ? { checkIn: a, checkOut: b, rooms: this.rooms() } : { rooms: this.rooms() };
   });
   hotel = toSignal(
-    toObservable(this.id).pipe(switchMap(id => this.svc.get(id, this.stay()).pipe(catchError(() => {
+    toObservable(this.id).pipe(switchMap(id => this.svc.get(id, this.stayQuery()).pipe(catchError(() => {
       this.err.set('Could not load this hotel. It may not be listed any more.');
       return of(null as Hotel | null);
     })))),
@@ -155,7 +155,7 @@ export class Detail {
   /** Room types with the rate the API quotes for this stay, limited to what the party fits in. */
   rooms_ = toSignal(
     toObservable(this.hotel).pipe(switchMap(h => h
-      ? this.svc.rooms(h.id, this.stay()).pipe(
+      ? this.svc.rooms(h.id, this.stayQuery()).pipe(
           map(list => list.filter(r => r.sleeps * this.rooms() >= this.adults())),
           catchError(() => of([] as RoomOffer[])))
       : of([] as RoomOffer[]))),
