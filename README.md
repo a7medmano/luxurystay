@@ -9,8 +9,6 @@ The catalogue, rates, availability and reservations all come from a real ASP.NET
 so the app works the same on any device and "My trips" survives a cleared browser.
 
 - App: https://luxurystay-ng.vercel.app/
-- API: https://luxurystay-api-tmb8.onrender.com/api
-- API docs (Swagger): https://luxurystay-api-tmb8.onrender.com/swagger
 
 The API runs on a free Render instance, so the first request after a quiet spell can take ~30 seconds to wake.
 
@@ -29,7 +27,7 @@ api/Dockerfile          Container image used by Render
 
 ## API
 
-Base URL `https://luxurystay-api-tmb8.onrender.com/api`. Interactive docs at `/swagger`.
+The routes below are relative to the API base path used by the app.
 
 | Method | Path | What it does |
 | --- | --- | --- |
@@ -45,20 +43,23 @@ Base URL `https://luxurystay-api-tmb8.onrender.com/api`. Interactive docs at `/s
 | `POST` | `/bookings/{reference}/cancel` | Cancel a reservation |
 | `DELETE` | `/bookings/{reference}` | Same as cancel |
 
+Set `API_BASE_URL` to the API base path for your local or configured environment, and `GUEST_TOKEN` to a unique guest identifier before running these examples.
+
 Search example:
 
 ```bash
-curl "https://luxurystay-api-tmb8.onrender.com/api/hotels?city=Dubai&checkIn=2027-01-05&checkOut=2027-01-08&adults=2&rooms=1&minStars=5&sort=price"
+curl "${API_BASE_URL}/hotels?city=Dubai&checkIn=2027-01-05&checkOut=2027-01-08&adults=2&rooms=1&minStars=5&sort=price"
 ```
 
 Reserve example (the guest token is any id the browser generates once and keeps in `localStorage`; it is how a
 guest sees their own bookings without an account):
 
 ```bash
-curl -X POST https://luxurystay-api-tmb8.onrender.com/api/bookings \
+export GUEST_TOKEN="replace-with-a-unique-guest-id"
+curl -X POST "${API_BASE_URL}/bookings" \
   -H 'Content-Type: application/json' \
-  -H 'X-Guest-Token: demo-guest-token' \
-  -d '{"hotelId":"h-tel-raphael-n926929568","roomType":"dlx","checkIn":"2027-01-05","checkOut":"2027-01-08","adults":2,"rooms":1,"guestName":"Ahmed Sobhi","guestEmail":"ahmed@example.com","guestPhone":"+201000000000"}'
+  -H "X-Guest-Token: ${GUEST_TOKEN}" \
+  -d '{"hotelId":"h-tel-raphael-n926929568","roomType":"dlx","checkIn":"2027-01-05","checkOut":"2027-01-08","adults":2,"rooms":1,"guestName":"Test Guest","guestEmail":"guest@example.com","guestPhone":"+1-202-555-0142"}'
 ```
 
 Errors follow RFC 9457 (`application/problem+json`) with `type`, `title`, `status`, `detail`, `instance` and a
@@ -94,7 +95,7 @@ other apps:
 Requirements: .NET 11 SDK, Node 20+ and a PostgreSQL 14+ database.
 
 ```bash
-# API on http://localhost:5080 (Swagger at /swagger)
+# API on localhost:5080
 cd api/LuxuryStay.Api
 export ConnectionStrings__LuxuryStay="Host=localhost;Port=5432;Database=luxurystay;Username=postgres;Password=postgres"
 dotnet run
@@ -113,12 +114,12 @@ npm start
   `CORS_ORIGINS=https://luxurystay-ng.vercel.app,http://localhost:4200`. Render sets `PORT`; the app binds to it.
 - **App** – Vercel, static build. `vercel.json` builds `dist/luxurystay/browser` with `@vercel/static-build` and
   serves it with a filesystem fallback. The API base URL is chosen in `src/app/core/api.ts`: `/api` on
-  localhost (dev proxy) and the Render URL everywhere else, unless `window.__LS_API__` overrides it.
+  localhost (dev proxy) and the configured production service elsewhere, unless `window.__LS_API__` overrides it.
 
 ## Stack
 
 - **Angular 22.3** – standalone components, signals, built-in control flow, hash routing (`withHashLocation`)
-- **ASP.NET Core 11** – minimal APIs, EF Core 11, Npgsql, Swashbuckle, RFC 9457 problem details
+- **ASP.NET Core 11** – minimal APIs, EF Core 11, Npgsql, RFC 9457 problem details
 - **PostgreSQL** – hotels, photos, amenities, room types, per-night availability, bookings
 - **Tailwind CSS 4** utilities plus a Sass token layer (`src/styles/_tokens.scss`): colours, radii, type,
   spacing and breakpoints live as Sass variables and are emitted as CSS custom properties; component styles are
