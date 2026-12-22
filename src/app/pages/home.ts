@@ -149,7 +149,7 @@ export class Home {
   load() {
     this.err.set('');
     this.hotels.set([]);
-    this.svc.search('Dubai').subscribe({
+    this.svc.search('Dubai', { checkIn: this.dates.checkIn, checkOut: this.dates.checkOut, adults: 2, rooms: 1 }).subscribe({
       next: hs => {
         const ranked = hs.filter(h => h.stars || h.website);
         this.hotels.set((ranked.length >= 4 ? ranked : hs).slice(0, 4));

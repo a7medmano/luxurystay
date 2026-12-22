@@ -1,8 +1,11 @@
 import { Component, inject, signal, computed } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of, switchMap } from 'rxjs';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HotelService, ROOM_TYPES } from '../core/hotel.service';
-import { Hotel, Booking as B } from '../core/models';
+import { HotelService } from '../core/hotel.service';
+import { Hotel, Booking as B, RoomOffer, RoomType } from '../core/models';
+import { describeError } from '../core/api';
 import { defaultDates } from '../core/search-bar';
 import { formatDay, stayError } from '../core/dates';
 
@@ -36,7 +39,7 @@ import { formatDay, stayError } from '../core/dates';
               <p><b>{{ hotel()!.name }}</b><br><span class="mut small">{{ hotel()!.area && hotel()!.area !== hotel()!.city ? hotel()!.area + ', ' : '' }}{{ hotel()!.city }}</span></p>
               <label for="room">Room
                 <select id="room" (change)="roomId.set($any($event.target).value)">
-                  @for (r of rt; track r.id) { <option [value]="r.id" [selected]="r.id === roomId()">{{ r.name }} · \${{ nightly(r.id) }}/night</option> }
+                  @for (r of rt(); track r.id) { <option [value]="r.id" [selected]="r.id === roomId()">{{ r.name }} · \${{ nightly(r.id) }}/night</option> }
                 </select>
               </label>
               <div class="two">
@@ -143,13 +146,16 @@ import { formatDay, stayError } from '../core/dates';
     }
   </div>`,
 })
+const FALLBACK_ROOM: RoomType = {
+  id: 'std', name: 'Standard Room', beds: '1 queen bed', size: 24, sleeps: 2, mult: 1, perks: [], refundable: true,
+};
+
 export class Booking {
   private route = inject(ActivatedRoute);
   private svc = inject(HotelService);
   private fb = inject(FormBuilder);
 
   labels = ['Room', 'Guest', 'Confirm', 'Done'];
-  rt = ROOM_TYPES;
   min = defaultDates().checkIn;
 
   q = this.route.snapshot.queryParamMap;
@@ -173,8 +179,18 @@ export class Booking {
     notes: [''],
   });
 
+  /** Room types the API lists for this hotel. */
+  rt = computed<RoomType[]>(() => this.hotel()?.roomTypes ?? []);
+
+  /** The rate the API quotes for the chosen dates, so the summary matches the reservation. */
+  private stayQuery = computed(() => ({ checkIn: this.ci(), checkOut: this.co(), adults: this.adults(), rooms: this.rooms() }));
+  offers = toSignal(
+    toObservable(this.stayQuery).pipe(switchMap(q => this.svc.rooms(this.hotelId(), q).pipe(catchError(() => of([] as RoomOffer[]))))),
+    { initialValue: [] as RoomOffer[] },
+  );
+
   nights = computed(() => this.svc.nights(this.ci(), this.co()));
-  room = computed(() => ROOM_TYPES.find(r => r.id === this.roomId()) ?? ROOM_TYPES[0]);
+  room = computed<RoomType>(() => this.rt().find(r => r.id === this.roomId()) ?? this.rt()[0] ?? FALLBACK_ROOM);
   dateErr = computed(() => stayError(this.ci(), this.co()));
   day = formatDay;
   capErr = computed(() => this.room().sleeps * this.rooms() < this.adults()
@@ -184,28 +200,39 @@ export class Booking {
   total = computed(() => this.sub() + this.taxes());
   backQ = () => ({ city: this.q.get('city'), in: this.q.get('in'), out: this.q.get('out'), adults: this.adults(), rooms: this.rooms() });
 
-  nightly(id: string) { return Math.round((this.hotel()?.pricePerNight ?? 0) * (ROOM_TYPES.find(r => r.id === id)?.mult ?? 1)); }
+  nightly(id: string) { return this.offers().find(o => o.id === id)?.nightly ?? Math.round(this.hotel()?.pricePerNight ?? 0); }
   bad(c: 'name' | 'email' | 'phone') { const x = this.f.controls[c]; return x.invalid && (x.touched || x.dirty); }
 
   ngOnInit() {
-    this.svc.get(this.hotelId()).subscribe({
+    this.svc.get(this.hotelId(), { checkIn: this.ci(), checkOut: this.co(), rooms: this.rooms() }).subscribe({
       next: h => this.hotel.set(h),
       error: () => this.err.set('Could not load this hotel. Go back to the results and pick another one.'),
     });
   }
 
+  sending = signal(false);
+
   confirm() {
-    const h = this.hotel()!, v = this.f.getRawValue();
-    const b: B = {
-      ref: 'LS' + Math.random().toString(36).slice(2, 8).toUpperCase(),
-      hotelId: h.id, hotelName: h.name, city: h.city, room: this.room().name,
-      checkIn: this.ci(), checkOut: this.co(), nights: this.nights(),
-      adults: this.adults(), rooms: this.rooms(), total: this.total(),
-      guest: v.name, email: v.email, createdAt: new Date().toISOString(),
-    };
-    this.svc.saveBooking(b);
-    this.done.set(b);
-    this.step.set(4);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const h = this.hotel(), v = this.f.getRawValue();
+    if (!h || this.sending()) return;
+    this.sending.set(true);
+    this.err.set('');
+    this.svc.book({
+      hotelId: h.id, roomType: this.roomId(), checkIn: this.ci(), checkOut: this.co(),
+      adults: this.adults(), rooms: this.rooms(), guestName: v.name, guestEmail: v.email,
+      guestPhone: v.phone, notes: v.notes || undefined,
+    }).subscribe({
+      next: b => {
+        this.sending.set(false);
+        this.done.set(b);
+        this.step.set(4);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+      error: e => {
+        this.sending.set(false);
+        this.err.set(describeError(e));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+    });
   }
 }

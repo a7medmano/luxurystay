@@ -156,11 +156,14 @@ export class Results {
   q = signal(''); maxPrice = signal(500); minStars = signal(0); sel = signal(new Set<string>());
   onlyRated = signal(false); sort = signal('rec'); fopen = signal(false);
 
-  private req = computed(() => ({ city: this.city(), n: this.reload() }));
+  private req = computed(() => ({
+    city: this.city(), checkIn: this.p().get('in') || undefined, checkOut: this.p().get('out') || undefined,
+    adults: this.adults(), rooms: this.rooms(), n: this.reload(),
+  }));
   all = toSignal(
     toObservable(this.req).pipe(
       tap(() => { this.loading.set(true); this.err.set(''); }),
-      switchMap(({ city }) => this.svc.search(city).pipe(catchError(() => {
+      switchMap(({ city, checkIn, checkOut, adults, rooms }) => this.svc.search(city, { checkIn, checkOut, adults, rooms }).pipe(catchError(() => {
         this.err.set('The hotel service did not respond. Please try again.');
         return of([] as Hotel[]);
       }))),

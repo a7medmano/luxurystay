@@ -8,6 +8,7 @@ import { TripCalendar } from '../core/trip-calendar';
 import { ConfirmDialog } from '../core/confirm-dialog';
 import { daysUntil, formatRange, relativeDays } from '../core/dates';
 import { HotelService } from '../core/hotel.service';
+import { describeError } from '../core/api';
 import { Booking } from '../core/models';
 
 @Component({
@@ -17,10 +18,14 @@ import { Booking } from '../core/models';
     <p class="kicker">Saved on this device</p>
     <h1 class="h1" style="margin-bottom:8px">My trips</h1>
     <p class="lede small" style="margin-bottom:26px">
-      Reservations are kept in this browser only. Nothing is sent to the hotels and no payment is taken.
+      Reservations are held by the LuxuryStay API and tied to this browser. Nothing is sent to the hotels and no payment is taken.
     </p>
 
-    @if (list().length) {
+    @if (loading()) {
+      <div class="sk tall"></div>
+    } @else if (err()) {
+      <div class="err"><span>{{ err() }}</span><button class="btn btn-sm" type="button" (click)="load()">Try again</button></div>
+    } @else if (list().length) {
       <app-trip-calendar [bookings]="list()" (picked)="focus($event)" />
       <div class="trips">
         @for (b of list(); track b.ref) {
@@ -53,10 +58,23 @@ export class Trips {
   private svc = inject(HotelService);
   private dialog = inject(Dialog);
   private toast = inject(MessageService);
-  list = signal(this.svc.bookings());
+  list = signal<Booking[]>([]);
+  loading = signal(true);
+  err = signal('');
   hl = signal('');
   daysUntil = daysUntil;
   range = formatRange;
+
+  ngOnInit() { this.load(); }
+
+  load() {
+    this.loading.set(true);
+    this.err.set('');
+    this.svc.bookings().subscribe({
+      next: rows => { this.list.set(rows); this.loading.set(false); },
+      error: e => { this.err.set(describeError(e)); this.loading.set(false); },
+    });
+  }
 
   /** "Starts in 14 days", "In progress", "Past". */
   when(ci: string, co: string) {
@@ -73,13 +91,17 @@ export class Trips {
 
   cancel(b: Booking) {
     this.dialog.open<boolean>(ConfirmDialog, {
-      data: { title: 'Cancel this reservation?', text: `${b.hotelName}, ${formatRange(b.checkIn, b.checkOut)}. It is removed from this browser; nothing is charged or refunded because nothing was booked.`, ok: 'Cancel reservation' },
+      data: { title: 'Cancel this reservation?', text: `${b.hotelName}, ${formatRange(b.checkIn, b.checkOut)}. The rooms are released back to the hotel; nothing is charged or refunded because nothing was paid.`, ok: 'Cancel reservation' },
       panelClass: 'dlg-panel', backdropClass: 'dlg-backdrop',
     }).closed.subscribe(yes => {
       if (!yes) return;
-      this.svc.cancelBooking(b.ref);
-      this.list.set(this.svc.bookings());
-      this.toast.add({ severity: 'success', summary: 'Reservation cancelled', detail: b.hotelName, life: 3500 });
+      this.svc.cancelBooking(b.ref).subscribe({
+        next: () => {
+          this.load();
+          this.toast.add({ severity: 'success', summary: 'Reservation cancelled', detail: b.hotelName, life: 3500 });
+        },
+        error: e => this.toast.add({ severity: 'error', summary: 'Could not cancel', detail: describeError(e), life: 5000 }),
+      });
     });
   }
 }

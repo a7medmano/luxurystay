@@ -1,12 +1,11 @@
-import { Component, ElementRef, computed, effect, inject, input, signal, OnDestroy } from '@angular/core';
-import { Hotel } from './models';
-import { Photo, PhotoService } from './photo.service';
+import { Component, computed, input, signal } from '@angular/core';
+import { Hotel, Photo } from './models';
 
 @Component({
   selector: 'app-hotel-photo',
   template: `
-    @if (shown().src) {
-      <img [src]="shown().src" [alt]="alt()" loading="lazy" decoding="async" (error)="broken.set(true)">
+    @if (shown().url) {
+      <img [src]="shown().url" [alt]="alt()" loading="lazy" decoding="async" (error)="broken.set(true)">
     }
     @if (credit() && shown().credit) {
       <a class="credit" [href]="shown().page" target="_blank" rel="noopener"
@@ -30,38 +29,18 @@ import { Photo, PhotoService } from './photo.service';
     .credit:hover { background: rgba(5, 5, 9, .9); border-color: rgba(139, 92, 246, .6); }
   `],
 })
-export class HotelPhoto implements OnDestroy {
+export class HotelPhoto {
   h = input.required<Hotel>();
   credit = input(true);
   wide = input(false);
 
-  private ps = inject(PhotoService);
-  private el = inject(ElementRef);
-  private real = signal<Photo | null>(null);
-  private visible = signal(false);
-  private io?: IntersectionObserver;
-
   broken = signal(false);
-
   alt = computed(() => this.h().name + (this.shown().real ? '' : ' (illustrative photo)'));
+
+  /** The first photo the API returns for this hotel, with its licence credit. */
   shown = computed<Photo>(() => {
-    if (this.broken()) return { src: '', real: false };
-    return this.real() ?? this.ps.baked(this.h()) ?? this.ps.fallback(this.h());
+    const blank: Photo = { url: '', real: false };
+    if (this.broken()) return blank;
+    return this.h().photos?.[0] ?? blank;
   });
-
-  constructor() {
-    this.io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { this.visible.set(true); this.io?.disconnect(); }
-    }, { rootMargin: '300px' });
-    this.io.observe(this.el.nativeElement);
-
-    effect(() => {
-      const h = this.h();
-      this.real.set(null); this.broken.set(false);
-      if (!this.visible() || !this.ps.ready() || this.ps.baked(h)) return;
-      this.ps.real(h).then(p => { if (this.h().id === h.id) this.real.set(p); });
-    });
-  }
-
-  ngOnDestroy() { this.io?.disconnect(); }
 }

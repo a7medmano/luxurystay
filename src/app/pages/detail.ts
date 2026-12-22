@@ -2,8 +2,8 @@ import { Component, inject, signal, computed } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal, toObservable } from '@angular/core/rxjs-interop';
 import { switchMap, of, catchError, map } from 'rxjs';
-import { HotelService, ROOM_TYPES } from '../core/hotel.service';
-import { Hotel } from '../core/models';
+import { HotelService } from '../core/hotel.service';
+import { Hotel, RoomOffer } from '../core/models';
 import { HotelPhoto } from '../core/hotel-photo';
 import { HotelMap } from '../core/hotel-map';
 import { formatRange, offsetLabel, timeInZone } from '../core/dates';
@@ -47,12 +47,12 @@ import { formatRange, offsetLabel, timeInZone } from '../core/dates';
 
       <div class="dgrid">
         <div class="dmain">
-          @if (wiki()?.text) {
+          @if (h.description) {
             <div class="block">
               <h2>About this hotel</h2>
-              <p>{{ wiki()!.text }}</p>
-              @if (wiki()?.url) {
-                <p class="small" style="margin-top:8px"><a class="accent" [href]="wiki()!.url" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
+              <p>{{ h.description }}</p>
+              @if (h.descriptionUrl) {
+                <p class="small" style="margin-top:8px"><a class="accent" [href]="h.descriptionUrl" target="_blank" rel="noopener">Read more on Wikipedia</a></p>
               }
             </div>
           }
@@ -141,20 +141,31 @@ export class Detail {
   id = toSignal(this.route.paramMap.pipe(map(p => p.get('id')!)), { requireSync: true });
   q = toSignal(this.route.queryParamMap, { requireSync: true });
   err = signal('');
+  private stay = computed(() => {
+    const a = this.q().get('in'), b = this.q().get('out');
+    return a && b ? { checkIn: a, checkOut: b, rooms: this.rooms() } : { rooms: this.rooms() };
+  });
   hotel = toSignal(
-    toObservable(this.id).pipe(switchMap(id => this.svc.get(id).pipe(catchError(() => {
+    toObservable(this.id).pipe(switchMap(id => this.svc.get(id, this.stay()).pipe(catchError(() => {
       this.err.set('Could not load this hotel. It may not be listed any more.');
       return of(null as Hotel | null);
     })))),
     { initialValue: null as Hotel | null },
   );
-  wiki = toSignal(toObservable(this.hotel).pipe(switchMap(h => h?.wikipedia ? this.svc.wiki(h.wikipedia) : of(null))), { initialValue: null });
+  /** Room types with the rate the API quotes for this stay, limited to what the party fits in. */
+  rooms_ = toSignal(
+    toObservable(this.hotel).pipe(switchMap(h => h
+      ? this.svc.rooms(h.id, this.stay()).pipe(
+          map(list => list.filter(r => r.sleeps * this.rooms() >= this.adults())),
+          catchError(() => of([] as RoomOffer[])))
+      : of([] as RoomOffer[]))),
+    { initialValue: [] as RoomOffer[] },
+  );
 
   adults = computed(() => +(this.q().get('adults') || 2));
   rooms = computed(() => +(this.q().get('rooms') || 1));
   nights = computed(() => { const a = this.q().get('in'), b = this.q().get('out'); return a && b ? Math.max(1, this.svc.nights(a, b)) : 1; });
   back = computed(() => ({ city: this.q().get('city') || this.hotel()?.city || 'Dubai', in: this.q().get('in'), out: this.q().get('out'), adults: this.adults(), rooms: this.rooms() }));
-  rooms_ = computed(() => ROOM_TYPES.filter(r => r.sleeps * this.rooms() >= this.adults()).map(r => ({ ...r, nightly: Math.round((this.hotel()?.pricePerNight ?? 0) * r.mult) })));
   amenities = computed(() => {
     const h = this.hotel();
     return h ? [h.wifi && 'Wi-Fi', h.pool && 'Pool', h.parking && 'Parking', h.breakfast && 'Breakfast', h.ac && 'Air conditioning'].filter(Boolean) as string[] : [];
