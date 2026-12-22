@@ -120,7 +120,7 @@ import { formatRange } from '../core/dates';
       }
 
       <p class="note">
-        Rates are illustrative estimates for {{ nights() }} night{{ nights() > 1 ? 's' : '' }}; the free hotel data source has no live availability or pricing.
+        Rates and availability are what the LuxuryStay API holds for {{ nights() }} night{{ nights() > 1 ? 's' : '' }} and your party.
         Property details come from OpenStreetMap.
       </p>
     </div>

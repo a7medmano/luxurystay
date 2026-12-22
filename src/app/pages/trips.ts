@@ -15,7 +15,7 @@ import { Booking } from '../core/models';
   imports: [RouterLink, TripCalendar, ToastModule, TagModule],
   template: `
   <section class="wrap" style="padding-top:28px">
-    <p class="kicker">Saved on this device</p>
+    <p class="kicker">Held for this browser</p>
     <h1 class="h1" style="margin-bottom:8px">My trips</h1>
     <p class="lede small" style="margin-bottom:26px">
       Reservations are held by the LuxuryStay API and tied to this browser. Nothing is sent to the hotels and no payment is taken.

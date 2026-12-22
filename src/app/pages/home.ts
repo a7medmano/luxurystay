@@ -122,12 +122,12 @@ const CREDITS = [
       <div class="feat-card">
         <span class="num">02</span>
         <h3>Compare rooms</h3>
-        <p>Every hotel page lists room types, what each sleeps, and what the stay would cost for your dates and party.</p>
+        <p>Every hotel page lists room types, what each sleeps, and what the API charges for your dates and party.</p>
       </div>
       <div class="feat-card">
         <span class="num">03</span>
-        <h3>Reserve in this browser</h3>
-        <p>Rates are honest estimates, not live prices. A reservation is saved on your device and never reaches the hotel.</p>
+        <h3>Reserve through the API</h3>
+        <p>A reservation is held by the API against this browser, and it never reaches the hotel.</p>
       </div>
     </div>
   </section>`,

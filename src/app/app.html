@@ -42,7 +42,7 @@
   <div class="foot-grid">
     <div>
       <a class="logo" routerLink="/" aria-label="LuxuryStay home"><span class="brk">&lt;</span>LUXURYSTAY<span class="brk">/&gt;</span></a>
-      <p>A hotel booking demo built with Angular: standalone components, signals, RxJS and the HttpClient. Search by city and dates, compare rooms, reserve in three steps.</p>
+      <p>A hotel booking demo built with Angular and an ASP.NET Core API: standalone components, signals, RxJS and the HttpClient over a Postgres catalogue. Search by city and dates, compare rooms, reserve in three steps.</p>
     </div>
     <div>
       <h4>Explore</h4>
@@ -57,16 +57,16 @@
       <h4>Data &amp; photos</h4>
       <ul>
         <li><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Hotel data: OpenStreetMap</a></li>
-        <li><a href="https://photon.komoot.io/" target="_blank" rel="noopener">Search: Photon by Komoot</a></li>
-        <li><a href="https://open-meteo.com/" target="_blank" rel="noopener">Geocoding: Open-Meteo</a></li>
+        <li><a href="https://luxurystay-api-tmb8.onrender.com/swagger" target="_blank" rel="noopener">Rates &amp; bookings: the LuxuryStay API (Swagger)</a></li>
+        <li><a href="https://github.com/a7medmano/luxurystay/tree/main/api" target="_blank" rel="noopener">Stack: Angular 22, ASP.NET Core 11, Postgres</a></li>
         <li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Photos: Wikimedia Commons (free licences, credited on each image)</a></li>
       </ul>
     </div>
   </div>
   <div class="foot-grid">
     <p class="fine">
-      Rates, room types and availability are illustrative estimates: the free hotel data source has no live inventory or pricing.
-      Bookings are stored in this browser only, nothing is sent to the hotels and no payment is taken.
+      Hotel names, addresses and locations come from OpenStreetMap; rates, room types and per-night availability are sample data held by the LuxuryStay API.
+      A reservation is held by the API against this browser, nothing is sent to the hotels and no payment is taken.
       Photos are credited on each image; where a hotel has no photo of its own the image is labelled “Illustrative photo”.
     </p>
   </div>

@@ -70,7 +70,7 @@ const FALLBACK_ROOM: RoomType = {
             </div>
             <ul class="assure">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg> No card needed, nothing is charged</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg> Reservation saved on this device only</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg> Held by the API for this browser</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg> Cancel any time from My trips</li>
             </ul>
           }
@@ -101,8 +101,8 @@ const FALLBACK_ROOM: RoomType = {
               <p class="small mut" style="margin-bottom:12px">Payment</p>
               <label class="chk"><input type="radio" name="pay" checked> Pay at the hotel</label>
               <p style="margin-top:12px">
-                This is a demo. No card details are collected and nothing is charged. Confirming saves the reservation in this browser only;
-                it does not reach the hotel and no room is held.
+                This is a demo. No card details are collected and nothing is charged. Confirming saves the reservation through the LuxuryStay API,
+                where the rooms are held for these dates; it does not reach the hotel.
               </p>
               <label class="chk"><input type="checkbox" #t (change)="agree.set(t.checked)"> I understand this is a demo reservation</label>
             </div>
