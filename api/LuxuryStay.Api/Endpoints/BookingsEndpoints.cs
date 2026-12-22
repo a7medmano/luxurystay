@@ -1,0 +1,216 @@
+using System.Security.Cryptography;
+using LuxuryStay.Api.Contracts;
+using LuxuryStay.Api.Data;
+using LuxuryStay.Api.Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace LuxuryStay.Api.Endpoints;
+
+public static class BookingsEndpoints
+{
+    private const decimal TaxRate = 0.12m;
+    private const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    public const string GuestTokenHeader = "X-Guest-Token";
+
+    public static void MapBookingsEndpoints(this IEndpointRouteBuilder app)
+    {
+        var g = app.MapGroup("/api/bookings").WithTags("Bookings");
+
+        g.MapPost("/", CreateAsync)
+            .WithName("CreateBooking")
+            .WithSummary("Hold rooms for a stay and return the reservation")
+            .Produces<BookingDto>(StatusCodes.Status201Created)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        g.MapGet("/", ListAsync)
+            .WithName("ListBookings")
+            .WithSummary("Reservations made from this browser, newest first")
+            .Produces<BookingDto[]>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        g.MapGet("/{reference}", GetAsync)
+            .WithName("GetBooking")
+            .WithSummary("One reservation by its reference")
+            .Produces<BookingDto>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapPost("/{reference}/cancel", CancelAsync)
+            .WithName("CancelBooking")
+            .WithSummary("Cancel a reservation and release its rooms")
+            .Produces<BookingDto>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        g.MapDelete("/{reference}", CancelAsync)
+            .WithName("DeleteBooking")
+            .WithSummary("Cancel a reservation and release its rooms")
+            .Produces<BookingDto>(StatusCodes.Status200OK)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+    }
+
+    private static async Task<IResult> CreateAsync(
+        CreateBookingRequest body, LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
+    {
+        var check = new Check();
+        check.Required("hotelId", body.HotelId, 1, 120)
+             .Required("roomType", body.RoomType, 1, 20)
+             .Required("guestName", body.GuestName, 3, 120)
+             .Email("guestEmail", body.GuestEmail)
+             .Phone("guestPhone", body.GuestPhone)
+             .Range("adults", body.Adults, 1, 12)
+             .Range("rooms", body.Rooms, 1, 4);
+        if (body.Notes is { Length: > 1000 }) check.Add("notes", "Use at most 1000 characters.");
+
+        var stay = HotelsEndpoints.ParseStay(check, body.CheckIn, body.CheckOut);
+        var token = GuestToken(req);
+        if (token is null) check.Add(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        if (!check.Ok) return Problems.Invalid(check.ToDictionary());
+
+        var hotel = await db.Hotels.Include(h => h.RoomTypes)
+            .FirstOrDefaultAsync(h => h.Slug == body.HotelId || h.OsmId == body.HotelId, ct);
+        if (hotel is null) return Problems.NotFound($"No hotel matches '{body.HotelId}'.");
+
+        var room = hotel.RoomTypes.FirstOrDefault(r => r.Code == body.RoomType);
+        if (room is null) return Problems.NotFound($"This hotel has no room type '{body.RoomType}'.");
+
+        if (room.Sleeps * body.Rooms < body.Adults)
+            return Problems.Invalid("rooms", $"{room.Name} sleeps {room.Sleeps}; book more rooms or a larger room type.");
+
+        var range = stay!.Value;
+        var nights = range.Nights;
+        var dates = Enumerable.Range(0, nights).Select(i => range.CheckIn.AddDays(i)).ToList();
+
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+
+        var taken = await db.RoomAvailability.AsNoTracking()
+            .Where(a => a.RoomTypeId == room.Id && dates.Contains(a.Date))
+            .ToListAsync(ct);
+        var missing = dates.Where(d => taken.All(t => t.Date != d)).ToList();
+        var short_ = taken.Where(t => t.RoomsAvailable < body.Rooms).Select(t => t.Date).ToList();
+        if (missing.Count > 0 || short_.Count > 0)
+        {
+            await tx.RollbackAsync(ct);
+            return Problems.Conflict(
+                short_.Count > 0
+                    ? $"Only some nights still have {body.Rooms} {room.Name} available."
+                    : "This room type has no calendar for those dates. Try dates within the next six months.",
+                new Dictionary<string, object?>
+                {
+                    ["unavailableDates"] = short_.Select(d => d.ToString("yyyy-MM-dd")).ToArray(),
+                    ["unscheduledDates"] = missing.Select(d => d.ToString("yyyy-MM-dd")).ToArray(),
+                });
+        }
+
+        // One conditional update per night: a second guest cannot take the same rooms.
+        var held = await db.RoomAvailability
+            .Where(a => a.RoomTypeId == room.Id && dates.Contains(a.Date) && a.RoomsAvailable >= body.Rooms)
+            .ExecuteUpdateAsync(s => s.SetProperty(a => a.RoomsAvailable, a => a.RoomsAvailable - body.Rooms), ct);
+        if (held != nights)
+        {
+            await tx.RollbackAsync(ct);
+            return Problems.Conflict("Those rooms were taken while this booking was being made. Try again.");
+        }
+
+        var subtotal = decimal.Round(taken.Sum(t => t.Rate) * body.Rooms, 2);
+        var taxes = decimal.Round(subtotal * TaxRate, 2);
+        var booking = new Booking
+        {
+            Reference = await NewReferenceAsync(db, ct),
+            HotelId = hotel.Id,
+            RoomTypeId = room.Id,
+            GuestName = body.GuestName.Trim(),
+            GuestEmail = body.GuestEmail.Trim(),
+            GuestPhone = body.GuestPhone.Trim(),
+            Notes = string.IsNullOrWhiteSpace(body.Notes) ? null : body.Notes.Trim(),
+            GuestToken = token!,
+            CheckIn = range.CheckIn,
+            CheckOut = range.CheckOut,
+            Nights = nights,
+            Adults = body.Adults,
+            Rooms = body.Rooms,
+            NightlyRate = decimal.Round(subtotal / (nights * body.Rooms), 2),
+            Subtotal = subtotal,
+            Taxes = taxes,
+            Total = subtotal + taxes,
+            Status = "confirmed",
+            CreatedAt = DateTimeOffset.UtcNow,
+        };
+        db.Bookings.Add(booking);
+        await db.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
+
+        booking.Hotel = hotel;
+        booking.RoomType = room;
+        return Results.Created($"/api/bookings/{booking.Reference}", Mapping.Booking(booking));
+    }
+
+    private static async Task<IResult> ListAsync(LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
+    {
+        var token = GuestToken(req);
+        if (token is null) return Problems.Invalid(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        var bookings = await db.Bookings.AsNoTracking()
+            .Include(b => b.Hotel).Include(b => b.RoomType)
+            .Where(b => b.GuestToken == token)
+            .OrderByDescending(b => b.CreatedAt)
+            .ToListAsync(ct);
+        return Results.Ok(bookings.Select(Mapping.Booking).ToArray());
+    }
+
+    private static async Task<IResult> GetAsync(string reference, LuxuryStayDbContext db, CancellationToken ct)
+    {
+        var booking = await db.Bookings.AsNoTracking()
+            .Include(b => b.Hotel).Include(b => b.RoomType)
+            .FirstOrDefaultAsync(b => b.Reference == reference.ToUpperInvariant(), ct);
+        return booking is null
+            ? Problems.NotFound($"No reservation matches '{reference}'.")
+            : Results.Ok(Mapping.Booking(booking));
+    }
+
+    private static async Task<IResult> CancelAsync(string reference, LuxuryStayDbContext db, CancellationToken ct)
+    {
+        var booking = await db.Bookings
+            .Include(b => b.Hotel).Include(b => b.RoomType)
+            .FirstOrDefaultAsync(b => b.Reference == reference.ToUpperInvariant(), ct);
+        if (booking is null) return Problems.NotFound($"No reservation matches '{reference}'.");
+        if (booking.Status == "cancelled") return Problems.Conflict("This reservation is already cancelled.");
+        if (booking.CheckIn <= DateOnly.FromDateTime(DateTime.UtcNow))
+            return Problems.Conflict("This stay has already started, so it cannot be cancelled here.");
+
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        await db.Database.ExecuteSqlRawAsync("""
+            UPDATE room_availability
+               SET "RoomsAvailable" = LEAST("RoomsAvailable" + {0}, {1})
+             WHERE "RoomTypeId" = {2} AND "Date" >= {3} AND "Date" < {4}
+            """, [booking.Rooms, booking.RoomType.Inventory, booking.RoomTypeId, booking.CheckIn, booking.CheckOut], ct);
+
+        booking.Status = "cancelled";
+        booking.CancelledAt = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
+
+        return Results.Ok(Mapping.Booking(booking));
+    }
+
+    private static async Task<string> NewReferenceAsync(LuxuryStayDbContext db, CancellationToken ct)
+    {
+        for (var attempt = 0; attempt < 12; attempt++)
+        {
+            var suffix = new string(Enumerable.Range(0, 6)
+                .Select(_ => Alphabet[RandomNumberGenerator.GetInt32(Alphabet.Length)]).ToArray());
+            var reference = "LS" + suffix;
+            if (!await db.Bookings.AnyAsync(b => b.Reference == reference, ct)) return reference;
+        }
+        throw new InvalidOperationException("Could not allocate a booking reference.");
+    }
+
+    private static string? GuestToken(HttpRequest req)
+    {
+        var token = req.Headers[GuestTokenHeader].ToString().Trim();
+        return token.Length is >= 8 and <= 64 && token.All(c => char.IsLetterOrDigit(c) || c is '-' or '_')
+            ? token
+            : null;
+    }
+}

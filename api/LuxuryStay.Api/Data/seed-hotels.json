@@ -1,0 +1,4920 @@
+[
+ {
+  "osmId": "N2130527272",
+  "name": "Elite Byblos Hotel",
+  "type": "Hotel",
+  "city": "Dubai",
+  "area": "Al Barsha 1",
+  "address": "Al Barsha 2 Street",
+  "country": "United Arab Emirates",
+  "lat": 25.1138027,
+  "lon": 55.2003057,
+  "stars": 5,
+  "website": "https://elitebybloshotel.com/",
+  "phone": "+97144554800",
+  "email": "info@elitebybloshotel.com",
+  "wikipedia": null,
+  "rooms": 329,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Dubai",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "elite-byblos-hotel-n2130527272",
+  "citySlug": "dubai",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 299,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 12
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 404,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 508,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 718,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W10316322",
+  "name": "Jumeirah Beach Hotel",
+  "type": "Hotel",
+  "city": "Dubai",
+  "area": "Umm Suqeim",
+  "address": "Jumeira Street",
+  "country": "United Arab Emirates",
+  "lat": 25.1415879,
+  "lon": 55.1908446,
+  "stars": 5,
+  "website": "https://jumeirah.com",
+  "phone": "+971 4 348 0000",
+  "email": "jbhinfo@jumeirah.com",
+  "wikipedia": "en:Jumeirah Beach Hotel",
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Dubai",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "description": "Jumeirah Beach Hotel is a luxury hotel in Dubai, United Arab Emirates. The hotel, which opened in 1997, is operated by the Dubai-based hotelier Jumeirah. The hotel contains 598 rooms and suites, 19 beachfront villas, and 20 restaurants and bars. This wave-shaped hotel complements the sail-shaped Burj Al Arab, which is adjacent to the Jumeirah Beach Hotel.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Jumeirah_Beach_Hotel",
+  "slug": "jumeirah-beach-hotel-w10316322",
+  "citySlug": "dubai",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 224,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 302,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 381,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 538,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W385764390",
+  "name": "Marriott Hotel Al Jaddaf",
+  "type": "Hotel",
+  "city": "Dubai",
+  "area": "Zabeel",
+  "address": "Oud Metha Road",
+  "country": "United Arab Emirates",
+  "lat": 25.2113949,
+  "lon": 55.315512,
+  "stars": 5,
+  "website": "http://www.marriott.com/hotels/travel/dxbmh-marriott-hotel-al-jaddaf-dubai/",
+  "phone": "+971 4 317 7777",
+  "email": null,
+  "wikipedia": null,
+  "rooms": 351,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Dubai",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "marriott-hotel-al-jaddaf-w385764390",
+  "citySlug": "dubai",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 252,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 12
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 340,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 428,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 605,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "W618247811",
+  "name": "V Hotel Dubai, Curio Collection by Hilton",
+  "type": "Hotel",
+  "city": "Dubai",
+  "area": "Business Bay",
+  "address": "Sheikh Zayed Road (north)",
+  "country": "United Arab Emirates",
+  "lat": 25.184311,
+  "lon": 55.2546751,
+  "stars": 5,
+  "website": "https://www.hilton.com/en/hotels/dxbvhqq-v-hotel-dubai/",
+  "phone": "+971-4-4366666",
+  "email": "Reservations.v@hiltonalhabtoorcity.com",
+  "wikipedia": null,
+  "rooms": 356,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Dubai",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "v-hotel-dubai-curio-collection-by-hilton-w618247811",
+  "citySlug": "dubai",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 231,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 11
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 312,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 393,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 554,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W532853094",
+  "name": "Radisson Blu Hotel, Dubai Canal View",
+  "type": "Hotel",
+  "city": "Dubai",
+  "area": "Business Bay",
+  "address": "Canal Walk",
+  "country": "United Arab Emirates",
+  "lat": 25.1913116,
+  "lon": 55.2901288,
+  "stars": 5,
+  "website": null,
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Dubai",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "radisson-blu-hotel-dubai-canal-view-w532853094",
+  "citySlug": "dubai",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 239,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 323,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 406,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 574,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W125848289",
+  "name": "Gevora Hotel",
+  "type": "Hotel",
+  "city": "Dubai",
+  "area": "Trade Centre",
+  "address": "101 Sheikh Zayed Road (north)",
+  "country": "United Arab Emirates",
+  "lat": 25.2123737,
+  "lon": 55.2771473,
+  "stars": 4,
+  "website": "https://gevorahotels.com/",
+  "phone": "+971 4 524 0000",
+  "email": "reservations@gevorahotels.com",
+  "wikipedia": "en:Ahmed Abdul Rahim Al Attar Tower",
+  "rooms": 528,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Dubai",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/h/W125848289.webp",
+    "credit": "Tristan Surtel",
+    "page": "https://commons.wikimedia.org/wiki/File:Gevora_Hotel_lobby.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": true,
+    "file": "W125848289.webp"
+   },
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "description": "Gevora Hotel is a 1,168 ft (356 m) tall hotel along Sheikh Zayed Road in Dubai, UAE. That height has given the skyscraper the title of tallest hotel building according to Guinness World Records. The four-star hotel opened in February 2018 after a construction period of twelve years. It has 528 rooms spread over 75 floors and a number of facilities including restaurants and a pool on top of its parking garage building.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Gevora_Hotel",
+  "slug": "gevora-hotel-w125848289",
+  "citySlug": "dubai",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 168,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 16
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 227,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 286,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 403,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W63454000",
+  "name": "Hôtel Lutétia",
+  "type": "Hotel",
+  "city": "Paris",
+  "area": "Paris",
+  "address": "Place Alphonse Deville",
+  "country": "France",
+  "lat": 48.8510984,
+  "lon": 2.3274844,
+  "stars": 5,
+  "website": "https://www.hotellutetia.com",
+  "phone": null,
+  "email": null,
+  "wikipedia": "fr:Hôtel Lutetia",
+  "rooms": 231,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Paris",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "description": "The Hôtel Lutetia, branded since 2025 as the Mandarin Oriental Lutetia, Paris, located on Boulevard Raspail, in the Saint-Germain-des-Prés area of the 6th arrondissement of Paris, is one of the best-known hotels on the Rive Gauche. Opened in 1910, it is noted for its architecture and historical role during the German occupation of France in World War II.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/H%C3%B4tel_Lutetia",
+  "slug": "h-tel-lut-tia-w63454000",
+  "citySlug": "paris",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 309,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 16
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 417,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 7
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 525,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 742,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "N926929568",
+  "name": "Hôtel Raphael",
+  "type": "Hotel",
+  "city": "Paris",
+  "area": "Paris",
+  "address": "Avenue Kléber",
+  "country": "France",
+  "lat": 48.8713386,
+  "lon": 2.2936089,
+  "stars": 5,
+  "website": "https://www.raphael-hotel.com/",
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Paris",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/h/N926929568.webp",
+    "credit": "Celette",
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Raphael,_Paris_16e_-_Gilets_jaunes.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": true,
+    "file": "N926929568.webp"
+   },
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "h-tel-raphael-n926929568",
+  "citySlug": "paris",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 224,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 16
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 302,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 381,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 538,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "R20364699",
+  "name": "Hôtel du Louvre",
+  "type": "Hotel",
+  "city": "Paris",
+  "area": "Paris",
+  "address": "Place André Malraux",
+  "country": "France",
+  "lat": 48.8627664,
+  "lon": 2.3356555,
+  "stars": 5,
+  "website": "https://www.hyatt.com/en-US/hotel/france/hotel-du-louvre/paraz",
+  "phone": "+33 173111234",
+  "email": null,
+  "wikipedia": "fr:Hôtel du Louvre",
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Paris",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/h/R20364699.webp",
+    "credit": "Cactus0625",
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_du_Louvre,_Paris.jpg",
+    "license": "CC0",
+    "real": true,
+    "file": "R20364699.webp"
+   },
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "description": "The Grand Hôtel du Louvre is a Parisian luxury hotel in Haussmann architecture style, with a 5-star rating. It is located across the Louvre, on Place André-Malraux in the 1st arrondissement. It is part of The Unbound Collection by Hyatt, a global brand of luxury independent hotels featuring historic landmarks.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/H%C3%B4tel_du_Louvre",
+  "slug": "h-tel-du-louvre-r20364699",
+  "citySlug": "paris",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 244,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 329,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 415,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 586,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "N3780950461",
+  "name": "Hôtel Lancaster",
+  "type": "Hotel",
+  "city": "Paris",
+  "area": "Paris",
+  "address": "Rue de Berri",
+  "country": "France",
+  "lat": 48.87223,
+  "lon": 2.3035311,
+  "stars": 5,
+  "website": "https://www.hotel-lancaster.com",
+  "phone": null,
+  "email": null,
+  "wikipedia": "fr:Hôtel Lancaster",
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Paris",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "slug": "h-tel-lancaster-n3780950461",
+  "citySlug": "paris",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 294,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 397,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 500,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 706,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "R1060804",
+  "name": "Hôtel de Crillon",
+  "type": "Hotel",
+  "city": "Paris",
+  "area": "Paris",
+  "address": "10 Place de la Concorde",
+  "country": "France",
+  "lat": 48.8676219,
+  "lon": 2.3213665,
+  "stars": 5,
+  "website": "https://www.rosewoodhotels.com/en/hotel-de-crillon",
+  "phone": null,
+  "email": null,
+  "wikipedia": "fr:Hôtel de Crillon",
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Paris",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/h/R1060804.webp",
+    "credit": "Guilhem Vellut from Annecy, France",
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_de_Crillon,_Paris_(15191151678).jpg",
+    "license": "CC BY 2.0",
+    "real": true,
+    "file": "R1060804.webp"
+   },
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "description": "Hôtel de Crillon, A Rosewood Hotel is a historic luxury hotel in Paris which opened in 1909 in a building dating to 1758. Located at the foot of the Champs-Élysées, the Crillon, along with the Hôtel de la Marine, is one of two identical stone palaces on the Place de la Concorde. Since 1900, the French Ministry of Culture has listed the Hôtel de Crillon as a monument historique.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/H%C3%B4tel_de_Crillon",
+  "slug": "h-tel-de-crillon-r1060804",
+  "citySlug": "paris",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 309,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 15
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 417,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 525,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 742,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "N591672596",
+  "name": "Hôtel Pont Royal",
+  "type": "Hotel",
+  "city": "Paris",
+  "area": "Paris",
+  "address": "Rue de Montalembert",
+  "country": "France",
+  "lat": 48.8565619,
+  "lon": 2.3273421,
+  "stars": 5,
+  "website": "https://www.hotel-pont-royal.com",
+  "phone": "+33 1 42 84 70 00",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Paris",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/h/N591672596.webp",
+    "credit": "Norio NAKAYAMA from saitama, japan",
+    "page": "https://commons.wikimedia.org/wiki/File:H%C3%B4tel_Pont_Royal,_7_Rue_Montalembert,_75007_Paris,_August_2015.jpg",
+    "license": "CC BY-SA 2.0",
+    "real": true,
+    "file": "N591672596.webp"
+   },
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "h-tel-pont-royal-n591672596",
+  "citySlug": "paris",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 250,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 13
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 338,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 425,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 600,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W871810350",
+  "name": "Blakes Hotel",
+  "type": "Hotel",
+  "city": "London",
+  "area": "Brompton",
+  "address": "33 Roland Gardens",
+  "country": "United Kingdom",
+  "lat": 51.4891794,
+  "lon": -0.1803579,
+  "stars": 5,
+  "website": "https://www.blakeshotels.com/",
+  "phone": "+44 20 7370 6701",
+  "email": null,
+  "wikipedia": "en:Blakes Hotel",
+  "rooms": 45,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/London",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "description": "Blakes Hotel is a 5-star hotel in London, and considered one of the world's first boutique hotels. It is at 33 Roland Gardens in South Kensington. It was established by London hotelier and designer Anouska Hempel, and contains eclectic artifacts collected by Hempel during her international travels. Known for protecting its clients' privacy from the paparazzi, it often accommodates celebrities. Regular guests have included Princess Margaret; Sarah Ferguson; actresses Gwyneth Paltrow and Lindsay Lohan; and supermodel Kate Moss..",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Blakes_Hotel",
+  "slug": "blakes-hotel-w871810350",
+  "citySlug": "london",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 250,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 13
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 338,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 425,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 600,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W38425102",
+  "name": "May Fair Hotel",
+  "type": "Hotel",
+  "city": "London",
+  "area": "Mayfair",
+  "address": "Stratton Street",
+  "country": "United Kingdom",
+  "lat": 51.5083198,
+  "lon": -0.1440845,
+  "stars": 5,
+  "website": "https://www.themayfairhotel.co.uk/",
+  "phone": "+44 20 7629 7777",
+  "email": null,
+  "wikipedia": "en:The May Fair Hotel",
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/London",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "description": "The May Fair Hotel is a luxury hotel on Stratton Street in Mayfair, London, near the site of Devonshire House in Piccadilly. It opened in 1927 with King George V and Queen Mary in attendance. The hotel is now owned by Edwardian Hotels, and Inderneel Singh, son of the chairman and CEO Jasminder Singh, is the managing director.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/The_May_Fair_Hotel",
+  "slug": "may-fair-hotel-w38425102",
+  "citySlug": "london",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 234,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 316,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 398,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 562,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W897528304",
+  "name": "Draycott Hotel",
+  "type": "Hotel",
+  "city": "London",
+  "area": "Chelsea",
+  "address": "22-26 Cadogan Gardens",
+  "country": "United Kingdom",
+  "lat": 51.493045,
+  "lon": -0.1598179,
+  "stars": 5,
+  "website": "https://www.draycotthotel.com/",
+  "phone": "+44 20 7730 6466",
+  "email": null,
+  "wikipedia": null,
+  "rooms": 35,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/London",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "draycott-hotel-w897528304",
+  "citySlug": "london",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 229,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 309,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 389,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 550,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W651645079",
+  "name": "Sanderson Hotel",
+  "type": "Hotel",
+  "city": "London",
+  "area": "Mayfair",
+  "address": "50 Berners Street",
+  "country": "United Kingdom",
+  "lat": 51.5174955,
+  "lon": -0.1372627,
+  "stars": 5,
+  "website": "https://www.morganshotelgroup.com/originals/originals-sanderson-london",
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/London",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "sanderson-hotel-w651645079",
+  "citySlug": "london",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 309,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 417,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 525,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 742,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W272006375",
+  "name": "Courthouse Hotel",
+  "type": "Hotel",
+  "city": "London",
+  "area": "Soho",
+  "address": "19-21 Great Marlborough Street",
+  "country": "United Kingdom",
+  "lat": 51.514585,
+  "lon": -0.1394402,
+  "stars": 5,
+  "website": "https://www.courthouse-hotel.com/",
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/London",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "courthouse-hotel-w272006375",
+  "citySlug": "london",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 224,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 15
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 302,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 7
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 381,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 538,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W854800747",
+  "name": "The Capital Hotel",
+  "type": "Hotel",
+  "city": "London",
+  "area": "Chelsea",
+  "address": "22-24 Basil Street",
+  "country": "United Kingdom",
+  "lat": 51.5000448,
+  "lon": -0.1616559,
+  "stars": 5,
+  "website": "https://www.warwickhotels.com/the-capital",
+  "phone": "+44 20 7591 1200",
+  "email": "reservations.capital@warwickhotels.com",
+  "wikipedia": "en:Capital Hotel, London",
+  "rooms": 49,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/London",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "description": "Capital Hotel is a small 5-star hotel in London, England. It is located at 22–24 Basil Street, Knightsbridge, and is known to have been visited by The Queen.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Capital_Hotel%2C_London",
+  "slug": "the-capital-hotel-w854800747",
+  "citySlug": "london",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 244,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 11
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 329,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 415,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 586,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "W768018735",
+  "name": "InterContinental Cairo Semiramis, an IHG Hotel",
+  "type": "Hotel",
+  "city": "Cairo",
+  "area": "Bab al Luq",
+  "address": "Kamal Al Din Hussain Street",
+  "country": "Egypt",
+  "lat": 30.0428649,
+  "lon": 31.2322607,
+  "stars": 5,
+  "website": "https://www.ihg.com/intercontinental/hotels/gb/en/cairo/croha/hoteldetail",
+  "phone": null,
+  "email": null,
+  "wikipedia": "ar:إنتركونتيننتال سميراميس",
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Africa/Cairo",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "intercontinental-cairo-semiramis-an-ihg-hotel-w768018735",
+  "citySlug": "cairo",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 291,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 393,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 495,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 698,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "W1210025266",
+  "name": "Pearl Hotel",
+  "type": "Hotel",
+  "city": "Cairo",
+  "area": "El Faroukiya",
+  "address": "Street 82",
+  "country": "Egypt",
+  "lat": 29.9565521,
+  "lon": 31.2595558,
+  "stars": 3,
+  "website": null,
+  "phone": "+201001007539",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Africa/Cairo",
+  "amenities": [
+   "wifi",
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "pearl-hotel-w1210025266",
+  "citySlug": "cairo",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 110,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 13
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 148,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 187,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 264,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "N366451946",
+  "name": "Hotel Longchamps",
+  "type": "Hotel",
+  "city": "Cairo",
+  "area": "Zamalek",
+  "address": "Ismail Mohamed Street",
+  "country": "Egypt",
+  "lat": 30.0638579,
+  "lon": 31.2191142,
+  "stars": 3,
+  "website": null,
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Africa/Cairo",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "hotel-longchamps-n366451946",
+  "citySlug": "cairo",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 110,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 15
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 148,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 187,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 264,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W769795140",
+  "name": "Hotel Osiris",
+  "type": "Hotel",
+  "city": "Cairo",
+  "area": "Bab al Luq",
+  "address": "Mohamed Mahmoud Street",
+  "country": "Egypt",
+  "lat": 30.0425956,
+  "lon": 31.241554,
+  "stars": null,
+  "website": "http://hotelosiris.over-blog.com",
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Africa/Cairo",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "slug": "hotel-osiris-w769795140",
+  "citySlug": "cairo",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 74,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 100,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 126,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 178,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "N9612949911",
+  "name": "The Gabriel Hotel",
+  "type": "Hotel",
+  "city": "Cairo",
+  "area": "Sheraton",
+  "address": "Morabaa 1258 Street",
+  "country": "Egypt",
+  "lat": 30.1031938,
+  "lon": 31.386345,
+  "stars": null,
+  "website": "https://gabrielhotelcairo.website/",
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Africa/Cairo",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "the-gabriel-hotel-n9612949911",
+  "citySlug": "cairo",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 72,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 12
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 97,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 122,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 173,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W53658188",
+  "name": "Radisson Blu Hotel",
+  "type": "Hotel",
+  "city": "Cairo",
+  "area": "Sheraton",
+  "address": "Al Zohor Street",
+  "country": "Egypt",
+  "lat": 30.1062927,
+  "lon": 31.3753161,
+  "stars": null,
+  "website": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-cairo-heliopolis",
+  "phone": "+20226965656",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Africa/Cairo",
+  "amenities": [
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "radisson-blu-hotel-w53658188",
+  "citySlug": "cairo",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 73,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 13
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 99,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 124,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 175,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W235548989",
+  "name": "Hotel Suadiye",
+  "type": "Hotel",
+  "city": "Istanbul",
+  "area": "Istanbul",
+  "address": "27 Plaj Yolu Sokağı",
+  "country": "Turkey",
+  "lat": 40.956508,
+  "lon": 29.0806683,
+  "stars": null,
+  "website": "https://www.hotelsuadiye.com",
+  "phone": "+90 216 4458424",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Istanbul",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "hotel-suadiye-w235548989",
+  "citySlug": "istanbul",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 79,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 11
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 107,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 134,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 190,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "N14367328173",
+  "name": "Hotel Silviya",
+  "type": "Hotel",
+  "city": "Istanbul",
+  "area": "Asmalı Mescit",
+  "address": "Asmalı Mescit Sokak",
+  "country": "Turkey",
+  "lat": 41.03037,
+  "lon": 28.9743817,
+  "stars": null,
+  "website": "https://hotelsilviya.com/",
+  "phone": "+902122927749",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Istanbul",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "slug": "hotel-silviya-n14367328173",
+  "citySlug": "istanbul",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 73,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 99,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 124,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 175,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "N5108836364",
+  "name": "Hotel Sultania",
+  "type": "Hotel",
+  "city": "Istanbul",
+  "area": "Hocapaşa",
+  "address": "3 Ibn-I-Kemal Caddesi",
+  "country": "Turkey",
+  "lat": 41.0126397,
+  "lon": 28.9775546,
+  "stars": null,
+  "website": "https://www.hotelsultania.com/",
+  "phone": "+90 212 528 08 06",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Istanbul",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "hotel-sultania-n5108836364",
+  "citySlug": "istanbul",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 86,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 14
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 116,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 146,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 206,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "N1496713040",
+  "name": "Hotel Sapphire",
+  "type": "Hotel",
+  "city": "Istanbul",
+  "area": "Hocapaşa",
+  "address": "8 Ibn-I-Kemal Caddesi",
+  "country": "Turkey",
+  "lat": 41.0129563,
+  "lon": 28.9772993,
+  "stars": null,
+  "website": "https://hotelsapphire.com/",
+  "phone": "+90 212 520 56 86",
+  "email": "sapphire@hotelsapphire.com",
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Istanbul",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "hotel-sapphire-n1496713040",
+  "citySlug": "istanbul",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 95,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 15
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 128,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 162,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 228,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W530509391",
+  "name": "Hotel Black Tulip",
+  "type": "Hotel",
+  "city": "Istanbul",
+  "area": "Hocapaşa",
+  "address": "8 Hüdavendigar Caddesi",
+  "country": "Turkey",
+  "lat": 41.0128374,
+  "lon": 28.978217,
+  "stars": null,
+  "website": "https://hotelblacktulip.com/",
+  "phone": "+90 212 514 05 40",
+  "email": "info@hotelblacktulip.com",
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Istanbul",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "hotel-black-tulip-w530509391",
+  "citySlug": "istanbul",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 78,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 16
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 105,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 133,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 187,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "N5111222062",
+  "name": "Hotel evin",
+  "type": "Hotel",
+  "city": "Istanbul",
+  "area": "Mimar Kemalettin",
+  "address": "Dibekçi Camii Sokağı",
+  "country": "Turkey",
+  "lat": 41.0083054,
+  "lon": 28.9647384,
+  "stars": null,
+  "website": null,
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Istanbul",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "slug": "hotel-evin-n5111222062",
+  "citySlug": "istanbul",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 90,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 12
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 122,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 153,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 216,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W266233454",
+  "name": "Hotel 57",
+  "type": "Hotel",
+  "city": "New York",
+  "area": "Manhattan",
+  "address": "130 East 57th Street",
+  "country": "United States",
+  "lat": 40.7608096,
+  "lon": -73.9695831,
+  "stars": null,
+  "website": "https://www.hotel57.com/",
+  "phone": "+1-212-753-8841",
+  "email": "reservations@hotel57.com",
+  "wikipedia": "en:Allerton Hotel for Women",
+  "rooms": 212,
+  "checkin": null,
+  "checkout": null,
+  "tz": "America/New_York",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "description": "The Allerton Hotel for Women, today known as Hotel 57, is a hotel located at 130 East 57th Street in the New York City borough of Manhattan. It is a seventeen-story brick, limestone, and terra cotta building designed by Arthur Loomis Harmon in 1920. It was built on the southwest corner of Lexington Avenue and 57th Street by the Allerton House Company at a cost of $700,000. It originally had stores on its ground floor. The hotel intended to accommodate six hundred business and professional women and also shelter young girls. When completed in 1923, the Allerton Hotel had room for four hundred tenants. Its occupancy was filled prior to completion and there was a long waiting list. After opening it was so popular that another establishment of its kind was anticipated.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Allerton_Hotel_for_Women",
+  "slug": "hotel-57-w266233454",
+  "citySlug": "new-york",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 94,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 11
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 127,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 160,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 226,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W264624845",
+  "name": "Hotel 309",
+  "type": "Hotel",
+  "city": "New York",
+  "area": "Manhattan",
+  "address": "309 14th Street",
+  "country": "United States",
+  "lat": 40.740247,
+  "lon": -74.0030915,
+  "stars": null,
+  "website": "https://hotel309.com/",
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "America/New_York",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "hotel-309-w264624845",
+  "citySlug": "new-york",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 76,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 103,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 129,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 182,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W265261826",
+  "name": "Hotel AKA",
+  "type": "Hotel",
+  "city": "New York",
+  "area": "Manhattan",
+  "address": "131 Madison Avenue",
+  "country": "United States",
+  "lat": 40.7455835,
+  "lon": -73.9842028,
+  "stars": null,
+  "website": "https://www.stayaka.com/hotel-aka-nomad",
+  "phone": null,
+  "email": "hotelakanomad@stayaka.com",
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "America/New_York",
+  "amenities": [
+   "ac"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "hotel-aka-w265261826",
+  "citySlug": "new-york",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 75,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 101,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 128,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 180,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W249606386",
+  "name": "Hotel BPM",
+  "type": "Hotel",
+  "city": "New York",
+  "area": "Brooklyn",
+  "address": "137 33rd Street",
+  "country": "United States",
+  "lat": 40.65661,
+  "lon": -74.003298,
+  "stars": null,
+  "website": "https://hotelbpmbrooklyn.com/",
+  "phone": "+1-718-305-4182",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "America/New_York",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "slug": "hotel-bpm-w249606386",
+  "citySlug": "new-york",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 90,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 11
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 122,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 153,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 216,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "N13007391801",
+  "name": "Hotel 1080",
+  "type": "Hotel",
+  "city": "New York",
+  "area": "Brooklyn",
+  "address": "1084 Broadway",
+  "country": "United States",
+  "lat": 40.6944177,
+  "lon": -73.931,
+  "stars": null,
+  "website": "https://hotel1080.com/",
+  "phone": null,
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "America/New_York",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "hotel-1080-n13007391801",
+  "citySlug": "new-york",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 89,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 15
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 120,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 151,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 214,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "N6262714386",
+  "name": "hotel mela",
+  "type": "Hotel",
+  "city": "New York",
+  "area": "Manhattan",
+  "address": "120 West 44th Street",
+  "country": "United States",
+  "lat": 40.7565163,
+  "lon": -73.984341,
+  "stars": null,
+  "website": "https://www.hotelmela.com/",
+  "phone": "+1-212-710-7000",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "America/New_York",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "hotel-mela-n6262714386",
+  "citySlug": "new-york",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 94,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 127,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 160,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 226,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "N10436444376",
+  "name": "Hotel d'Inghilterra Roma",
+  "type": "Hotel",
+  "city": "Rome",
+  "area": "Municipio Roma I",
+  "address": "14 Via Bocca di Leone",
+  "country": "Italy",
+  "lat": 41.9047062,
+  "lon": 12.4806378,
+  "stars": 5,
+  "website": "https://collezione.starhotels.com/en/our-hotels/hotel-d-inghilterra-rome/",
+  "phone": "+3906699811",
+  "email": null,
+  "wikipedia": "en:Hotel d'Inghilterra",
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Rome",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "description": "Hotel d’Inghilterra is a five-star luxury boutique hotel in Rome, Italy. The 88-room hotel has been one of Rome's most fashionable hotels since it opened in 1845.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Hotel_d'Inghilterra",
+  "slug": "hotel-d-inghilterra-roma-n10436444376",
+  "citySlug": "rome",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 270,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 14
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 364,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 459,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 648,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "N10000899388",
+  "name": "Hotel Alpi",
+  "type": "Hotel",
+  "city": "Rome",
+  "area": "Municipio Roma I",
+  "address": "84 Via Castelfidardo",
+  "country": "Italy",
+  "lat": 41.9051225,
+  "lon": 12.5027316,
+  "stars": 4,
+  "website": "https://www.hotelalpi.com/",
+  "phone": "+39 06 4441235",
+  "email": "info@hotelalpi.com",
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Rome",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "slug": "hotel-alpi-n10000899388",
+  "citySlug": "rome",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 138,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 186,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 235,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 331,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "N12013137058",
+  "name": "Hotel Sistina",
+  "type": "Hotel",
+  "city": "Rome",
+  "area": "Municipio Roma I",
+  "address": "136 Via Sistina",
+  "country": "Italy",
+  "lat": 41.9040155,
+  "lon": 12.4872915,
+  "stars": 4,
+  "website": "https://www.hotelsistina.it/fr/",
+  "phone": "+39 06 481 8804",
+  "email": "mail@leonardihotels.com",
+  "wikipedia": null,
+  "rooms": 26,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Rome",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "hotel-sistina-n12013137058",
+  "citySlug": "rome",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 148,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 200,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 252,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 355,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W450416172",
+  "name": "Hotel Chapter Roma",
+  "type": "Hotel",
+  "city": "Rome",
+  "area": "Municipio Roma I",
+  "address": "47 Via di Santa Maria de' Calderari",
+  "country": "Italy",
+  "lat": 41.8931132,
+  "lon": 12.4758141,
+  "stars": 4,
+  "website": "https://www.chapter-roma.com/",
+  "phone": "+39 0689935351",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Rome",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "hotel-chapter-roma-w450416172",
+  "citySlug": "rome",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 176,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 11
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 238,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 299,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 422,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "W368286720",
+  "name": "Hotel Silva",
+  "type": "Hotel",
+  "city": "Rome",
+  "area": "Municipio Roma II",
+  "address": "20/a Via Antonio Bosio",
+  "country": "Italy",
+  "lat": 41.9150942,
+  "lon": 12.5144025,
+  "stars": 3,
+  "website": "https://www.hotel-silva.com/",
+  "phone": "+39 06 4424 1938",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Rome",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "slug": "hotel-silva-w368286720",
+  "citySlug": "rome",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 104,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 140,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 177,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 250,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "N9710737447",
+  "name": "Hotel Milani",
+  "type": "Hotel",
+  "city": "Rome",
+  "area": "Municipio Roma I",
+  "address": "12 Via Magenta",
+  "country": "Italy",
+  "lat": 41.9034131,
+  "lon": 12.5027081,
+  "stars": 3,
+  "website": "https://www.hotelmilanirome.com/",
+  "phone": "+39 06 69759751",
+  "email": "info@hotelmilani.it",
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Europe/Rome",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "slug": "hotel-milani-n9710737447",
+  "citySlug": "rome",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 106,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 13
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 143,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 180,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 254,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "N3705421625",
+  "name": "The Okura Prestige Bangkok Hotel",
+  "type": "Hotel",
+  "city": "Bangkok",
+  "area": "Pathum Wan",
+  "address": "57 Witthayu Road",
+  "country": "Thailand",
+  "lat": 13.7426085,
+  "lon": 100.5476474,
+  "stars": 5,
+  "website": "https://www.okurabangkok.com/",
+  "phone": "+66 2 6879000",
+  "email": null,
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Bangkok",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "the-okura-prestige-bangkok-hotel-n3705421625",
+  "citySlug": "bangkok",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 296,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 10
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 400,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 503,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 3
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 710,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 4
+   }
+  ]
+ },
+ {
+  "osmId": "W1290405011",
+  "name": "Hotel Icon",
+  "type": "Hotel",
+  "city": "Bangkok",
+  "area": "Khlong Toei",
+  "address": "49 Soi Sukhumvit 2",
+  "country": "Thailand",
+  "lat": 13.7395781,
+  "lon": 100.5521652,
+  "stars": 4,
+  "website": "https://www.hoteliconbangkok.com/",
+  "phone": "+66 2 6569797",
+  "email": "info@hoteliconbangkok.com",
+  "wikipedia": null,
+  "rooms": null,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Bangkok",
+  "amenities": [],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "hotel-icon-w1290405011",
+  "citySlug": "bangkok",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 172,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 9
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 232,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 292,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 413,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "R18728184",
+  "name": "Baiyoke Tower II",
+  "type": "Hotel",
+  "city": "Bangkok",
+  "area": "",
+  "address": "222 Rajprarop Road",
+  "country": "Thailand",
+  "lat": 13.7544058,
+  "lon": 100.5403134,
+  "stars": 4,
+  "website": "https://baiyokesky.baiyokehotel.com/",
+  "phone": "+6626563456",
+  "email": null,
+  "wikipedia": "en:Baiyoke Tower II",
+  "rooms": 673,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Bangkok",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f0.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f0.webp"
+   },
+   {
+    "url": "img/fb/f1.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f1.webp"
+   }
+  ],
+  "description": "Baiyoke Tower II is an 88-story, 309 m (1,014 ft) skyscraper hotel at 222 Ratchaprarop Road in the Ratchathewi District of Bangkok, Thailand. It is the third tallest completed building in the city, after MahaNakhon and Magnolias Waterfront Residences at ICONSIAM. The building comprises the Baiyoke Sky Hotel, the tallest hotel in Southeast Asia and the seventh-tallest hotel in the world.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Baiyoke_Tower_II",
+  "slug": "baiyoke-tower-ii-r18728184",
+  "citySlug": "bangkok",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 172,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 11
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 232,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 292,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 413,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ },
+ {
+  "osmId": "R18728185",
+  "name": "Baiyoke Tower II",
+  "type": "Hotel",
+  "city": "Bangkok",
+  "area": "Ratchathewi",
+  "address": "222 Soi Ratchaprarop 3",
+  "country": "Thailand",
+  "lat": 13.7544058,
+  "lon": 100.5403134,
+  "stars": 4,
+  "website": "https://baiyokesky.baiyokehotel.com/",
+  "phone": "+6626563456",
+  "email": null,
+  "wikipedia": "en:Baiyoke Tower II",
+  "rooms": 673,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Bangkok",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f2.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Khan_Pool_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f2.webp"
+   },
+   {
+    "url": "img/fb/f3.webp",
+    "credit": "Vester2007",
+    "page": "https://commons.wikimedia.org/wiki/File:EXTERIOR_VIEW_OF_OMEDEL_LUXURY_HOTELS.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f3.webp"
+   }
+  ],
+  "description": "Baiyoke Tower II is an 88-story, 309 m (1,014 ft) skyscraper hotel at 222 Ratchaprarop Road in the Ratchathewi District of Bangkok, Thailand. It is the third tallest completed building in the city, after MahaNakhon and Magnolias Waterfront Residences at ICONSIAM. The building comprises the Baiyoke Sky Hotel, the tallest hotel in Southeast Asia and the seventh-tallest hotel in the world.",
+  "descriptionUrl": "https://en.wikipedia.org/wiki/Baiyoke_Tower_II",
+  "slug": "baiyoke-tower-ii-r18728185",
+  "citySlug": "bangkok",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 142,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 16
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 192,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 241,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 6
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 341,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W443491487",
+  "name": "Baiyoke Sky Hotel",
+  "type": "Hotel",
+  "city": "Bangkok",
+  "area": "Ratchathewi",
+  "address": "222 Soi Ratchaprarop 3",
+  "country": "Thailand",
+  "lat": 13.7545522,
+  "lon": 100.540399,
+  "stars": 4,
+  "website": "https://baiyokesky.baiyokehotel.com/",
+  "phone": "+6626563456",
+  "email": null,
+  "wikipedia": null,
+  "rooms": 673,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Bangkok",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f4.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Restaurant_room_of_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f4.webp"
+   },
+   {
+    "url": "img/fb/f5.webp",
+    "credit": "Юрий Д.К.",
+    "page": "https://commons.wikimedia.org/wiki/File:Moscow_-_2024_-_Four_Seasons_Hotel_at_evening_light.jpg",
+    "license": "CC BY 4.0",
+    "real": false,
+    "file": "f5.webp"
+   }
+  ],
+  "slug": "baiyoke-sky-hotel-w443491487",
+  "citySlug": "bangkok",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 156,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 211,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 4
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 265,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 374,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 2
+   }
+  ]
+ },
+ {
+  "osmId": "W443491486",
+  "name": "Baiyoke Sky Hotel",
+  "type": "Hotel",
+  "city": "Bangkok",
+  "area": "Ratchathewi",
+  "address": "222 Soi Ratchaprarop 3",
+  "country": "Thailand",
+  "lat": 13.7545522,
+  "lon": 100.540399,
+  "stars": 4,
+  "website": "https://baiyokesky.baiyokehotel.com/",
+  "phone": "+6626563456",
+  "email": null,
+  "wikipedia": null,
+  "rooms": 673,
+  "checkin": null,
+  "checkout": null,
+  "tz": "Asia/Bangkok",
+  "amenities": [
+   "wifi"
+  ],
+  "photos": [
+   {
+    "url": "img/fb/f6.webp",
+    "credit": "Recal Media recalmedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Negombo_Beach_resort_pool_(Unsplash).jpg",
+    "license": "CC0",
+    "real": false,
+    "file": "f6.webp"
+   },
+   {
+    "url": "img/fb/f7.webp",
+    "credit": "Basile Morin",
+    "page": "https://commons.wikimedia.org/wiki/File:Canopy_bed_of_Amantaka_Suite_in_Amantaka_luxury_Resort_%26_Hotel_in_Luang_Prabang_Laos_5x4.jpg",
+    "license": "CC BY-SA 4.0",
+    "real": false,
+    "file": "f7.webp"
+   }
+  ],
+  "slug": "baiyoke-sky-hotel-w443491486",
+  "citySlug": "bangkok",
+  "roomTypes": [
+   {
+    "code": "std",
+    "name": "Standard Room",
+    "beds": "1 queen bed",
+    "sizeSqm": 24,
+    "sleeps": 2,
+    "baseRate": 135,
+    "perks": [
+     "Free cancellation",
+     "Wi-Fi"
+    ],
+    "refundable": true,
+    "inventory": 8
+   },
+   {
+    "code": "dlx",
+    "name": "Deluxe Room",
+    "beds": "1 king bed",
+    "sizeSqm": 32,
+    "sleeps": 2,
+    "baseRate": 182,
+    "perks": [
+     "Free cancellation",
+     "Breakfast included"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "fam",
+    "name": "Family Room",
+    "beds": "2 double beds",
+    "sizeSqm": 42,
+    "sleeps": 4,
+    "baseRate": 230,
+    "perks": [
+     "Breakfast included",
+     "Free cancellation"
+    ],
+    "refundable": true,
+    "inventory": 5
+   },
+   {
+    "code": "sui",
+    "name": "Executive Suite",
+    "beds": "1 king bed + lounge",
+    "sizeSqm": 58,
+    "sleeps": 3,
+    "baseRate": 324,
+    "perks": [
+     "Breakfast included",
+     "Lounge access",
+     "Non-refundable"
+    ],
+    "refundable": false,
+    "inventory": 3
+   }
+  ]
+ }
+]

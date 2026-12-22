@@ -1,0 +1,114 @@
+using System.Text.Json.Serialization;
+using LuxuryStay.Api.Contracts;
+using LuxuryStay.Api.Data;
+using LuxuryStay.Api.Endpoints;
+using LuxuryStay.Api.Infrastructure;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+if (Environment.GetEnvironmentVariable("PORT") is { Length: > 0 } port)
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
+var schema = Database.Schema(builder.Configuration);
+var connectionString = Database.ConnectionString(builder.Configuration, schema);
+
+builder.Services.AddDbContext<LuxuryStayDbContext>(o => o.UseNpgsql(connectionString, npg =>
+{
+    npg.MigrationsHistoryTable("__EFMigrationsHistory", schema);
+}));
+builder.Services.ConfigureHttpJsonOptions(o =>
+{
+    o.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+});
+builder.Services.AddProblemDetails(options =>
+{
+    options.CustomizeProblemDetails = ctx =>
+    {
+        ctx.ProblemDetails.Extensions["traceId"] = ctx.HttpContext.TraceIdentifier;
+        ctx.ProblemDetails.Instance = ctx.HttpContext.Request.Path;
+    };
+});
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.SwaggerDoc("v1", new()
+    {
+        Title = "LuxuryStay API",
+        Version = "v1",
+        Description = "Hotels, per-night availability and reservations for the LuxuryStay Angular app.",
+    });
+});
+
+var origins = (Environment.GetEnvironmentVariable("CORS_ORIGINS")
+               ?? builder.Configuration["Cors:Origins"]
+               ?? "http://localhost:4200")
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
+    .WithOrigins(origins)
+    .AllowAnyHeader()
+    .AllowAnyMethod()
+    .WithExposedHeaders("Location")));
+
+var app = builder.Build();
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+});
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.UseCors();
+app.UseStaticFiles();
+app.UseSwagger();
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "LuxuryStay API v1");
+    c.DocumentTitle = "LuxuryStay API";
+});
+
+app.MapHotelsEndpoints();
+app.MapBookingsEndpoints();
+
+app.MapGet("/api/health", async (LuxuryStayDbContext db, CancellationToken ct) =>
+{
+    var hotels = await db.Hotels.CountAsync(ct);
+    return Results.Ok(new HealthDto("ok", "up", hotels, schema));
+}).WithTags("Health").WithName("Health");
+
+app.MapGet("/", () => Results.Redirect("/swagger"));
+
+// Unknown routes answer with a problem document too, so a client never has to parse HTML.
+app.MapFallback((HttpContext ctx) => Results.Problem(
+    title: "Not found",
+    detail: $"No endpoint matches {ctx.Request.Method} {ctx.Request.Path}.",
+    statusCode: StatusCodes.Status404NotFound,
+    instance: ctx.Request.Path,
+    extensions: new Dictionary<string, object?> { ["traceId"] = ctx.TraceIdentifier }));
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<LuxuryStayDbContext>();
+    var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("Startup");
+    var migrate = !string.Equals(Environment.GetEnvironmentVariable("MIGRATE_ON_STARTUP"), "false", StringComparison.OrdinalIgnoreCase);
+    if (migrate)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                await Database.InitializeAsync(db, schema, logger, CancellationToken.None);
+                break;
+            }
+            catch (Exception ex) when (attempt < 6)
+            {
+                logger.LogWarning(ex, "Database not ready (attempt {Attempt}); retrying in 3s", attempt);
+                await Task.Delay(TimeSpan.FromSeconds(3));
+            }
+        }
+    }
+    logger.LogInformation("LuxuryStay API ready. Schema {Schema}", schema);
+}
+
+app.Run();

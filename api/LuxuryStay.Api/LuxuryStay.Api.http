@@ -1,0 +1,51 @@
+@host = http://localhost:5080
+@token = 4f1c9a7b2e6d4c8a
+
+### Health
+GET {{host}}/api/health
+
+### Cities
+GET {{host}}/api/cities
+
+### Search: Dubai, two weeks out
+GET {{host}}/api/hotels?city=Dubai&checkIn=2027-01-05&checkOut=2027-01-08&adults=2&rooms=1
+
+### Search: five stars with a pool, under $300
+GET {{host}}/api/hotels?minStars=5&amenities=pool&maxPrice=300&sort=price-asc
+
+### One hotel
+GET {{host}}/api/hotels/jumeirah-beach-hotel-w10316322
+
+### Rooms and stay totals
+GET {{host}}/api/hotels/jumeirah-beach-hotel-w10316322/rooms?checkIn=2027-01-05&checkOut=2027-01-08&adults=2&rooms=1
+
+### Availability for one night
+GET {{host}}/api/hotels/jumeirah-beach-hotel-w10316322/availability?date=2027-01-05
+
+### Availability for a stay
+GET {{host}}/api/hotels/jumeirah-beach-hotel-w10316322/availability?checkIn=2027-01-05&checkOut=2027-01-08
+
+### Create a booking
+POST {{host}}/api/bookings
+Content-Type: application/json
+X-Guest-Token: {{token}}
+
+{
+  "hotelId": "jumeirah-beach-hotel-w10316322",
+  "roomType": "dlx",
+  "checkIn": "2027-01-05",
+  "checkOut": "2027-01-08",
+  "adults": 2,
+  "rooms": 1,
+  "guestName": "Ahmed Sobhi",
+  "guestEmail": "ahmed@example.com",
+  "guestPhone": "+201113098718",
+  "notes": "High floor if possible"
+}
+
+### My bookings for this browser
+GET {{host}}/api/bookings
+X-Guest-Token: {{token}}
+
+### Cancel
+POST {{host}}/api/bookings/LS6X9PZA/cancel

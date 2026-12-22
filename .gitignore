@@ -43,3 +43,8 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 storybook-static
+
+# .NET API
+api/**/bin/
+api/**/obj/
+*.user
