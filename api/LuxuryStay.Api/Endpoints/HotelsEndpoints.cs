@@ -105,7 +105,7 @@ public static class HotelsEndpoints
             var best = offers.Count > 0 ? offers.Min(x => stay is null ? x.Room.BaseRate : x.Stats.MinRate) : 0m;
             var available = stay is null || offers.Count > 0;
             var left = offers.Count > 0 && stay is not null ? offers.Max(x => x.Stats.MinAvailable) : (int?)null;
-            return (Hotel: h, Price: best, Available: available, Left: left);
+            return (Hotel: h, Price: best, Available: available, Left: left, Types: offers.Count);
         }).ToList();
 
         var filtered = priced.Where(x => x.Price > 0
@@ -129,7 +129,7 @@ public static class HotelsEndpoints
         var baseUrl = Mapping.BaseUrl(req);
 
         return Results.Ok(new PagedResult<HotelDto>(
-            items.Select(x => Mapping.Summary(x.Hotel, baseUrl, x.Price, x.Left, x.Available)).ToArray(),
+            items.Select(x => Mapping.Summary(x.Hotel, baseUrl, x.Price, x.Left, x.Available, x.Types)).ToArray(),
             page, pageSize, total, (int)Math.Ceiling(total / (double)pageSize)));
     }
 

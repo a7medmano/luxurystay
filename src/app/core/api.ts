@@ -59,7 +59,7 @@ export interface HotelDto {
   rooms?: number; checkIn?: string; checkOut?: string; timeZone: string; description?: string; descriptionUrl?: string;
   pricePerNight: number; currency: string; amenities: string[]; photos: Photo[];
   roomTypes?: { id: string; name: string; beds: string; sizeSqm: number; sleeps: number; baseRate: number; perks: string[]; refundable: boolean }[];
-  roomsAvailable: number | null; available: boolean;
+  roomsAvailable: number | null; available: boolean; roomTypesAvailable?: number;
 }
 
 export interface Paged<T> { items: T[]; page: number; pageSize: number; total: number; totalPages: number; }
@@ -80,6 +80,7 @@ export function toHotel(d: HotelDto): Hotel {
     pricePerNight: Math.round(d.pricePerNight), currency: d.currency,
     wifi: has('wifi'), pool: has('pool'), parking: has('parking'), breakfast: has('breakfast'), ac: has('ac'),
     amenities: d.amenities, photos: d.photos, roomsAvailable: d.roomsAvailable, available: d.available,
+    roomTypesAvailable: d.roomTypesAvailable,
     description: d.description, descriptionUrl: d.descriptionUrl,
     roomTypes: d.roomTypes?.map(r => ({ id: r.id, name: r.name, beds: r.beds, size: r.sizeSqm, sleeps: r.sleeps, mult: 0, perks: r.perks, refundable: r.refundable, rate: r.baseRate })),
   };

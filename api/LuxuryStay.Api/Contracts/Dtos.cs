@@ -6,7 +6,8 @@ public record HotelDto(
     string Id, string Slug, string Name, string Type, string City, string Area, string Address, string Country,
     double Lat, double Lon, int? Stars, string? Website, string? Phone, string? Email, string? Wikipedia,
     int? Rooms, string? CheckIn, string? CheckOut, string TimeZone,
-    decimal PricePerNight, string Currency, string[] Amenities, PhotoDto[] Photos, int? RoomsAvailable, bool Available);
+    decimal PricePerNight, string Currency, string[] Amenities, PhotoDto[] Photos, int? RoomsAvailable, bool Available,
+    int RoomTypesAvailable);
 
 public record RoomTypeDto(string Id, string Name, string Beds, int SizeSqm, int Sleeps, decimal BaseRate, string[] Perks, bool Refundable);
 

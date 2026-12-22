@@ -17,10 +17,12 @@ public static class Mapping
     private static string[] Amenities(Hotel h) =>
         h.Amenities.Select(a => a.AmenityCode).OrderBy(c => c).ToArray();
 
-    public static HotelDto Summary(Hotel h, string baseUrl, decimal pricePerNight, int? roomsAvailable, bool available) =>
+    public static HotelDto Summary(Hotel h, string baseUrl, decimal pricePerNight, int? roomsAvailable, bool available,
+        int roomTypesAvailable) =>
         new(h.Slug, h.Slug, h.Name, h.Type, h.City, h.Area, h.Address, h.Country, h.Lat, h.Lon, h.Stars,
             h.Website, h.Phone, h.Email, h.Wikipedia, h.RoomCount, h.CheckIn, h.CheckOut, h.TimeZone,
-            decimal.Round(pricePerNight, 0), Currency, Amenities(h), Photos(h, baseUrl), roomsAvailable, available);
+            decimal.Round(pricePerNight, 0), Currency, Amenities(h), Photos(h, baseUrl), roomsAvailable, available,
+            roomTypesAvailable);
 
     public static HotelDetailDto Detail(Hotel h, string baseUrl, decimal pricePerNight, int? roomsAvailable, bool available) =>
         new(h.Slug, h.Slug, h.Name, h.Type, h.City, h.Area, h.Address, h.Country, h.Lat, h.Lon, h.Stars,

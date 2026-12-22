@@ -7,10 +7,11 @@ import { lookaheadWindow, roomStays } from '../core/availability';
 import { Hotel, RoomOffer } from '../core/models';
 import { HotelPhoto } from '../core/hotel-photo';
 import { HotelMap } from '../core/hotel-map';
+import { AvailabilityCalendar } from '../core/availability-calendar';
 import { addDays, formatDay, formatRange, offsetLabel, timeInZone, toIso } from '../core/dates';
 
 @Component({
-  imports: [RouterLink, HotelPhoto, HotelMap],
+  imports: [RouterLink, HotelPhoto, HotelMap, AvailabilityCalendar],
   template: `
   <div class="wrap detail">
     <a class="back" routerLink="/hotels" [queryParams]="back()">
@@ -133,6 +134,11 @@ import { addDays, formatDay, formatRange, offsetLabel, timeInZone, toIso } from 
                 </div>
               }
             </div>
+          </div>
+          <div class="block">
+            <h2>Availability calendar</h2>
+            <p class="mut small" style="margin-bottom:14px">Rooms still free on each night, live from the API. Pick dates above to book.</p>
+            <app-availability-calendar [hotelId]="h.id" />
           </div>
         </div>
 

@@ -7,6 +7,7 @@ export interface Hotel {
   pricePerNight: number; currency?: string; tz?: string;
   wifi?: boolean; pool?: boolean; parking?: boolean; breakfast?: boolean; ac?: boolean;
   amenities?: string[]; photos?: Photo[]; roomsAvailable?: number | null; available?: boolean;
+  roomTypesAvailable?: number;
   description?: string; descriptionUrl?: string; roomTypes?: RoomType[];
 }
 export interface SearchParams { city: string; checkIn: string; checkOut: string; adults: number; rooms: number; }
