@@ -2,112 +2,129 @@
 
 Built: 2026
 
-A hotel booking front end built with Angular. Search real hotels by city, dates and guests, filter and sort
-the results, open a hotel page with rooms and rates, and reserve a room in a few steps. It has no backend:
-reservations are saved in the browser's localStorage only, and no payment is taken.
+A hotel booking app: search hotels by city, dates and guests, filter and sort the results, open a hotel page
+with rooms and rates, and reserve a room in a few steps.
 
-Live: https://luxurystay-ng.vercel.app/
+The catalogue, rates, availability and reservations all come from a real ASP.NET Core API backed by PostgreSQL,
+so the app works the same on any device and "My trips" survives a cleared browser.
 
-## Screenshots
+- App: https://luxurystay-ng.vercel.app/
+- API: https://luxurystay-api-tmb8.onrender.com/api
+- API docs (Swagger): https://luxurystay-api-tmb8.onrender.com/swagger
 
-Live demo: https://luxurystay-ng.vercel.app/
+The API runs on a free Render instance, so the first request after a quiet spell can take ~30 seconds to wake.
 
 <p>
-  <img src="docs/screenshots/desktop.webp" alt="luxurystay on desktop" width="68%" />
-  <img src="docs/screenshots/mobile.webp" alt="luxurystay on a phone" width="22%" />
+  <img src="docs/screenshots/desktop.webp" alt="LuxuryStay on desktop" width="68%" />
+  <img src="docs/screenshots/mobile.webp" alt="LuxuryStay on a phone" width="22%" />
 </p>
 
-## Stack
+## Repository layout
 
-- Angular 22.3 (standalone components, signals, built-in control flow), TypeScript 6.0, RxJS 7.8
-- `HttpClient` with a functional interceptor that drives the loading bar
-- Hash routing (`withHashLocation`), so the build runs from any static host or subfolder
-- **PrimeNG 21** (Aura theme, dark): date pickers in the search bar, toast notifications, tags
-- **FullCalendar 6**: month calendar of saved reservations on the My trips page
-- **Leaflet**: interactive hotel map (OpenStreetMap tiles) on the hotel page
-- **Angular CDK**: Dialog (focus trap, Escape to close) for the cancel confirmation, `LiveAnnouncer` for screen-reader result counts
-- **Storybook 11**: stories for the hotel card, trip calendar and confirm dialog
-- **Date and time handling** in `core/dates.ts`: stay dates are plain calendar days, nights are counted in UTC so DST never changes them, ranges use `Intl.DateTimeFormat.formatRange`, relative text uses `Intl.RelativeTimeFormat`, and the hotel page shows the hotel's local time and UTC offset from its IANA time zone
-- Plain SCSS for the design system, fonts Bricolage Grotesque and Archivo from Google Fonts
-- No backend, no API keys, no environment variables
-- Node 20+ and npm 10+. `.npmrc` sets `legacy-peer-deps` because PrimeNG 21 declares Angular 21 as its peer; it runs on Angular 22 here. (PrimeNG 22 shows a licence banner without a key, so 21, which is MIT, is used.)
+```
+src/                    Angular 22 app (standalone components, signals)
+api/LuxuryStay.Api/     ASP.NET Core 11 API (minimal APIs, EF Core, Npgsql)
+api/Dockerfile          Container image used by Render
+```
+
+## API
+
+Base URL `https://luxurystay-api-tmb8.onrender.com/api`. Interactive docs at `/swagger`.
+
+| Method | Path | What it does |
+| --- | --- | --- |
+| `GET` | `/health` | Service and database status, plus the seeded hotel count |
+| `GET` | `/cities` | Cities with a hotel count, for the search bar and the destinations grid |
+| `GET` | `/hotels` | Search: `city`, `q`, `minStars`, `type`, `amenities` (repeatable), `minPrice`, `maxPrice`, `checkIn`, `checkOut`, `adults`, `rooms`, `sort`, `page`, `pageSize` |
+| `GET` | `/hotels/{id}` | One hotel with photos, amenities and its room types |
+| `GET` | `/hotels/{id}/rooms` | Room types with the nightly rate for a stay (`checkIn`, `checkOut`) |
+| `GET` | `/hotels/{id}/availability` | Rooms left for one night (`date`) or each night of a range (`checkIn`, `checkOut`) |
+| `POST` | `/bookings` | Create a reservation, returns the booking with a reference |
+| `GET` | `/bookings` | The caller's reservations (guest token header) |
+| `GET` | `/bookings/{reference}` | One reservation |
+| `POST` | `/bookings/{reference}/cancel` | Cancel a reservation |
+| `DELETE` | `/bookings/{reference}` | Same as cancel |
+
+Search example:
+
+```bash
+curl "https://luxurystay-api-tmb8.onrender.com/api/hotels?city=Dubai&checkIn=2027-01-05&checkOut=2027-01-08&adults=2&rooms=1&minStars=5&sort=price"
+```
+
+Reserve example (the guest token is any id the browser generates once and keeps in `localStorage`; it is how a
+guest sees their own bookings without an account):
+
+```bash
+curl -X POST https://luxurystay-api-tmb8.onrender.com/api/bookings \
+  -H 'Content-Type: application/json' \
+  -H 'X-Guest-Token: demo-guest-token' \
+  -d '{"hotelId":"h-tel-raphael-n926929568","roomType":"dlx","checkIn":"2027-01-05","checkOut":"2027-01-08","adults":2,"rooms":1,"guestName":"Ahmed Sobhi","guestEmail":"ahmed@example.com","guestPhone":"+201000000000"}'
+```
+
+Errors follow RFC 9457 (`application/problem+json`) with `type`, `title`, `status`, `detail`, `instance` and a
+`traceId`. Validation failures return 400 with an `errors` object keyed by field; a missing hotel or booking is
+404; a room that is no longer available is 409.
+
+## Data
+
+`api/LuxuryStay.Api/Data/seed-hotels.json` is an embedded resource with 48 properties across eight cities
+(Dubai, Paris, London, Rome, Barcelona, Istanbul, Cairo, New York). Each hotel has its address and coordinates
+from OpenStreetMap, photos with credits from Wikimedia Commons, amenities, and four room types. Seeding runs
+once on an empty database and writes per-night availability for the next 180 nights.
+
+Hotel names, addresses and photos are real (OpenStreetMap, Wikimedia Commons). Rates, availability and room
+types are sample data generated for this project.
+
+## Database
+
+The API expects a PostgreSQL database and keeps everything in its own schema, so it can share an instance with
+other apps:
+
+- `Database:Schema` (or `LUXURYSTAY_SCHEMA`) sets the schema, default `luxurystay`.
+- The connection string is built with `Search Path` set to that schema and EF Core keeps its migrations history
+  in `__EFMigrationsHistory` inside it, so nothing is ever created in or dropped from `public`.
+- Migrations are applied automatically at startup.
 
 ## Run locally
 
+Requirements: .NET 11 SDK, Node 20+ and a PostgreSQL 14+ database.
+
 ```bash
+# API on http://localhost:5080 (Swagger at /swagger)
+cd api/LuxuryStay.Api
+export ConnectionStrings__LuxuryStay="Host=localhost;Port=5432;Database=luxurystay;Username=postgres;Password=postgres"
+dotnet run
+
+# App on http://localhost:4200, calling the API through the dev proxy in proxy.conf.json
 npm install
-npm start        # http://localhost:4200
-npm test         # unit tests (Vitest through the Angular test builder)
-npm run storybook   # component stories on http://localhost:6006
+npm start
 ```
 
-## Build
-
-```bash
-npx ng build --base-href ./
-```
-
-Output: `dist/luxurystay/browser`. Asset paths are relative and routes live after `#`, so no rewrites are needed.
+`npm test` runs the unit tests (Vitest through the Angular test builder).
 
 ## Deploy
 
-Any static host works. Upload the contents of `dist/luxurystay/browser` so `index.html` is at the web root.
-On Vercel: framework preset Angular (or Other), output directory `dist/luxurystay/browser`.
-This folder is not a git repository and has no `.vercel` link, so nothing deploys automatically.
+- **API** – Render web service from `api/Dockerfile`, root directory `api`. Environment variables:
+  `DATABASE_URL` (Render Postgres connection string), `LUXURYSTAY_SCHEMA=luxurystay`,
+  `CORS_ORIGINS=https://luxurystay-ng.vercel.app,http://localhost:4200`. Render sets `PORT`; the app binds to it.
+- **App** – Vercel, static build. `vercel.json` builds `dist/luxurystay/browser` with `@vercel/static-build` and
+  serves it with a filesystem fallback. The API base URL is chosen in `src/app/core/api.ts`: `/api` on
+  localhost (dev proxy) and the Render URL everywhere else, unless `window.__LS_API__` overrides it.
 
-## Tests
+## Stack
 
-20 unit tests (Vitest, run with `npm test`): date maths across DST and leap days, stay validation, time zone offsets,
-the search bar (seeding, check-out follows check-in, past dates and empty city rejected, ISO query params), and the
-booking storage in `HotelService`. There is no automated end-to-end suite in the repo; the search, hotel page, booking,
-calendar and cancel flow was driven in headless Chrome by hand-written scripts during development and is not included.
+- **Angular 22.3** – standalone components, signals, built-in control flow, hash routing (`withHashLocation`)
+- **ASP.NET Core 11** – minimal APIs, EF Core 11, Npgsql, Swashbuckle, RFC 9457 problem details
+- **PostgreSQL** – hotels, photos, amenities, room types, per-night availability, bookings
+- **Tailwind CSS 4** utilities plus a Sass token layer (`src/styles/_tokens.scss`): colours, radii, type,
+  spacing and breakpoints live as Sass variables and are emitted as CSS custom properties; component styles are
+  written as Tailwind utilities in `src/styles.scss` and the component stylesheets
+- **PrimeNG 21** (Aura, dark) date pickers, toasts and tags, **FullCalendar 6** for the trips calendar,
+  **Leaflet** for the hotel map, **Angular CDK** for the cancel dialog
+- **Storybook 11** stories for the hotel card, trip calendar and confirm dialog
+- Fonts Bricolage Grotesque and Archivo from Google Fonts
 
-## Folder structure
+## Credits
 
-```
-src/app/
-  app.ts, app.html     shell: header, footer, mobile menu, loading bar
-  app.routes.ts        routes: /, /hotels, /hotel/:id, /book/:id, /trips
-  core/                models, hotel.service (API calls), dates (date/time helpers), photo.service, search bar (PrimeNG),
-                       hotel card, hotel map (Leaflet), trip calendar (FullCalendar), confirm dialog (CDK), loading interceptor
-  core/*.stories.ts    Storybook stories
-  core/*.spec.ts       unit tests
-  pages/               home, results, detail, booking, trips
-src/styles.scss        design tokens and all styles
-public/img/            hero, city, hotel and fallback photos, plus manifest.json
-```
-
-## What is real vs demo
-
-**Real, fetched live in the browser** (free, no API keys):
-
-- Hotel names, addresses, coordinates: OpenStreetMap via Photon (photon.komoot.io)
-- Hotel details (stars, website, phone, amenities): Nominatim (nominatim.openstreetmap.org)
-- City geocoding: Open-Meteo geocoding API
-- Hotel descriptions: Wikipedia summary API, when the OSM entry links a Wikipedia page
-- Map: Leaflet with OpenStreetMap tiles
-- Photos for hotels without a bundled one: live Wikimedia Commons lookup, cached in localStorage
-- Bundled photos: 16 hotels have a freely licensed Wikimedia Commons photo of that exact hotel, with author and licence credited on the image
-- Hero and city photos: Wikimedia Commons, credited on the home page
-
-The public Photon and Nominatim servers are rate limited, so heavy use can slow or fail searches.
-
-**Demo, generated in the app** (labelled as estimates in the UI):
-
-- Nightly rates: derived from star rating plus a per-hotel offset. Not live prices.
-- Room types and their prices: four fixed types (Standard, Deluxe, Family, Executive Suite) with price multipliers.
-- Taxes: a flat 12%.
-- Cancellation terms.
-- There is no live availability, inventory or pricing feed.
-
-**Stored only in the browser:**
-
-- Reservations: localStorage key `ls_bookings`. Confirming saves the reservation on the device and does not contact
-  any hotel. No card is collected and nothing is charged.
-- "My trips" reads only from that local list.
-
-**Photos:** no hotel-website images are in the repository. Every photo of a specific hotel is a freely licensed
-Wikimedia Commons image (CC BY, CC BY-SA or CC0) with author and licence shown on the image. 16 hotels ship with
-one bundled; others are looked up live on Commons, and only accepted when the file name carries the full hotel name
-and the location matches. Hotels with no match show one of 8 bundled stock images labelled "Illustrative photo",
-never a photo of a different hotel.
+Hotel data © OpenStreetMap contributors. Photos from Wikimedia Commons under their own licences, credited on
+each image. Map tiles © OpenStreetMap contributors.

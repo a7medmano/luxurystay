@@ -202,15 +202,10 @@ svg { display: block; }
 .search .f input[type='date'] { color-scheme: dark; }
 .search .go { @apply mt-1 sm2:col-span-full lg2:col-auto; }
 .search .go .btn { @apply w-full px-5 py-[15px] lg2:h-full lg2:min-h-[54px] lg2:w-auto lg2:px-[26px] lg2:py-0; }
-.search .go .btn { width: 100%; padding: 15px 20px; }
 .search .err { grid-column: 1 / -1; margin: 4px 4px 0; }
 
 .search-card {
-  margin-top: 18px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: 20px;
-  padding: 10px;
+  @apply mt-[18px] rounded-[20px] border border-solid border-line bg-card p-[10px];
 }
 
 /* ---------------------------------------------------------------- hotel cards */
@@ -276,7 +271,7 @@ svg { display: block; }
   @apply rounded-[20px] border border-solid border-line bg-card p-[6px] sm2:sticky sm2:top-[88px] sm2:p-1;
 }
 .filters-toggle {
-  @apply flex w-full cursor-pointer items-center justify-between border-0 bg-transparent px-4 py-[14px] text-[14.5px] font-bold text-white sm2:hidden;
+  @apply flex w-full cursor-pointer items-center justify-between border-0 bg-transparent px-4 py-[14px] text-[14.5px] font-bold leading-[normal] text-white sm2:hidden;
 }
 .filters-toggle svg { @apply h-4 w-4 fill-none stroke-current transition-transform duration-[250ms] [stroke-width:2]; }
 .filters.open .filters-toggle svg { @apply rotate-180; }
@@ -291,8 +286,10 @@ svg { display: block; }
 }
 .finput,
 .fselect {
-  @apply w-full rounded-[12px] border border-solid border-line bg-[#0d0d12] px-3 py-[11px] text-[14px] font-medium text-white focus:border-acc focus:outline-none;
+  @apply w-full rounded-[12px] border border-solid border-line bg-[#0d0d12] px-3 py-[11px] text-[14px] font-medium leading-[normal] text-white;
 }
+.finput:focus,
+.fselect:focus { @apply border-acc outline-none; }
 .fselect { @apply cursor-pointer appearance-none; }
 
 .range-head { @apply mb-[6px] flex items-baseline justify-between; }
@@ -308,7 +305,7 @@ input[type='checkbox'], input[type='radio'] { @apply h-4 w-4 cursor-pointer acce
 .list-h .count b { @apply text-white; }
 .sort { @apply flex items-center gap-2 text-[13px] text-mut; }
 .sort select {
-  @apply cursor-pointer appearance-none rounded-pill border border-solid border-line bg-chip py-[9px] pl-3 pr-[30px] text-[13.5px] font-semibold leading-[18px] h-[38px] text-white;
+  @apply cursor-pointer appearance-none rounded-pill border border-solid border-line bg-chip py-[9px] pl-3 pr-[30px] text-[13.5px] font-semibold leading-[18px] text-white;
   background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9aa6' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
@@ -361,7 +358,6 @@ small.err, .field-err {
 .dhead .h1 { @apply mb-2; }
 .dhead .addr { @apply flex items-center gap-[6px] text-[14px] text-mut; }
 .dhead .addr svg { @apply h-[14px] w-[14px] fill-none stroke-current [stroke-width:1.8]; }
-.dhead .dmeta { @apply mt-3 flex flex-wrap gap-2; }
 
 .dgrid { @apply grid grid-cols-1 gap-[22px] pt-[22px] sm2:grid-cols-[1fr_300px] sm2:gap-[26px] lg2:grid-cols-[1fr_320px] lg2:gap-8; }
 
@@ -428,9 +424,12 @@ small.err, .field-err {
 .panel input:not([type='checkbox']):not([type='radio']),
 .panel select,
 .panel textarea {
-  @apply mt-[6px] block w-full rounded-[12px] border border-solid border-line bg-[#0d0d12] px-3 py-[11px] text-[14.5px] font-medium text-white focus:border-acc focus:outline-none;
+  @apply mt-[6px] block w-full rounded-[12px] border border-solid border-line bg-[#0d0d12] px-3 py-[11px] text-[14.5px] font-medium leading-[normal] text-white;
   color-scheme: dark;
 }
+.panel input:focus,
+.panel select:focus,
+.panel textarea:focus { @apply border-acc outline-none; }
 .panel textarea { @apply min-h-[84px] resize-y; }
 .panel .chk { @apply mt-[10px]; }
 
@@ -461,34 +460,25 @@ small.err, .field-err {
 .assure svg { width: 15px; height: 15px; flex: none; fill: none; stroke: var(--acc2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------------------------------------------------------------- trips */
-.trips { display: grid; gap: 12px; }
+.trips { @apply grid gap-3; }
 .trip {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  border-radius: 18px;
-  padding: 16px;
-  transition: border-color 0.25s;
+  @apply flex flex-col gap-[14px] rounded-[18px] border border-solid border-line bg-card p-4 transition-[border-color] duration-[250ms] hover:border-[rgba(139,92,246,.5)] sm2:flex-row sm2:items-center sm2:justify-between;
 }
-.trip:hover { border-color: rgba(139, 92, 246, 0.5); }
-.trip .tname { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 16px; font-weight: 700; }
-.trip .tmeta { font-size: 13px; color: var(--mut); margin-top: 4px; }
-.trip .tfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line2); padding-top: 12px; }
-.trip .ttotal { font-size: 13px; color: var(--mut); }
-.trip .ttotal b { color: #fff; font-size: 16px; }
+.trip .tname { @apply flex flex-wrap items-center gap-2 text-[16px] font-bold; }
+.trip .tmeta { @apply mt-1 text-[13px] text-mut; }
+.trip .tfoot { @apply flex items-center justify-between gap-3 border-t border-solid border-line2 pt-3 sm2:flex-col sm2:items-end sm2:gap-2 sm2:border-t-0 sm2:pt-0; }
+.trip .ttotal { @apply text-[13px] text-mut; }
+.trip .ttotal b { @apply text-[16px] text-white; }
 
 /* ---------------------------------------------------------------- footer */
-.foot { border-top: 1px solid var(--line); margin-top: var(--sect); padding: 34px 0 40px; }
-.foot-grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
-.foot .logo { margin-bottom: 10px; }
-.foot p { font-size: 13px; color: var(--mut2); line-height: 1.6; max-width: 46ch; }
-.foot h4 { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mut2); margin-bottom: 10px; }
-.foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.foot ul a { font-size: 13.5px; color: #c8c8d2; }
-.foot ul a:hover { color: var(--acc2); }
-.foot .fine { margin-top: 26px; font-size: 11.5px; color: #5f5f6a; max-width: none; }
+.foot { @apply mt-[var(--sect)] border-t border-solid border-line py-[34px] pb-10; }
+.foot-grid { @apply mx-auto grid max-w-[1200px] grid-cols-1 gap-6 px-[var(--gutter)] sm2:grid-cols-[1.4fr_1fr_1fr] sm2:gap-8; }
+.foot .logo { @apply mb-[10px]; }
+.foot p { @apply max-w-[46ch] text-[13px] leading-[1.6] text-mut2; }
+.foot h4 { @apply mb-[10px] text-[11px] uppercase tracking-[.16em] text-mut2; }
+.foot ul { @apply m-0 grid list-none gap-2 p-0; }
+.foot ul a { @apply text-[13.5px] text-[#c8c8d2] hover:text-acc2; }
+.foot .fine { @apply mt-[26px] max-w-none text-[11.5px] text-[#5f5f6a]; }
 
 /* ---------------------------------------------------------------- load-in */
 @keyframes rise {
@@ -498,34 +488,9 @@ small.err, .field-err {
 .section-head, .cards, .dests, .feat, .res-head, .filters, .list { animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .cards, .dests, .feat { animation-delay: 0.08s; }
 
-/* ---------------------------------------------------------------- reveal */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.reveal.in { opacity: 1; transform: none; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
-}
-
-/* ---------------------------------------------------------------- 720px+ */
-@media (min-width: 720px) {
-
-
-
-
-
-
-
-  .trip { flex-direction: row; align-items: center; justify-content: space-between; }
-  .trip .tfoot { border-top: 0; padding-top: 0; flex-direction: column; align-items: flex-end; gap: 8px; }
-
-  .foot-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
-}
-
-/* ---------------------------------------------------------------- 1000px+ */
-@media (min-width: 1000px) {
-
 }
 
 /* ---- Leaflet pin ---- */
@@ -541,7 +506,7 @@ small.err, .field-err {
 .trip-cal .fc-toolbar-title { font-size: 1.05rem; font-weight: 700; }
 .trip-cal .fc-event { cursor: pointer; font-size: 12px; padding: 1px 4px; }
 .trip-cal a { color: inherit; }
-.trip.hl { outline: 2px solid var(--acc); outline-offset: 3px; transition: outline-color .3s; }
+.trip.hl { @apply outline outline-2 outline-acc outline-offset-[3px] transition-[outline-color] duration-300; }
 
 /* ---- CDK dialog ---- */
 .dlg-backdrop { background: rgba(0, 0, 0, .65); }
