@@ -1,6 +1,15 @@
 @use 'styles/tokens' as t;
+@reference './tailwind.css';
 
 @include t.tokens;
+
+/* Border defaults, the part of Tailwind's preflight this design relies on: without them a
+   single-side utility such as border-b leaves the other sides at the browser's 3px medium. */
+*, ::before, ::after {
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+}
 
 /* LuxuryStay — design system
    Same visual family as the portfolio build: black base, violet accent,
@@ -91,143 +100,66 @@ svg { display: block; }
 
 /* ---------------------------------------------------------------- header */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 60;
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s, background 0.3s;
+  @apply sticky top-0 z-[60] border-b border-solid border-transparent bg-[rgba(0,0,0,.7)] backdrop-blur-[16px] transition-[border-color,background] duration-300;
 }
-.site-header.scrolled { border-bottom-color: var(--line); background: rgba(0, 0, 0, 0.88); }
+.site-header.scrolled { @apply border-b-[var(--line)] bg-[rgba(0,0,0,.88)]; }
 
 .header-inner {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 12px var(--gutter);
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  @apply mx-auto flex max-w-[1320px] items-center gap-4 px-gutter py-3 sm2:py-[14px];
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-weight: 800;
-  font-size: 17px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  @apply inline-flex items-center gap-[2px] whitespace-nowrap text-[17px] font-extrabold tracking-[.02em] sm2:text-[19px];
 }
-.logo .brk { color: var(--acc); font-weight: 600; margin: 0 2px; }
+.logo .brk { @apply mx-[2px] font-semibold text-acc; }
 
-.nav { display: none; margin-left: auto; gap: 30px; font-weight: 600; font-size: 15px; }
-.nav a { color: #e4e4ea; transition: color 0.2s; }
-.nav a:hover, .nav a.on { color: var(--acc2); }
+.nav { @apply ml-auto hidden gap-[30px] text-[15px] font-semibold sm2:flex; }
+.nav a { @apply text-[#e4e4ea] transition-colors duration-200; }
+.nav a:hover, .nav a.on { @apply text-acc2; }
 
-.header-inner .head-cta { display: none; }
+.header-inner .head-cta { @apply hidden sm2:ml-0 sm2:inline-flex; }
 
 .burger {
-  margin-left: auto;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid var(--acc);
-  background: #0a0714;
-  color: #fff;
-  cursor: pointer;
+  @apply ml-auto grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-solid border-acc bg-[#0a0714] text-white sm2:hidden;
 }
-.burger svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.burger svg { @apply h-5 w-5 fill-none stroke-current [stroke-linecap:round] [stroke-width:2]; }
 
 .mobile-menu {
-  position: absolute;
-  top: 100%;
-  left: var(--gutter);
-  right: var(--gutter);
-  background: #0a0a0e;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow);
+  @apply absolute left-gutter right-gutter top-full flex flex-col rounded-[20px] border border-solid border-line bg-[#0a0a0e] p-2 shadow-[var(--shadow)] sm2:hidden;
 }
-.mobile-menu a {
-  padding: 14px 16px;
-  font-weight: 600;
-  border-radius: 12px;
-  color: #e4e4ea;
-}
-.mobile-menu a:hover { background: #14141b; color: var(--acc2); }
+.mobile-menu a { @apply rounded-[12px] px-4 py-[14px] font-semibold text-[#e4e4ea]; }
+.mobile-menu a:hover { @apply bg-[#14141b] text-acc2; }
 
 /* ---------------------------------------------------------------- buttons */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 13px 24px;
-  border-radius: var(--pill);
-  border: 1px solid var(--line);
-  background: var(--card2);
-  color: #fff;
-  font: 700 15px/1 var(--font);
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s, color 0.2s;
+  @apply inline-flex cursor-pointer items-center justify-center gap-[9px] rounded-pill border border-solid border-line bg-card2 px-6 py-[13px] text-[15px] font-bold leading-none text-white transition-[transform,box-shadow,border-color,background,color] duration-200;
 }
-.btn:hover { border-color: var(--acc); transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
-.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
-.btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn:hover { @apply -translate-y-0.5 border-acc; }
+.btn:active { @apply translate-y-0; }
+.btn[disabled] { @apply cursor-not-allowed opacity-45 shadow-none [transform:none]; }
+.btn svg { @apply h-[17px] w-[17px] fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]; }
 
 .btn-primary {
-  border-color: transparent;
-  background: linear-gradient(135deg, var(--acc-d), var(--acc-deep));
-  box-shadow: 0 0 26px rgba(139, 92, 246, 0.3);
+  @apply border-transparent bg-[linear-gradient(135deg,var(--acc-d),var(--acc-deep))] shadow-[0_0_26px_rgba(139,92,246,.3)];
 }
-.btn-primary:hover { box-shadow: 0 0 38px rgba(139, 92, 246, 0.5); border-color: transparent; }
+.btn-primary:hover { @apply border-transparent shadow-[0_0_38px_rgba(139,92,246,.5)]; }
 
 .btn-ghost {
-  background: #0a0714;
-  border: 1px solid var(--acc);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  @apply border border-solid border-acc bg-[#0a0714] text-[13px] uppercase tracking-[.1em];
 }
-.btn-ghost:hover { background: rgba(139, 92, 246, 0.12); }
+.btn-ghost:hover { @apply bg-[rgba(139,92,246,.12)]; }
 
-.btn-sm { padding: 10px 18px; font-size: 13.5px; }
-.btn-block { width: 100%; }
+.btn-sm { @apply px-[18px] py-[10px] text-[13.5px]; }
+.btn-block { @apply w-full; }
 
 .link-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: var(--acc2);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 2px;
-  transition: border-color 0.2s, gap 0.2s;
+  @apply inline-flex items-center gap-2 border-b border-solid border-transparent pb-0.5 text-[14.5px] font-bold text-acc2 transition-[border-color,gap] duration-200 hover:gap-3 hover:border-acc2;
 }
-.link-arrow:hover { border-color: var(--acc2); gap: 12px; }
-.link-arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.link-arrow svg { @apply h-4 w-4 fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2]; }
 
 /* ---------------------------------------------------------------- loading bar */
 .topbar {
-  position: fixed;
-  z-index: 200;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 100%;
-  background: linear-gradient(90deg, transparent, var(--acc), var(--acc2), var(--acc), transparent);
-  background-size: 60% 100%;
-  background-repeat: no-repeat;
-  animation: sweep 1.1s ease-in-out infinite;
+  @apply fixed left-0 top-0 z-[200] h-0.5 w-full bg-[linear-gradient(90deg,transparent,var(--acc),var(--acc2),var(--acc),transparent)] bg-[length:60%_100%] bg-no-repeat [animation:sweep_1.1s_ease-in-out_infinite];
 }
 @keyframes sweep {
   0% { background-position: -60% 0; }
@@ -814,12 +746,6 @@ small.err, .field-err {
 
 /* ---------------------------------------------------------------- 720px+ */
 @media (min-width: 720px) {
-  .header-inner { padding: 14px var(--gutter); }
-  .logo { font-size: 19px; }
-  .nav { display: flex; }
-  .header-inner .head-cta { display: inline-flex; margin-left: 0; }
-  .burger { display: none; }
-  .mobile-menu { display: none; }
 
   .hero { padding-top: 14px; }
   .hero-card { border-radius: 30px; }
