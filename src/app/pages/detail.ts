@@ -3,10 +3,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal, toObservable } from '@angular/core/rxjs-interop';
 import { switchMap, of, catchError, map } from 'rxjs';
 import { HotelService } from '../core/hotel.service';
+import { lookaheadWindow, roomStays } from '../core/availability';
 import { Hotel, RoomOffer } from '../core/models';
 import { HotelPhoto } from '../core/hotel-photo';
 import { HotelMap } from '../core/hotel-map';
-import { formatRange, offsetLabel, timeInZone } from '../core/dates';
+import { addDays, formatDay, formatRange, offsetLabel, timeInZone, toIso } from '../core/dates';
 
 @Component({
   imports: [RouterLink, HotelPhoto, HotelMap],
@@ -92,7 +93,7 @@ import { formatRange, offsetLabel, timeInZone } from '../core/dates';
             <h2>Rooms &amp; rates</h2>
             <p class="mut small" style="margin-bottom:14px">
               @if (stay()) { {{ stay() }} · }{{ nights() }} night{{ nights() > 1 ? 's' : '' }} · {{ adults() }} guest{{ adults() > 1 ? 's' : '' }} · {{ rooms() }} room{{ rooms() > 1 ? 's' : '' }}.
-              Room types and rates are illustrative estimates; the free data source has no live inventory.
+              Rooms left and nightly rates are the LuxuryStay API's live inventory for these dates.
             </p>
             <div class="rooms">
               @for (r of rooms_(); track r.id) {
@@ -100,13 +101,34 @@ import { formatRange, offsetLabel, timeInZone } from '../core/dates';
                   <div>
                     <h3>{{ r.name }}</h3>
                     <p class="rsub">{{ r.beds }} · {{ r.size }} m² · sleeps {{ r.sleeps }}</p>
+                    @if (nightsFor(r.id).length > 1) {
+                      <p class="rsub" style="margin-top:6px">
+                        Per night:
+                        @for (n of nightsFor(r.id); track n.date; let last = $last) {
+                          {{ day(n.date) }} · {{ n.left }} left{{ last ? '' : ' — ' }}
+                        }
+                      </p>
+                    }
                     <div class="perks">
                       @for (p of r.perks; track p) { <span class="chip2" [class.ok]="r.refundable">{{ p }}</span> }
+                      @if (stays().get(r.id); as st) {
+                        @if (st.left > 0) {
+                          <span class="chip2 ok">{{ st.left }} room{{ st.left > 1 ? 's' : '' }} left</span>
+                        } @else if (st.left === 0) {
+                          <span class="chip2 out">
+                            Sold out{{ st.soldUntil ? ' until ' + day(st.soldUntil) : '' }}{{ st.freeFrom ? ' · free from ' + day(st.freeFrom) : ' for these dates' }}
+                          </span>
+                        }
+                      }
                     </div>
                   </div>
                   <div class="rp">
                     <div class="amt"><b>\${{ r.nightly }}</b><small> /night</small><div class="tot">\${{ r.nightly * nights() * rooms() }} total</div></div>
-                    <a class="btn btn-primary btn-sm" routerLink="/book/{{ h.id }}" [queryParams]="bq(r.id)">Reserve</a>
+                    @if (soldOut(r.id)) {
+                      <span class="btn btn-sm sold-out" aria-disabled="true">Sold out</span>
+                    } @else {
+                      <a class="btn btn-primary btn-sm" routerLink="/book/{{ h.id }}" [queryParams]="bq(r.id)">Reserve</a>
+                    }
                   </div>
                 </div>
               }
@@ -119,7 +141,7 @@ import { formatRange, offsetLabel, timeInZone } from '../core/dates';
             <h3>From</h3>
             <div class="from"><b>\${{ h.pricePerNight }}</b><small>/night · est.</small></div>
             <a class="btn btn-primary btn-block" href="#rooms" (click)="jumpRooms($event)">Choose a room</a>
-            <p class="small mut" style="margin-top:10px;font-size:12px">Rates are estimates, not live prices. Nothing is charged.</p>
+            <p class="small mut" style="margin-top:10px;font-size:12px">Rates come from the LuxuryStay API. Nothing is charged.</p>
           </div>
           <div class="side-card">
             <h3>Location</h3>
@@ -161,6 +183,25 @@ export class Detail {
       : of([] as RoomOffer[]))),
     { initialValue: [] as RoomOffer[] },
   );
+
+  /** First night of the stay, or tonight when the page was opened without dates. */
+  ci = computed(() => this.q().get('in') || toIso(new Date()));
+  co = computed(() => this.q().get('out') || addDays(this.ci(), 1));
+  /** Live inventory for the stay plus the next 30 nights, so a sold-out room can say when it frees up. */
+  availability = toSignal(
+    toObservable(this.ci).pipe(switchMap(ci => this.svc.availability(this.id(), lookaheadWindow(ci)).pipe(catchError(() => of(null))))),
+    { initialValue: null },
+  );
+  stays = computed(() => roomStays(this.availability(), this.ci(), this.co()));
+  day = formatDay;
+  soldOut(id: string) { return this.stays().get(id)?.left === 0; }
+  /** Rooms left on each night of the chosen stay, so every date is visible. */
+  nightsFor(id: string) {
+    const room = this.availability()?.roomTypes.find(r => r.roomTypeId === id);
+    if (!room) return [];
+    const ci = this.ci(), co = this.co();
+    return room.nights.filter(n => n.date >= ci && n.date < co).map(n => ({ date: n.date, left: n.roomsAvailable }));
+  }
 
   adults = computed(() => +(this.q().get('adults') || 2));
   rooms = computed(() => +(this.q().get('rooms') || 1));

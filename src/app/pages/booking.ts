@@ -8,6 +8,7 @@ import { Hotel, Booking as B, RoomOffer, RoomType } from '../core/models';
 import { describeError } from '../core/api';
 import { defaultDates } from '../core/search-bar';
 import { formatDay, stayError } from '../core/dates';
+import { lookaheadWindow, roomStays } from '../core/availability';
 
 const FALLBACK_ROOM: RoomType = {
   id: 'std', name: 'Standard Room', beds: '1 queen bed', size: 24, sleeps: 2, mult: 1, perks: [], refundable: true,
@@ -108,7 +109,7 @@ const FALLBACK_ROOM: RoomType = {
             </div>
             <div class="acts">
               <button class="btn" type="button" (click)="step.set(2)">Back</button>
-              <button class="btn btn-primary" type="button" [disabled]="!agree()" (click)="confirm()">Confirm reservation</button>
+              <button class="btn btn-primary" type="button" [disabled]="!agree() || soldOut()" (click)="confirm()">Confirm reservation</button>
             </div>
           }
 
@@ -134,6 +135,15 @@ const FALLBACK_ROOM: RoomType = {
           <h3>Your stay</h3>
           <p style="font-size:15px;font-weight:700;margin-bottom:2px">{{ hotel()!.name }}</p>
           <p class="small mut" style="margin-bottom:12px">{{ room().name }} · {{ room().beds }}</p>
+          @if (stayInfo(); as st) {
+            @if (st.left > 0) {
+              <p class="small" style="margin-bottom:12px"><span class="chip2 ok">{{ st.left }} room{{ st.left > 1 ? 's' : '' }} left for these dates</span></p>
+            } @else if (st.left === 0) {
+              <p class="small" style="margin-bottom:12px">
+                <span class="chip2 out">Sold out{{ st.soldUntil ? ' until ' + day(st.soldUntil) : '' }}{{ st.freeFrom ? ' · free from ' + day(st.freeFrom) : ' for these dates' }}</span>
+              </p>
+            }
+          }
           <div class="srow"><span>Check in</span><span>{{ day(ci()) }}</span></div>
           <div class="srow"><span>Check out</span><span>{{ day(co()) }}</span></div>
           <div class="srow"><span>Guests / rooms</span><span>{{ adults() }} / {{ rooms() }}</span></div>
@@ -142,8 +152,8 @@ const FALLBACK_ROOM: RoomType = {
           <div class="srow"><span>Taxes &amp; fees (12%)</span><span>\${{ taxes() }}</span></div>
           <div class="tot"><span>Total (est.)</span><b>\${{ total() }}</b></div>
           <p class="fine">
-            @if (room().refundable) { Free cancellation from My trips. } @else { Non-refundable rate (illustrative). }
-            Estimate only: no payment is taken and the hotel is not contacted.
+            @if (room().refundable) { Free cancellation from My trips. } @else { Non-refundable rate. }
+            No payment is taken and the hotel is not contacted.
           </p>
         </aside>
       </div>
@@ -190,6 +200,13 @@ export class Booking {
   );
 
   nights = computed(() => this.svc.nights(this.ci(), this.co()));
+  /** Live inventory for the stay plus the next 30 nights. */
+  availability = toSignal(
+    toObservable(this.ci).pipe(switchMap(ci => this.svc.availability(this.hotelId(), lookaheadWindow(ci)).pipe(catchError(() => of(null))))),
+    { initialValue: null },
+  );
+  stayInfo = computed(() => roomStays(this.availability(), this.ci(), this.co()).get(this.roomId()));
+  soldOut = computed(() => this.stayInfo()?.left === 0);
   room = computed<RoomType>(() => this.rt().find(r => r.id === this.roomId()) ?? this.rt()[0] ?? FALLBACK_ROOM);
   dateErr = computed(() => stayError(this.ci(), this.co()));
   day = formatDay;

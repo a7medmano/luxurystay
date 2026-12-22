@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, retry, throwError, timeout } from 'rxjs';
-import { Booking, Hotel, Photo, RoomOffer } from './models';
+import { Booking, Hotel, HotelAvailability, Photo, RoomOffer } from './models';
 
 /** Where the API lives. The deployed app talks to the Render service; a dev server proxies /api. */
 const DEPLOYED_API = 'https://luxurystay-api-tmb8.onrender.com/api';
@@ -128,7 +128,7 @@ export class Api {
     return this.get<RoomOfferDto[]>('/hotels/' + encodeURIComponent(id) + '/rooms', stay).pipe(map(rows => rows.map(toOffer)));
   }
 
-  availability(id: string, stay: { checkIn?: string; checkOut?: string; date?: string }): Observable<{ roomTypes: { roomTypeId: string; name: string; inventory: number; nights: { date: string; rate: number; roomsAvailable: number }[]; available: boolean }[] }> {
+  availability(id: string, stay: { checkIn?: string; checkOut?: string; date?: string }): Observable<HotelAvailability> {
     return this.get('/hotels/' + encodeURIComponent(id) + '/availability', stay);
   }
 

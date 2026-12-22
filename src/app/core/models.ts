@@ -21,3 +21,20 @@ export interface Booking {
   nights: number; adults: number; rooms: number; total: number; guest: string; email: string; createdAt: string;
   status?: string;
 }
+
+export interface NightAvailability { date: string; rate: number; roomsAvailable: number; }
+export interface RoomAvailability {
+  roomTypeId: string; name: string; inventory: number; nights: NightAvailability[]; available: boolean;
+}
+export interface HotelAvailability {
+  hotelId: string; checkIn: string; checkOut: string; nights: number; roomTypes: RoomAvailability[];
+}
+/** What the UI says about one room type for the chosen dates. */
+export interface RoomStay {
+  /** Fewest rooms left on any night of the stay; 0 when a night is sold out, -1 when the API has no data. */
+  left: number;
+  /** First date from check-in on which the room can be booked, when the stay itself is sold out. */
+  freeFrom?: string;
+  /** Last sold-out night before `freeFrom`. */
+  soldUntil?: string;
+}
