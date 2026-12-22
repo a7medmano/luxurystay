@@ -890,7 +890,6 @@ small.err, .field-err {
 .p-datepicker-panel { font-family: var(--font); }
 
 /* ---- FullCalendar, themed to match ---- */
-.trip-cal { margin-bottom: 26px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); --fc-border-color: var(--line2); --fc-page-bg-color: transparent; --fc-neutral-bg-color: #111116; --fc-today-bg-color: rgba(139, 92, 246, .12); --fc-event-bg-color: var(--acc-d); --fc-event-border-color: var(--acc-d); --fc-button-bg-color: #17171f; --fc-button-border-color: var(--line); --fc-button-hover-bg-color: #20202b; --fc-button-hover-border-color: var(--line); --fc-button-active-bg-color: var(--acc-d); --fc-button-active-border-color: var(--acc-d); }
 .trip-cal .fc-toolbar-title { font-size: 1.05rem; font-weight: 700; }
 .trip-cal .fc-event { cursor: pointer; font-size: 12px; padding: 1px 4px; }
 .trip-cal a { color: inherit; }
@@ -898,8 +897,4 @@ small.err, .field-err {
 
 /* ---- CDK dialog ---- */
 .dlg-backdrop { background: rgba(0, 0, 0, .65); }
-.dlg { width: min(420px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card2); box-shadow: var(--shadow); }
-.dlg h2 { font-size: 1.2rem; margin: 0 0 8px; }
-.dlg p { color: var(--mut); font-size: .92rem; line-height: 1.5; margin: 0 0 18px; }
-.dlg-acts { display: flex; gap: 10px; justify-content: flex-end; }
 .trip .p-tag { background: rgba(139, 92, 246, .16); color: var(--acc2); font-weight: 600; border-radius: var(--pill); }

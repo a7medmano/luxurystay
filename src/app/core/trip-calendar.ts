@@ -7,7 +7,8 @@ import { Booking } from './models';
 @Component({
   selector: 'app-trip-calendar',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<div #host class="trip-cal" role="region" aria-label="Calendar of your reservations"></div>`,
+  template: `<div #host role="region" aria-label="Calendar of your reservations"
+     class="mb-[26px] rounded-lg2 border border-solid border-line bg-card p-4 [--fc-border-color:var(--line2)] [--fc-page-bg-color:transparent] [--fc-neutral-bg-color:#111116] [--fc-today-bg-color:rgba(139,92,246,.12)] [--fc-event-bg-color:var(--acc-d)] [--fc-event-border-color:var(--acc-d)] [--fc-button-bg-color:#17171f] [--fc-button-border-color:var(--line)] [--fc-button-hover-bg-color:#20202b] [--fc-button-hover-border-color:var(--line)] [--fc-button-active-bg-color:var(--acc-d)] [--fc-button-active-border-color:var(--acc-d)]"></div>`,
 })
 export class TripCalendar implements OnDestroy {
   bookings = input.required<Booking[]>();

@@ -5,29 +5,14 @@ import { Hotel, Photo } from './models';
   selector: 'app-hotel-photo',
   template: `
     @if (shown().url) {
-      <img [src]="shown().url" [alt]="alt()" loading="lazy" decoding="async" (error)="broken.set(true)">
+      <img [src]="shown().url" [alt]="alt()" loading="lazy" decoding="async" (error)="broken.set(true)"
+           class="block h-full w-full object-cover animate-[fadein_.45s_ease_both]">
     }
     @if (credit() && shown().credit) {
-      <a class="credit" [href]="shown().page" target="_blank" rel="noopener"
-         (click)="$event.stopPropagation()" [title]="shown().credit!">{{ shown().real ? 'Photo' : 'Illustrative photo' }}: {{ shown().credit }}</a>
+      <a [href]="shown().page" target="_blank" rel="noopener" (click)="$event.stopPropagation()" [title]="shown().credit!"
+         class="absolute bottom-[7px] right-2 z-[2] max-w-[calc(100%_-_16px)] overflow-hidden text-ellipsis whitespace-nowrap rounded-pill border border-solid border-[rgba(255,255,255,.12)] bg-[rgba(5,5,9,.62)] px-2 py-[3px] text-[9.5px] font-semibold leading-[1.3] tracking-[.01em] text-[#e9e9f0] backdrop-blur-[6px] transition-[background,border-color] duration-200 hover:border-[rgba(139,92,246,.6)] hover:bg-[rgba(5,5,9,.9)]">{{ shown().real ? 'Photo' : 'Illustrative photo' }}: {{ shown().credit }}</a>
     }`,
-  styles: [`
-    :host { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; background: #14141a; }
-    img { width: 100%; height: 100%; object-fit: cover; display: block; animation: fadein .45s ease both; }
-    @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-    .credit {
-      position: absolute; right: 8px; bottom: 7px; z-index: 2;
-      max-width: calc(100% - 16px);
-      font-size: 9.5px; font-weight: 600; letter-spacing: .01em; line-height: 1.3;
-      color: #e9e9f0; background: rgba(5, 5, 9, .62);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, .12);
-      padding: 3px 8px; border-radius: 999px;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      transition: background .2s, border-color .2s;
-    }
-    .credit:hover { background: rgba(5, 5, 9, .9); border-color: rgba(139, 92, 246, .6); }
-  `],
+  host: { class: 'relative block h-full w-full overflow-hidden bg-[#14141a]' },
 })
 export class HotelPhoto {
   h = input.required<Hotel>();

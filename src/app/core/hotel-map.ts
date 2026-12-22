@@ -5,8 +5,9 @@ import * as L from 'leaflet';
 @Component({
   selector: 'app-hotel-map',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<div #host class="leaflet-host" role="region" [attr.aria-label]="'Map of ' + name()"></div>`,
-  styles: [`:host { display: block; } .leaflet-host { width: 100%; height: 220px; border-radius: 14px; overflow: hidden; background: #0b0b0e; }`],
+  host: { class: 'block' },
+  template: `<div #host role="region" [attr.aria-label]="'Map of ' + name()"
+     class="h-[220px] w-full overflow-hidden rounded-[14px] bg-card"></div>`,
 })
 export class HotelMap implements OnDestroy {
   lat = input.required<number>();

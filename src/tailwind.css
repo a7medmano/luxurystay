@@ -38,3 +38,8 @@
 @utility wrap {
   @apply mx-auto w-full max-w-[1200px] px-gutter;
 }
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
