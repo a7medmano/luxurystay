@@ -1,0 +1,40 @@
+/* Tailwind, without its preflight: the app keeps its own reset in styles.scss,
+   so adding utilities changes nothing until a rule is actually replaced. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Bridges the Sass tokens onto Tailwind's theme, so utilities read the same values. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg2);
+  --color-fg: var(--fg);
+  --color-mut: var(--mut);
+  --color-mut2: var(--mut2);
+  --color-line: var(--line);
+  --color-line2: var(--line2);
+  --color-acc: var(--acc);
+  --color-acc2: var(--acc2);
+  --color-acc-d: var(--acc-d);
+  --color-acc-deep: var(--acc-deep);
+  --color-card: var(--card);
+  --color-card2: var(--card2);
+  --color-chip: var(--chip);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-err: var(--err);
+  --radius-xl2: var(--r-xl);
+  --radius-lg2: var(--r-lg);
+  --radius-base: var(--r);
+  --radius-sm2: var(--r-sm);
+  --radius-pill: var(--pill);
+  --font-sans: var(--font);
+  --spacing-gutter: var(--gutter);
+  --spacing-sect: var(--sect);
+}
+
+/* Components live in the markup as utilities; the shared design pieces stay here as
+   utilities composed once, so every page reads from the same tokens. */
+@utility wrap {
+  @apply mx-auto w-full max-w-[1200px] px-gutter;
+}

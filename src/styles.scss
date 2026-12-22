@@ -1,45 +1,12 @@
-@import "@angular/cdk/overlay-prebuilt.css";
-@import "@angular/cdk/a11y-prebuilt.css";
+@use 'styles/tokens' as t;
+
+@include t.tokens;
+
 /* LuxuryStay — design system
    Same visual family as the portfolio build: black base, violet accent,
    Bricolage Grotesque display type, pill buttons, 1px hairline cards. */
 
-:root {
-  color-scheme: dark;
-  --bg: #000;
-  --bg2: #050507;
-  --fg: #fff;
-  --mut: #9a9aa6;
-  --mut2: #74747f;
-  --line: rgba(255, 255, 255, 0.12);
-  --line2: rgba(255, 255, 255, 0.07);
-  --acc: #8b5cf6;
-  --acc2: #c4b5fd;
-  --acc-d: #7c3aed;
-  --acc-deep: #4c1d95;
-  --card: #0b0b0e;
-  --card2: #101016;
-  --chip: #111116;
-  --ok: #34d399;
-  --warn: #fbbf24;
-  --err: #fb7185;
-  --r-xl: 28px;
-  --r-lg: 22px;
-  --r: 16px;
-  --r-sm: 12px;
-  --pill: 999px;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  --glow: 0 0 30px rgba(139, 92, 246, 0.35);
-  --fs-display: clamp(2.35rem, 6.4vw, 4.9rem);
-  --fs-h1: clamp(1.85rem, 3.4vw, 2.9rem);
-  --fs-h2: clamp(1.55rem, 2.9vw, 2.4rem);
-  --fs-h3: 1.1rem;
-  --fs-sm: 0.875rem;
-  --fs-xs: 0.75rem;
-  --gutter: clamp(16px, 4vw, 40px);
-  --sect: clamp(52px, 7vw, 100px);
-  --font: 'Bricolage Grotesque', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
+
 
 * { box-sizing: border-box; }
 

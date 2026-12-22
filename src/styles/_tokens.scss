@@ -1,0 +1,97 @@
+// Design tokens for LuxuryStay.
+// Colours, spacing, radii and type steps are declared once here as Sass variables,
+// emitted as CSS custom properties (so every existing rule keeps its exact value),
+// and bridged into Tailwind's theme in src/tailwind.css.
+
+// ---- colour
+$bg: #000;
+$bg2: #050507;
+$fg: #fff;
+$mut: #9a9aa6;
+$mut2: #74747f;
+$line: rgba(255, 255, 255, 0.12);
+$line2: rgba(255, 255, 255, 0.07);
+$acc: #8b5cf6;
+$acc2: #c4b5fd;
+$acc-d: #7c3aed;
+$acc-deep: #4c1d95;
+$card: #0b0b0e;
+$card2: #101016;
+$chip: #111116;
+$ok: #34d399;
+$warn: #fbbf24;
+$err: #fb7185;
+
+// ---- radius
+$r-xl: 28px;
+$r-lg: 22px;
+$r: 16px;
+$r-sm: 12px;
+$pill: 999px;
+
+// ---- elevation
+$shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+$glow: 0 0 30px rgba(139, 92, 246, 0.35);
+
+// ---- type scale
+$fs-display: clamp(2.35rem, 6.4vw, 4.9rem);
+$fs-h1: clamp(1.85rem, 3.4vw, 2.9rem);
+$fs-h2: clamp(1.55rem, 2.9vw, 2.4rem);
+$fs-h3: 1.1rem;
+$fs-sm: 0.875rem;
+$fs-xs: 0.75rem;
+$font: 'Bricolage Grotesque', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// ---- spacing
+$gutter: clamp(16px, 4vw, 40px);
+$sect: clamp(52px, 7vw, 100px);
+$gap-xs: 8px;
+$gap-sm: 12px;
+$gap: 16px;
+$gap-lg: 20px;
+$gap-xl: 32px;
+
+// ---- breakpoints (Tailwind's defaults line up with these)
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1000px;
+$bp-xl: 1200px;
+
+@mixin tokens {
+  :root {
+    color-scheme: dark;
+    --bg: #{$bg};
+    --bg2: #{$bg2};
+    --fg: #{$fg};
+    --mut: #{$mut};
+    --mut2: #{$mut2};
+    --line: #{$line};
+    --line2: #{$line2};
+    --acc: #{$acc};
+    --acc2: #{$acc2};
+    --acc-d: #{$acc-d};
+    --acc-deep: #{$acc-deep};
+    --card: #{$card};
+    --card2: #{$card2};
+    --chip: #{$chip};
+    --ok: #{$ok};
+    --warn: #{$warn};
+    --err: #{$err};
+    --r-xl: #{$r-xl};
+    --r-lg: #{$r-lg};
+    --r: #{$r};
+    --r-sm: #{$r-sm};
+    --pill: #{$pill};
+    --shadow: #{$shadow};
+    --glow: #{$glow};
+    --fs-display: #{$fs-display};
+    --fs-h1: #{$fs-h1};
+    --fs-h2: #{$fs-h2};
+    --fs-h3: #{$fs-h3};
+    --fs-sm: #{$fs-sm};
+    --fs-xs: #{$fs-xs};
+    --gutter: #{$gutter};
+    --sect: #{$sect};
+    --font: #{$font};
+  }
+}
