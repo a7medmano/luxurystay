@@ -5,7 +5,7 @@ import { HotelService } from './hotel.service';
 import { addDays, fromIso, toIso } from './dates';
 import { HotelAvailability } from './models';
 
-type Status = 'ok' | 'few' | 'out' | 'none' | 'blank';
+type Status = 'ok' | 'few' | 'out' | 'none' | 'blank' | 'past';
 
 interface DayCell {
   iso: string;
@@ -43,6 +43,8 @@ const CHUNK = 30;
         @for (c of cells(); track $index) {
           @if (c.status === 'blank') {
             <div class="cal-day blank"></div>
+          } @else if (c.status === 'past') {
+            <div class="cal-day past"><b>{{ c.day }}</b><small>past</small></div>
           } @else {
             <div class="cal-day" [class.few]="c.status === 'few'" [class.out]="c.status === 'out'" [class.none]="c.status === 'none'"
                  [attr.aria-label]="c.label" [attr.title]="c.label">
@@ -100,7 +102,9 @@ export class AvailabilityCalendar {
   private load(id: string, start: string) {
     const end = this.nextMonth(start);
     const windows: { checkIn: string; checkOut: string }[] = [];
-    for (let at = start; at < end;) {
+    // The API rejects a check-in in the past, so ask from today onwards.
+    const first = start < this.today ? this.today : start;
+    for (let at = first; at < end;) {
       const stop = addDays(at, CHUNK) < end ? addDays(at, CHUNK) : end;
       windows.push({ checkIn: at, checkOut: stop });
       at = stop;
@@ -135,8 +139,10 @@ export class AvailabilityCalendar {
     for (let at = start; at < end; at = addDays(at, 1)) {
       const slot = perDay.get(at);
       const d = fromIso(at)!;
-      const status: Status = !slot ? 'none' : slot.types === 0 ? 'out' : slot.rooms <= 3 || slot.types <= 1 ? 'few' : 'ok';
-      const label = !slot ? `${at}: no inventory listed`
+      const status: Status = at < this.today ? 'past'
+        : !slot ? 'none' : slot.types === 0 ? 'out' : slot.rooms <= 3 || slot.types <= 1 ? 'few' : 'ok';
+      const label = at < this.today ? `${at}: past`
+        : !slot ? `${at}: no inventory listed`
         : slot.types === 0 ? `${at}: fully booked`
         : `${at}: ${slot.rooms} room${slot.rooms === 1 ? '' : 's'} left in ${slot.types} room type${slot.types === 1 ? '' : 's'}`;
       cells.push({ iso: at, day: d.getDate(), rooms: slot?.rooms ?? 0, types: slot?.types ?? 0, status, label });

@@ -256,6 +256,7 @@ svg { display: block; }
 .cal-day.out { @apply border-[rgba(248,113,113,.32)] bg-[rgba(248,113,113,.09)]; }
 .cal-day.out small { @apply text-[#fca5a5]; }
 .cal-day.none { @apply opacity-60; }
+.cal-day.past { @apply opacity-40; }
 .cal-key { @apply mt-3 flex flex-wrap items-center gap-[6px] text-[11.5px] text-mut2; }
 .cal-key .dot { @apply ml-2; }
 .cal-key .dot:first-child { @apply ml-0; }
