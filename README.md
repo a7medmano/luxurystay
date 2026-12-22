@@ -68,7 +68,7 @@ Errors follow RFC 9457 (`application/problem+json`) with `type`, `title`, `statu
 ## Data
 
 `api/LuxuryStay.Api/Data/seed-hotels.json` is an embedded resource with 48 properties across eight cities
-(Dubai, Paris, London, Rome, Barcelona, Istanbul, Cairo, New York). Each hotel has its address and coordinates
+(Bangkok, Cairo, Dubai, Istanbul, London, New York, Paris, Rome). Each hotel has its address and coordinates
 from OpenStreetMap, photos with credits from Wikimedia Commons, amenities, and four room types. Seeding runs
 once on an empty database and writes per-night availability for the next 180 nights.
 
