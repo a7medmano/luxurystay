@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using LuxuryStay.Api.Contracts;
 using LuxuryStay.Api.Data;
 using LuxuryStay.Api.Domain;
+using LuxuryStay.Api.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 
 namespace LuxuryStay.Api.Endpoints;
@@ -11,6 +12,8 @@ public static class BookingsEndpoints
     private const decimal TaxRate = 0.12m;
     private const string Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     public const string GuestTokenHeader = "X-Guest-Token";
+    /// <summary>How long an unpaid hold keeps its rooms before the sweeper releases them.</summary>
+    public const int HoldMinutes = 30;
 
     public static void MapBookingsEndpoints(this IEndpointRouteBuilder app)
     {
@@ -52,7 +55,7 @@ public static class BookingsEndpoints
     }
 
     private static async Task<IResult> CreateAsync(
-        CreateBookingRequest body, LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
+        CreateBookingRequest body, LuxuryStayDbContext db, HttpRequest req, HttpContext http, CancellationToken ct)
     {
         var check = new Check();
         check.Required("hotelId", body.HotelId, 1, 120)
@@ -65,8 +68,8 @@ public static class BookingsEndpoints
         if (body.Notes is { Length: > 1000 }) check.Add("notes", "Use at most 1000 characters.");
 
         var stay = HotelsEndpoints.ParseStay(check, body.CheckIn, body.CheckOut);
-        var token = GuestToken(req);
-        if (token is null) check.Add(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        // The server issued this identity and signed it; the caller cannot invent one.
+        var token = http.VisitorId();
         if (!check.Ok) return Problems.Invalid(check.ToDictionary());
 
         // A reservation takes real rooms off the calendar, so a caller cannot hold them in a loop:
@@ -79,7 +82,7 @@ public static class BookingsEndpoints
             return Problems.TooMany("Too many reservations from this address in the last hour. Try again later.");
 
         // Holding rooms indefinitely is not a booking: two open reservations per guest is the cap.
-        var openHolds = await db.Bookings.CountAsync(b => b.GuestToken == token && b.Status != "cancelled"
+        var openHolds = await db.Bookings.CountAsync(b => b.GuestToken == token && (b.Status == "held" || b.Status == "confirmed")
             && b.CheckIn > DateOnly.FromDateTime(DateTime.UtcNow), ct);
         if (openHolds >= 2)
             return Problems.Conflict("This browser already holds two upcoming reservations. Cancel one before holding more rooms.");
@@ -152,7 +155,8 @@ public static class BookingsEndpoints
             Subtotal = subtotal,
             Taxes = taxes,
             Total = subtotal + taxes,
-            Status = "confirmed",
+            Status = "held",
+            HoldExpiresAt = DateTimeOffset.UtcNow.AddMinutes(HoldMinutes),
             ClientIp = ip,
             CreatedAt = DateTimeOffset.UtcNow,
         };
@@ -165,10 +169,9 @@ public static class BookingsEndpoints
         return Results.Created($"/api/bookings/{booking.Reference}", Mapping.Booking(booking));
     }
 
-    private static async Task<IResult> ListAsync(LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
+    private static async Task<IResult> ListAsync(LuxuryStayDbContext db, HttpRequest req, HttpContext http, CancellationToken ct)
     {
-        var token = GuestToken(req);
-        if (token is null) return Problems.Invalid(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        var token = http.VisitorId();
         var bookings = await db.Bookings.AsNoTracking()
             .Include(b => b.Hotel).Include(b => b.RoomType)
             .Where(b => b.GuestToken == token)
@@ -178,13 +181,12 @@ public static class BookingsEndpoints
     }
 
     private static async Task<IResult> GetAsync(
-        string reference, LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
+        string reference, LuxuryStayDbContext db, HttpRequest req, HttpContext http, CancellationToken ct)
     {
         // A reference is short and guessable, so it identifies a reservation but never
         // authorises access to it: the guest token that created it is required too, and
         // a wrong token answers exactly like an unknown reference.
-        var token = GuestToken(req);
-        if (token is null) return Problems.Invalid(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        var token = http.VisitorId();
         var wanted = reference.ToUpperInvariant();
         var booking = await db.Bookings.AsNoTracking()
             .Include(b => b.Hotel).Include(b => b.RoomType)
@@ -195,19 +197,18 @@ public static class BookingsEndpoints
     }
 
     private static async Task<IResult> CancelAsync(
-        string reference, LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
+        string reference, LuxuryStayDbContext db, HttpRequest req, HttpContext http, CancellationToken ct)
     {
         // Same rule as reading: only the browser that made the reservation (it holds the
         // guest token) can cancel it, and an unknown reference and a foreign one answer
         // identically so references cannot be probed.
-        var token = GuestToken(req);
-        if (token is null) return Problems.Invalid(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        var token = http.VisitorId();
         var wanted = reference.ToUpperInvariant();
         var booking = await db.Bookings
             .Include(b => b.Hotel).Include(b => b.RoomType)
             .FirstOrDefaultAsync(b => b.Reference == wanted && b.GuestToken == token, ct);
         if (booking is null) return Problems.NotFound($"No reservation matches '{reference}'.");
-        if (booking.Status == "cancelled") return Problems.Conflict("This reservation is already cancelled.");
+        if (booking.Status is "cancelled" or "expired") return Problems.Conflict("This reservation is no longer active.");
         if (booking.CheckIn <= DateOnly.FromDateTime(DateTime.UtcNow))
             return Problems.Conflict("This stay has already started, so it cannot be cancelled here.");
 

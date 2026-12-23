@@ -119,5 +119,7 @@ public class Booking
     /// <summary>The address that made the reservation, so one caller cannot hold rooms in a loop.</summary>
     public string? ClientIp { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
+    /// <summary>When an unpaid hold releases its rooms. Null once the booking is paid or cancelled.</summary>
+    public DateTimeOffset? HoldExpiresAt { get; set; }
     public DateTimeOffset? CancelledAt { get; set; }
 }

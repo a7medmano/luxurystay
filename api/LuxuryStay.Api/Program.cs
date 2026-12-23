@@ -51,9 +51,14 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .AllowAnyMethod()
     .WithExposedHeaders("Location")));
 
+// The server issues and signs the visitor identity; nothing the browser invents is trusted.
+VisitorIdentity.Configure(builder.Configuration, LoggerFactory.Create(b => b.AddConsole()).CreateLogger("VisitorIdentity"));
+builder.Services.AddHostedService<HoldSweeper>();
+
 var app = builder.Build();
 
 // HEAD behaves like GET, and a control character in the path or query is a 400, not a crash.
+app.UseVisitorIdentity();
 app.UseRequestGuards();
 app.UseRouting();
 
