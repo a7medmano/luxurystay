@@ -111,13 +111,26 @@ app.MapGet("/api/health", async (LuxuryStayDbContext db, CancellationToken ct) =
 
 app.MapGet("/", () => Results.Ok(new { name = "LuxuryStay API", status = "up" }));
 
-// Unknown routes answer with a problem document too, so a client never has to parse HTML.
-app.MapFallback((HttpContext ctx) => Results.Problem(
-    title: "Not found",
-    detail: $"No endpoint matches {ctx.Request.Method} {ctx.Request.Path}.",
-    statusCode: StatusCodes.Status404NotFound,
-    instance: ctx.Request.Path,
-    extensions: new Dictionary<string, object?> { ["traceId"] = ctx.TraceIdentifier }));
+// Unknown routes answer with a problem document, but a *known* route with the wrong method
+// must keep answering 405 with Allow: a catch-all endpoint shadows the method check, so the
+// 404 is written by middleware after routing instead of by a fallback endpoint.
+app.Use(async (ctx, next) =>
+{
+    await next();
+    if (ctx.Response.StatusCode == StatusCodes.Status404NotFound && !ctx.Response.HasStarted && ctx.GetEndpoint() is null)
+    {
+        ctx.Response.ContentType = "application/problem+json";
+        await ctx.Response.WriteAsJsonAsync(new
+        {
+            type = "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+            title = "Not found",
+            status = StatusCodes.Status404NotFound,
+            detail = $"No endpoint matches {ctx.Request.Method} {ctx.Request.Path}.",
+            instance = ctx.Request.Path.Value,
+            traceId = ctx.TraceIdentifier
+        });
+    }
+});
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
