@@ -16,12 +16,25 @@ export class App {
   @HostListener('window:scroll')
   onScroll() { this.scrolled.set(window.scrollY > 8); }
 
-  /** Jump to a section on the home page, from anywhere. */
+  /**
+   * Jump to a section on the home page, from anywhere.
+   *
+   * The section only exists once the home view has rendered, and after a navigation
+   * that can take longer than one frame, so this waits for the element instead of
+   * guessing a delay. If it never appears, the plain link still lands on the page.
+   */
   goSection(id: string) {
     this.menu.set(false);
-    const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     const here = this.router.url.split('?')[0].replace(/#.*$/, '');
-    if (here === '/' || here === '') { scroll(); }
-    else { this.router.navigate(['/']).then(() => setTimeout(scroll, 150)); }
+    const scrollWhenReady = (attempt = 0) => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (attempt < 40) requestAnimationFrame(() => scrollWhenReady(attempt + 1));
+    };
+    if (here === '/' || here === '') { scrollWhenReady(); }
+    else { void this.router.navigate(['/']).then(() => scrollWhenReady()); }
   }
 }

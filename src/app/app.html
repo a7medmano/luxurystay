@@ -8,8 +8,8 @@
 
     <nav class="nav" aria-label="Main">
       <a routerLink="/hotels" [queryParams]="{city:'Dubai'}" routerLinkActive="on">Hotels</a>
-      <a href="/" (click)="goSection('destinations'); $event.preventDefault()">Destinations</a>
-      <a href="/" (click)="goSection('how'); $event.preventDefault()">How it works</a>
+      <a href="/#destinations" (click)="goSection('destinations'); $event.preventDefault()">Destinations</a>
+      <a href="/#how" (click)="goSection('how'); $event.preventDefault()">How it works</a>
       <a routerLink="/trips" routerLinkActive="on">My trips</a>
     </nav>
 
@@ -27,8 +27,8 @@
   @if (menu()) {
     <nav class="mobile-menu" id="mobileNav" aria-label="Mobile">
       <a routerLink="/hotels" [queryParams]="{city:'Dubai'}" (click)="menu.set(false)">Hotels</a>
-      <a href="/" (click)="goSection('destinations'); $event.preventDefault()">Destinations</a>
-      <a href="/" (click)="goSection('how'); $event.preventDefault()">How it works</a>
+      <a href="/#destinations" (click)="goSection('destinations'); $event.preventDefault()">Destinations</a>
+      <a href="/#how" (click)="goSection('how'); $event.preventDefault()">How it works</a>
       <a routerLink="/trips" (click)="menu.set(false)">My trips</a>
     </nav>
   }
@@ -48,7 +48,7 @@
       <h4>Explore</h4>
       <ul>
         <li><a routerLink="/hotels" [queryParams]="{city:'Dubai'}">Hotels</a></li>
-        <li><a href="/" (click)="goSection('destinations'); $event.preventDefault()">Destinations</a></li>
+        <li><a href="/#destinations" (click)="goSection('destinations'); $event.preventDefault()">Destinations</a></li>
         <li><a routerLink="/trips">My trips</a></li>
         <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap</a></li>
       </ul>
