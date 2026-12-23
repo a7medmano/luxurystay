@@ -48,7 +48,8 @@ public static class VisitorIdentity
                 {
                     HttpOnly = true,
                     Secure = ctx.Request.IsHttps,
-                    SameSite = SameSiteMode.Lax,
+                    // The front end is on another site, so the cookie has to be cross-site.
+                    SameSite = ctx.Request.IsHttps ? SameSiteMode.None : SameSiteMode.Lax,
                     Path = "/",
                     MaxAge = TimeSpan.FromDays(30),
                 });

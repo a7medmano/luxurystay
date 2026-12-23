@@ -49,6 +49,7 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
     .WithOrigins(origins)
     .AllowAnyHeader()
     .AllowAnyMethod()
+    .AllowCredentials()
     .WithExposedHeaders("Location")));
 
 // The server issues and signs the visitor identity; nothing the browser invents is trusted.
