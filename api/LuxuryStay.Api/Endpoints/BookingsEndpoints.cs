@@ -68,21 +68,24 @@ public static class BookingsEndpoints
         if (body.Notes is { Length: > 1000 }) check.Add("notes", "Use at most 1000 characters.");
 
         var stay = HotelsEndpoints.ParseStay(check, body.CheckIn, body.CheckOut);
-        // The server issued this identity and signed it; the caller cannot invent one.
-        var token = http.VisitorId();
+        // Ownership stays with the guest's own token when they send one (that is what the deployed
+        // front end keeps and echoes back), and falls back to the identity the API issued. The caps
+        // below never key on this - they key on the signed identity, which the caller cannot choose.
+        var identity = http.VisitorId();
+        var token = GuestToken(req) ?? identity;
         if (!check.Ok) return Problems.Invalid(check.ToDictionary());
 
         // A reservation takes real rooms off the calendar, so a caller cannot hold them in a loop:
         // three new reservations an hour from one guest token, and five from one address.
         var since = DateTimeOffset.UtcNow.AddHours(-1);
         var ip = req.HttpContext.Connection.RemoteIpAddress?.ToString();
-        if (await db.Bookings.CountAsync(b => b.GuestToken == token && b.CreatedAt >= since, ct) >= 3)
+        if (await db.Bookings.CountAsync(b => b.VisitorId == identity && b.CreatedAt >= since, ct) >= 3)
             return Problems.TooMany("This browser has already made three reservations in the last hour. Wait a little before holding more rooms.");
         if (ip is not null && await db.Bookings.CountAsync(b => b.ClientIp == ip && b.CreatedAt >= since, ct) >= 5)
             return Problems.TooMany("Too many reservations from this address in the last hour. Try again later.");
 
         // Holding rooms indefinitely is not a booking: two open reservations per guest is the cap.
-        var openHolds = await db.Bookings.CountAsync(b => b.GuestToken == token && (b.Status == "held" || b.Status == "confirmed")
+        var openHolds = await db.Bookings.CountAsync(b => b.VisitorId == identity && (b.Status == "held" || b.Status == "confirmed")
             && b.CheckIn > DateOnly.FromDateTime(DateTime.UtcNow), ct);
         if (openHolds >= 2)
             return Problems.Conflict("This browser already holds two upcoming reservations. Cancel one before holding more rooms.");
@@ -158,6 +161,7 @@ public static class BookingsEndpoints
             Status = "held",
             HoldExpiresAt = DateTimeOffset.UtcNow.AddMinutes(HoldMinutes),
             ClientIp = ip,
+            VisitorId = identity,
             CreatedAt = DateTimeOffset.UtcNow,
         };
         db.Bookings.Add(booking);
@@ -171,7 +175,7 @@ public static class BookingsEndpoints
 
     private static async Task<IResult> ListAsync(LuxuryStayDbContext db, HttpRequest req, HttpContext http, CancellationToken ct)
     {
-        var token = http.VisitorId();
+        var token = GuestToken(req) ?? http.VisitorId();
         var bookings = await db.Bookings.AsNoTracking()
             .Include(b => b.Hotel).Include(b => b.RoomType)
             .Where(b => b.GuestToken == token)
@@ -186,7 +190,7 @@ public static class BookingsEndpoints
         // A reference is short and guessable, so it identifies a reservation but never
         // authorises access to it: the guest token that created it is required too, and
         // a wrong token answers exactly like an unknown reference.
-        var token = http.VisitorId();
+        var token = GuestToken(req) ?? http.VisitorId();
         var wanted = reference.ToUpperInvariant();
         var booking = await db.Bookings.AsNoTracking()
             .Include(b => b.Hotel).Include(b => b.RoomType)
@@ -202,7 +206,7 @@ public static class BookingsEndpoints
         // Same rule as reading: only the browser that made the reservation (it holds the
         // guest token) can cancel it, and an unknown reference and a foreign one answer
         // identically so references cannot be probed.
-        var token = http.VisitorId();
+        var token = GuestToken(req) ?? http.VisitorId();
         var wanted = reference.ToUpperInvariant();
         var booking = await db.Bookings
             .Include(b => b.Hotel).Include(b => b.RoomType)

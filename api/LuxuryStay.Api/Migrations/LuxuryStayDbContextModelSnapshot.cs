@@ -16,7 +16,7 @@ partial class LuxuryStayDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261223022402_BookingHoldExpiry";
+    public override string LastMigrationId => "20261223024306_BookingVisitorId";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -133,6 +133,9 @@ partial class LuxuryStayDbContextModelSnapshot : ModelSnapshot
                 b.Property<decimal>("Total")
                     .HasPrecision(10, 2)
                     .HasColumnType("numeric(10,2)");
+
+                b.Property<string>("VisitorId")
+                    .HasColumnType("text");
 
                 b.HasKey("Id");
 

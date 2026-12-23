@@ -118,6 +118,8 @@ public class Booking
     public string Status { get; set; } = "confirmed";
     /// <summary>The address that made the reservation, so one caller cannot hold rooms in a loop.</summary>
     public string? ClientIp { get; set; }
+    /// <summary>The signed identity the API issued for this visitor. The caps key on it.</summary>
+    public string? VisitorId { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     /// <summary>When an unpaid hold releases its rooms. Null once the booking is paid or cancelled.</summary>
     public DateTimeOffset? HoldExpiresAt { get; set; }
