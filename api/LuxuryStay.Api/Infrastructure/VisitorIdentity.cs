@@ -70,13 +70,16 @@ public static class VisitorIdentity
         if (dot <= 0 || dot == raw.Length - 1) return null;
         var id = raw[..dot];
         var sig = raw[(dot + 1)..];
-        return CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(Sign(id)), Encoding.UTF8.GetBytes(sig)) ? id : null;
+        var expected = Encoding.UTF8.GetBytes(Signature(id));
+        var actual = Encoding.UTF8.GetBytes(sig);
+        return expected.Length == actual.Length && CryptographicOperations.FixedTimeEquals(expected, actual) ? id : null;
     }
 
-    private static string Sign(string id)
+    private static string Sign(string id) => id + "." + Signature(id);
+
+    private static string Signature(string id)
     {
         using var hmac = new HMACSHA256(key!);
-        var mac = hmac.ComputeHash(Encoding.UTF8.GetBytes(id));
-        return id + "." + Convert.ToHexString(mac).ToLowerInvariant();
+        return Convert.ToHexString(hmac.ComputeHash(Encoding.UTF8.GetBytes(id))).ToLowerInvariant();
     }
 }
