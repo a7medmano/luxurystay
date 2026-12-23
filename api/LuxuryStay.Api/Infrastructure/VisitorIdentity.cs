@@ -19,8 +19,19 @@ public static class VisitorIdentity
         var secret = Environment.GetEnvironmentVariable("VISITOR_KEY") ?? config["Visitor:Key"];
         if (string.IsNullOrWhiteSpace(secret))
         {
-            secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
-            logger.LogWarning("VISITOR_KEY is not set; visitor identities will not survive a restart.");
+            // Nothing new to configure: derive the signing key from the database URL, which is
+            // already a secret in this environment and does not change between deploys, so a
+            // guest keeps their reservations across a restart.
+            var seed = Environment.GetEnvironmentVariable("DATABASE_URL") ?? config.GetConnectionString("Default");
+            if (!string.IsNullOrWhiteSpace(seed))
+            {
+                secret = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("luxurystay.visitor:" + seed)));
+            }
+            else
+            {
+                secret = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
+                logger.LogWarning("No VISITOR_KEY and no database URL; visitor identities will not survive a restart.");
+            }
         }
         key = Encoding.UTF8.GetBytes(secret);
     }
