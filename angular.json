@@ -61,7 +61,15 @@
             ],
             "allowedCommonJsDependencies": [
               "leaflet"
-            ]
+            ],
+            "optimization": {
+              "scripts": true,
+              "styles": {
+                "minify": true,
+                "inlineCritical": false
+              },
+              "fonts": true
+            }
           },
           "configurations": {
             "production": {
