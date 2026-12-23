@@ -147,7 +147,7 @@ const FALLBACK_ROOM: RoomType = {
           <div class="srow"><span>Check in</span><span>{{ day(ci()) }}</span></div>
           <div class="srow"><span>Check out</span><span>{{ day(co()) }}</span></div>
           <div class="srow"><span>Guests / rooms</span><span>{{ adults() }} / {{ rooms() }}</span></div>
-          <div class="srow"><span>Rate</span><span>\${{ nightly(roomId()) }} × {{ nights() }} night{{ nights() > 1 ? 's' : '' }} × {{ rooms() }}</span></div>
+          <div class="srow"><span>Rate</span><span>\${{ avgRate() }} × {{ nights() }} night{{ nights() > 1 ? 's' : '' }} × {{ rooms() }}</span></div>
           <div class="srow"><span>Subtotal</span><span>\${{ sub() }}</span></div>
           <div class="srow"><span>Taxes &amp; fees (12%)</span><span>\${{ taxes() }}</span></div>
           <div class="tot"><span>Total (est.)</span><b>\${{ total() }}</b></div>
@@ -212,9 +212,15 @@ export class Booking {
   day = formatDay;
   capErr = computed(() => this.room().sleeps * this.rooms() < this.adults()
     ? `${ this.room().name } sleeps ${ this.room().sleeps }. Add a room or pick a larger one.` : '');
-  sub = computed(() => this.nightly(this.roomId()) * this.nights() * this.rooms());
-  taxes = computed(() => Math.round(this.sub() * 0.12));
-  total = computed(() => this.sub() + this.taxes());
+  /** The API prices each night separately, so the summary reads its own quote instead of multiplying a headline rate. */
+  private offer = computed(() => this.offers().find(o => o.id === this.roomId()));
+  sub = computed(() => this.offer()?.subtotal ?? this.nightly(this.roomId()) * this.nights() * this.rooms());
+  taxes = computed(() => this.offer()?.taxes ?? Math.round(this.sub() * 0.12));
+  total = computed(() => this.offer()?.total ?? this.sub() + this.taxes());
+  avgRate = computed(() => {
+    const n = this.nights() * this.rooms();
+    return n > 0 ? Math.round(this.sub() / n) : this.nightly(this.roomId());
+  });
   backQ = () => ({ city: this.q.get('city'), in: this.q.get('in'), out: this.q.get('out'), adults: this.adults(), rooms: this.rooms() });
 
   nightly(id: string) { return this.offers().find(o => o.id === id)?.nightly ?? Math.round(this.hotel()?.pricePerNight ?? 0); }
