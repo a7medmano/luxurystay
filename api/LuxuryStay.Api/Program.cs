@@ -58,6 +58,21 @@ builder.Services.AddHostedService<HoldSweeper>();
 
 var app = builder.Build();
 
+// Response headers every browser should see on every answer. These APIs return JSON, so the content
+// policy can be strict; Swagger UI is exempt because it needs its own scripts.
+app.Use(async (ctx, next) =>
+{
+    var h = ctx.Response.Headers;
+    h["X-Content-Type-Options"] = "nosniff";
+    h["Referrer-Policy"] = "no-referrer";
+    h["X-Frame-Options"] = "DENY";
+    h["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains";
+    if (!ctx.Request.Path.StartsWithSegments("/swagger"))
+        h["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+    await next();
+});
+
+
 // HEAD behaves like GET, and a control character in the path or query is a 400, not a crash.
 app.UseVisitorIdentity();
 app.UseRequestGuards();
