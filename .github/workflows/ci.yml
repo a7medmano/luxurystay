@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+          dotnet-quality: 'preview'
+      - name: Restore
+        run: dotnet restore api/LuxuryStay.Api/LuxuryStay.Api.csproj
+      - name: Build
+        run: dotnet build api/LuxuryStay.Api/LuxuryStay.Api.csproj --no-restore -warnaserror
+
+  web:
+    name: Web tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        run: npm test -- --watch=false --browsers=ChromeHeadless
+      - name: Build
+        run: npm run build
