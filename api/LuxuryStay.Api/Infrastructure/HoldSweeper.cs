@@ -19,31 +19,7 @@ public sealed class HoldSweeper(IServiceProvider services, ILogger<HoldSweeper> 
             {
                 using var scope = services.CreateScope();
                 var db = scope.ServiceProvider.GetRequiredService<LuxuryStayDbContext>();
-                var now = DateTimeOffset.UtcNow;
-                var expired = await db.Bookings
-                    .Where(b => b.Status == "held" && b.HoldExpiresAt != null && b.HoldExpiresAt < now)
-                    .Include(b => b.RoomType)
-                    .Take(200)
-                    .ToListAsync(stopping);
-
-                foreach (var booking in expired)
-                {
-                    await db.Database.ExecuteSqlRawAsync(
-                        """
-                        UPDATE room_availability
-                           SET "RoomsAvailable" = LEAST("RoomsAvailable" + {0}, {1})
-                         WHERE "RoomTypeId" = {2} AND "Date" >= {3} AND "Date" < {4}
-                        """,
-                        [booking.Rooms, booking.RoomType.Inventory, booking.RoomTypeId, booking.CheckIn, booking.CheckOut]);
-                    booking.Status = "expired";
-                    booking.CancelledAt = now;
-                }
-
-                if (expired.Count > 0)
-                {
-                    await db.SaveChangesAsync(stopping);
-                    logger.LogInformation("Released {Count} expired hold(s).", expired.Count);
-                }
+                await Holds.SettleAsync(db, stopping);
             }
             catch (Exception ex) when (ex is not OperationCanceledException)
             {

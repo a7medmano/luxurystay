@@ -175,6 +175,7 @@ public static class BookingsEndpoints
 
     private static async Task<IResult> ListAsync(LuxuryStayDbContext db, HttpRequest req, HttpContext http, CancellationToken ct)
     {
+        await Holds.SettleAsync(db, ct);
         var token = GuestToken(req) ?? http.VisitorId();
         var bookings = await db.Bookings.AsNoTracking()
             .Include(b => b.Hotel).Include(b => b.RoomType)
@@ -190,6 +191,7 @@ public static class BookingsEndpoints
         // A reference is short and guessable, so it identifies a reservation but never
         // authorises access to it: the guest token that created it is required too, and
         // a wrong token answers exactly like an unknown reference.
+        await Holds.SettleAsync(db, ct);
         var token = GuestToken(req) ?? http.VisitorId();
         var wanted = reference.ToUpperInvariant();
         var booking = await db.Bookings.AsNoTracking()

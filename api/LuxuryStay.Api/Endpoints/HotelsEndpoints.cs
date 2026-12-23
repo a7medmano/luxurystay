@@ -3,6 +3,7 @@ using LuxuryStay.Api.Contracts;
 using LuxuryStay.Api.Data;
 using LuxuryStay.Api.Domain;
 using Microsoft.EntityFrameworkCore;
+using LuxuryStay.Api.Infrastructure;
 
 namespace LuxuryStay.Api.Endpoints;
 
@@ -138,6 +139,7 @@ public static class HotelsEndpoints
         string id, LuxuryStayDbContext db, HttpRequest req, CancellationToken ct,
         string? checkIn = null, string? checkOut = null, int? rooms = null)
     {
+        await Holds.SettleAsync(db, ct);
         var check = new Check();
         var stay = ParseStay(check, checkIn, checkOut);
         if (!check.Ok) return Problems.Invalid(check.ToDictionary());
@@ -163,6 +165,7 @@ public static class HotelsEndpoints
         string id, LuxuryStayDbContext db, CancellationToken ct,
         string? checkIn = null, string? checkOut = null, int? adults = null, int? rooms = null)
     {
+        await Holds.SettleAsync(db, ct);
         var check = new Check();
         var wantedRooms = rooms ?? 1;
         check.Range("rooms", wantedRooms, 1, 4).Range("adults", adults ?? 2, 1, 12);
@@ -197,6 +200,7 @@ public static class HotelsEndpoints
         string id, LuxuryStayDbContext db, CancellationToken ct,
         string? date = null, string? checkIn = null, string? checkOut = null)
     {
+        await Holds.SettleAsync(db, ct);
         var hotel = await db.Hotels.AsNoTracking().Include(h => h.RoomTypes)
             .FirstOrDefaultAsync(h => h.Slug == id || h.OsmId == id, ct);
         if (hotel is null) return Problems.NotFound($"No hotel matches '{id}'.");

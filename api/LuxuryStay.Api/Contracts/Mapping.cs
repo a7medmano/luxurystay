@@ -1,4 +1,5 @@
 using LuxuryStay.Api.Domain;
+using LuxuryStay.Api.Infrastructure;
 using LuxuryStay.Api.Endpoints;
 
 namespace LuxuryStay.Api.Contracts;
@@ -35,7 +36,7 @@ public static class Mapping
         new(r.Code, r.Name, r.Beds, r.SizeSqm, r.Sleeps, r.BaseRate, r.Perks, r.Refundable);
 
     public static BookingDto Booking(Booking b) => new(
-        b.Reference, b.Status, b.Hotel.Slug, b.Hotel.Name, b.Hotel.City, b.RoomType.Name,
+        b.Reference, Holds.EffectiveStatus(b), b.Hotel.Slug, b.Hotel.Name, b.Hotel.City, b.RoomType.Name,
         b.CheckIn.ToString("yyyy-MM-dd"), b.CheckOut.ToString("yyyy-MM-dd"), b.Nights, b.Adults, b.Rooms,
         b.NightlyRate, b.Subtotal, b.Taxes, b.Total, b.GuestName, b.GuestEmail, b.GuestPhone, b.Notes,
         b.CreatedAt.ToString("O"), b.CancelledAt?.ToString("O"),
