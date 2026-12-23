@@ -44,12 +44,15 @@ public static class VisitorIdentity
             if (id is null)
             {
                 id = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
+                // The front end lives on another site, so the cookie has to be cross-site. Behind the
+                // proxy the request looks like plain HTTP to this middleware, so the check is on the
+                // host rather than on the scheme.
+                var secure = ctx.Request.IsHttps || !ctx.Request.Host.Host.Contains("localhost", StringComparison.OrdinalIgnoreCase);
                 ctx.Response.Cookies.Append(CookieName, Sign(id), new CookieOptions
                 {
                     HttpOnly = true,
-                    Secure = ctx.Request.IsHttps,
-                    // The front end is on another site, so the cookie has to be cross-site.
-                    SameSite = ctx.Request.IsHttps ? SameSiteMode.None : SameSiteMode.Lax,
+                    Secure = secure,
+                    SameSite = secure ? SameSiteMode.None : SameSiteMode.Lax,
                     Path = "/",
                     MaxAge = TimeSpan.FromDays(30),
                 });
