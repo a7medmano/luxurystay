@@ -34,7 +34,9 @@ public record BookingDto(
     string Reference, string Status, string HotelId, string HotelName, string City, string Room,
     string CheckIn, string CheckOut, int Nights, int Adults, int Rooms,
     decimal NightlyRate, decimal Subtotal, decimal Taxes, decimal Total,
-    string Guest, string Email, string Phone, string? Notes, string CreatedAt, string? CancelledAt);
+    string Guest, string Email, string Phone, string? Notes, string CreatedAt, string? CancelledAt,
+    // A reservation is a hold until it is paid: the guest is told when the rooms go back.
+    string? HoldExpiresAt, int HoldMinutes);
 
 public record PagedResult<T>(T[] Items, int Page, int PageSize, int Total, int TotalPages);
 

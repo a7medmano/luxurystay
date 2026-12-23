@@ -1,4 +1,5 @@
 using LuxuryStay.Api.Domain;
+using LuxuryStay.Api.Endpoints;
 
 namespace LuxuryStay.Api.Contracts;
 
@@ -37,5 +38,6 @@ public static class Mapping
         b.Reference, b.Status, b.Hotel.Slug, b.Hotel.Name, b.Hotel.City, b.RoomType.Name,
         b.CheckIn.ToString("yyyy-MM-dd"), b.CheckOut.ToString("yyyy-MM-dd"), b.Nights, b.Adults, b.Rooms,
         b.NightlyRate, b.Subtotal, b.Taxes, b.Total, b.GuestName, b.GuestEmail, b.GuestPhone, b.Notes,
-        b.CreatedAt.ToString("O"), b.CancelledAt?.ToString("O"));
+        b.CreatedAt.ToString("O"), b.CancelledAt?.ToString("O"),
+        b.HoldExpiresAt?.ToString("O"), BookingsEndpoints.HoldMinutes);
 }
