@@ -61,12 +61,19 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 app.UseCors();
 app.UseStaticFiles();
-app.UseSwagger();
-app.UseSwaggerUI(c =>
+// The OpenAPI document describes every endpoint and schema, so production does not serve
+// it: set ALLOW_SWAGGER=true (or run in Development) when you need it.
+var serveSwagger = app.Environment.IsDevelopment()
+    || string.Equals(Environment.GetEnvironmentVariable("ALLOW_SWAGGER"), "true", StringComparison.OrdinalIgnoreCase);
+if (serveSwagger)
 {
-    c.SwaggerEndpoint("/swagger/v1/swagger.json", "LuxuryStay API v1");
-    c.DocumentTitle = "LuxuryStay API";
-});
+    app.UseSwagger();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "LuxuryStay API v1");
+        c.DocumentTitle = "LuxuryStay API";
+    });
+}
 
 app.MapHotelsEndpoints();
 app.MapBookingsEndpoints();
@@ -77,7 +84,7 @@ app.MapGet("/api/health", async (LuxuryStayDbContext db, CancellationToken ct) =
     return Results.Ok(new HealthDto("ok", "up", hotels, schema));
 }).WithTags("Health").WithName("Health");
 
-app.MapGet("/", () => Results.Redirect("/swagger"));
+app.MapGet("/", () => Results.Ok(new { name = "LuxuryStay API", status = "up" }));
 
 // Unknown routes answer with a problem document too, so a client never has to parse HTML.
 app.MapFallback((HttpContext ctx) => Results.Problem(

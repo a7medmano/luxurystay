@@ -159,21 +159,35 @@ public static class BookingsEndpoints
         return Results.Ok(bookings.Select(Mapping.Booking).ToArray());
     }
 
-    private static async Task<IResult> GetAsync(string reference, LuxuryStayDbContext db, CancellationToken ct)
+    private static async Task<IResult> GetAsync(
+        string reference, LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
     {
+        // A reference is short and guessable, so it identifies a reservation but never
+        // authorises access to it: the guest token that created it is required too, and
+        // a wrong token answers exactly like an unknown reference.
+        var token = GuestToken(req);
+        if (token is null) return Problems.Invalid(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        var wanted = reference.ToUpperInvariant();
         var booking = await db.Bookings.AsNoTracking()
             .Include(b => b.Hotel).Include(b => b.RoomType)
-            .FirstOrDefaultAsync(b => b.Reference == reference.ToUpperInvariant(), ct);
+            .FirstOrDefaultAsync(b => b.Reference == wanted && b.GuestToken == token, ct);
         return booking is null
             ? Problems.NotFound($"No reservation matches '{reference}'.")
             : Results.Ok(Mapping.Booking(booking));
     }
 
-    private static async Task<IResult> CancelAsync(string reference, LuxuryStayDbContext db, CancellationToken ct)
+    private static async Task<IResult> CancelAsync(
+        string reference, LuxuryStayDbContext db, HttpRequest req, CancellationToken ct)
     {
+        // Same rule as reading: only the browser that made the reservation (it holds the
+        // guest token) can cancel it, and an unknown reference and a foreign one answer
+        // identically so references cannot be probed.
+        var token = GuestToken(req);
+        if (token is null) return Problems.Invalid(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
+        var wanted = reference.ToUpperInvariant();
         var booking = await db.Bookings
             .Include(b => b.Hotel).Include(b => b.RoomType)
-            .FirstOrDefaultAsync(b => b.Reference == reference.ToUpperInvariant(), ct);
+            .FirstOrDefaultAsync(b => b.Reference == wanted && b.GuestToken == token, ct);
         if (booking is null) return Problems.NotFound($"No reservation matches '{reference}'.");
         if (booking.Status == "cancelled") return Problems.Conflict("This reservation is already cancelled.");
         if (booking.CheckIn <= DateOnly.FromDateTime(DateTime.UtcNow))
