@@ -119,8 +119,10 @@ app.Use(async (ctx, next) =>
     await next();
     if (ctx.Response.StatusCode == StatusCodes.Status404NotFound && !ctx.Response.HasStarted && ctx.GetEndpoint() is null)
     {
+        // Written directly: WriteAsJsonAsync overwrites the content type with application/json,
+        // and a problem document has to say application/problem+json.
         ctx.Response.ContentType = "application/problem+json";
-        await ctx.Response.WriteAsJsonAsync(new
+        await ctx.Response.WriteAsync(System.Text.Json.JsonSerializer.Serialize(new
         {
             type = "https://tools.ietf.org/html/rfc9110#section-15.5.5",
             title = "Not found",
@@ -128,7 +130,7 @@ app.Use(async (ctx, next) =>
             detail = $"No endpoint matches {ctx.Request.Method} {ctx.Request.Path}.",
             instance = ctx.Request.Path.Value,
             traceId = ctx.TraceIdentifier
-        });
+        }));
     }
 });
 
