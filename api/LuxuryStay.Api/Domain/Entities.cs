@@ -116,6 +116,8 @@ public class Booking
     public decimal Taxes { get; set; }
     public decimal Total { get; set; }
     public string Status { get; set; } = "confirmed";
+    /// <summary>The address that made the reservation, so one caller cannot hold rooms in a loop.</summary>
+    public string? ClientIp { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset? CancelledAt { get; set; }
 }

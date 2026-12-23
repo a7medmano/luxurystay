@@ -53,7 +53,7 @@ public static class HotelsEndpoints
         int? adults = null, int? rooms = null, string? sort = null, int page = 1, int pageSize = 60)
     {
         var check = new Check();
-        if (page < 1) check.Add("page", "Use 1 or more.");
+        if (page < 1 || page > 100_000) check.Add("page", "Use a page from 1 to 100000.");
         if (pageSize < 1 || pageSize > 100) check.Add("pageSize", "Use a page size from 1 to 100.");
         if (minPrice is < 0 || maxPrice is < 0) check.Add("price", "Prices cannot be negative.");
         if (minPrice.HasValue && maxPrice.HasValue && minPrice > maxPrice) check.Add("price", "The minimum price is above the maximum.");
@@ -125,7 +125,8 @@ public static class HotelsEndpoints
 
         var list = ordered.ToList();
         var total = list.Count;
-        var items = list.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+        var skip = (long)(page - 1) * pageSize;
+        var items = skip >= total ? new() : list.Skip((int)skip).Take(pageSize).ToList();
         var baseUrl = Mapping.BaseUrl(req);
 
         return Results.Ok(new PagedResult<HotelDto>(

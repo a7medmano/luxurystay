@@ -69,6 +69,21 @@ public static class BookingsEndpoints
         if (token is null) check.Add(GuestTokenHeader, "Send a guest token of 8 to 64 characters in the X-Guest-Token header.");
         if (!check.Ok) return Problems.Invalid(check.ToDictionary());
 
+        // A reservation takes real rooms off the calendar, so a caller cannot hold them in a loop:
+        // three new reservations an hour from one guest token, and five from one address.
+        var since = DateTimeOffset.UtcNow.AddHours(-1);
+        var ip = req.HttpContext.Connection.RemoteIpAddress?.ToString();
+        if (await db.Bookings.CountAsync(b => b.GuestToken == token && b.CreatedAt >= since, ct) >= 3)
+            return Problems.TooMany("This browser has already made three reservations in the last hour. Wait a little before holding more rooms.");
+        if (ip is not null && await db.Bookings.CountAsync(b => b.ClientIp == ip && b.CreatedAt >= since, ct) >= 5)
+            return Problems.TooMany("Too many reservations from this address in the last hour. Try again later.");
+
+        // Holding rooms indefinitely is not a booking: two open reservations per guest is the cap.
+        var openHolds = await db.Bookings.CountAsync(b => b.GuestToken == token && b.Status != "cancelled"
+            && b.CheckIn > DateOnly.FromDateTime(DateTime.UtcNow), ct);
+        if (openHolds >= 2)
+            return Problems.Conflict("This browser already holds two upcoming reservations. Cancel one before holding more rooms.");
+
         var hotel = await db.Hotels.Include(h => h.RoomTypes)
             .FirstOrDefaultAsync(h => h.Slug == body.HotelId || h.OsmId == body.HotelId, ct);
         if (hotel is null) return Problems.NotFound($"No hotel matches '{body.HotelId}'.");
@@ -138,6 +153,7 @@ public static class BookingsEndpoints
             Taxes = taxes,
             Total = subtotal + taxes,
             Status = "confirmed",
+            ClientIp = ip,
             CreatedAt = DateTimeOffset.UtcNow,
         };
         db.Bookings.Add(booking);

@@ -53,6 +53,10 @@ builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
 
 var app = builder.Build();
 
+// HEAD behaves like GET, and a control character in the path or query is a 400, not a crash.
+app.UseRequestGuards();
+app.UseRouting();
+
 app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
