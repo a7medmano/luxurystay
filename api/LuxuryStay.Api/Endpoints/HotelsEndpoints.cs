@@ -178,9 +178,11 @@ public static class HotelsEndpoints
         var offers = hotel.RoomTypes.OrderBy(r => r.BaseRate).Select(r =>
         {
             var stats = nightly.GetValueOrDefault(r.Id);
+            // Same numbers the booking engine charges: the per-night calendar, summed. A stay that
+            // includes a weekend night therefore quotes the weekend price, not a flat base rate.
             var rate = stay is null ? r.BaseRate : stats.MinRate;
             var available = stay is null || (stats.Nights == nights && stats.MinAvailable >= wantedRooms);
-            var subtotal = decimal.Round(rate * nights * wantedRooms, 2);
+            var subtotal = decimal.Round((stay is null ? rate * nights : stats.TotalRate) * wantedRooms, 2);
             var taxes = decimal.Round(subtotal * 0.12m, 2);
             return new RoomOfferDto(r.Code, r.Name, r.Beds, r.SizeSqm, r.Sleeps, r.Perks, r.Refundable,
                 decimal.Round(rate, 0), subtotal, taxes, subtotal + taxes,
@@ -199,6 +201,12 @@ public static class HotelsEndpoints
         if (hotel is null) return Problems.NotFound($"No hotel matches '{id}'.");
 
         var check = new Check();
+        if (string.IsNullOrWhiteSpace(date) && string.IsNullOrWhiteSpace(checkIn) && string.IsNullOrWhiteSpace(checkOut))
+        {
+            check.Add("date", "Send date=YYYY-MM-DD, or both checkIn and checkOut.");
+            return Problems.Invalid(check.ToDictionary());
+        }
+
         Stay? stay;
         if (!string.IsNullOrWhiteSpace(date))
         {
@@ -247,7 +255,7 @@ public static class HotelsEndpoints
         public int Nights => CheckOut.DayNumber - CheckIn.DayNumber;
     }
 
-    internal readonly record struct NightStats(int Nights, decimal MinRate, int MinAvailable);
+    internal readonly record struct NightStats(int Nights, decimal MinRate, int MinAvailable, decimal TotalRate);
 
     /// <summary>Cheapest rate and fewest free rooms per room type across the stay.</summary>
     private static async Task<Dictionary<int, NightStats>> NightlyAsync(LuxuryStayDbContext db, Stay? stay, CancellationToken ct)
@@ -257,9 +265,9 @@ public static class HotelsEndpoints
         var rows = await db.RoomAvailability.AsNoTracking()
             .Where(a => a.Date >= range.CheckIn && a.Date < range.CheckOut)
             .GroupBy(a => a.RoomTypeId)
-            .Select(g => new { RoomTypeId = g.Key, Nights = g.Count(), MinRate = g.Min(a => a.Rate), MinAvailable = g.Min(a => a.RoomsAvailable) })
+            .Select(g => new { RoomTypeId = g.Key, Nights = g.Count(), MinRate = g.Min(a => a.Rate), MinAvailable = g.Min(a => a.RoomsAvailable), TotalRate = g.Sum(a => a.Rate) })
             .ToListAsync(ct);
-        return rows.ToDictionary(r => r.RoomTypeId, r => new NightStats(r.Nights, r.MinRate, r.MinAvailable));
+        return rows.ToDictionary(r => r.RoomTypeId, r => new NightStats(r.Nights, r.MinRate, r.MinAvailable, r.TotalRate));
     }
 
     /// <summary>Reads the optional stay. Both dates or neither; today or later; at most 30 nights.</summary>

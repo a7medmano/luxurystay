@@ -89,13 +89,15 @@ public static class BookingsEndpoints
             .Where(a => a.RoomTypeId == room.Id && dates.Contains(a.Date))
             .ToListAsync(ct);
         var missing = dates.Where(d => taken.All(t => t.Date != d)).ToList();
-        var short_ = taken.Where(t => t.RoomsAvailable < body.Rooms).Select(t => t.Date).ToList();
+        var shortRows = taken.Where(t => t.RoomsAvailable < body.Rooms).ToList();
+        var short_ = shortRows.Select(t => t.Date).ToList();
+        var stillFree = shortRows.Count > 0 ? shortRows.Min(t => t.RoomsAvailable) : 0;
         if (missing.Count > 0 || short_.Count > 0)
         {
             await tx.RollbackAsync(ct);
             return Problems.Conflict(
                 short_.Count > 0
-                    ? $"Only some nights still have {body.Rooms} {room.Name} available."
+                    ? $"Only some nights still have {stillFree} {room.Name} available; you asked for {body.Rooms}."
                     : "This room type has no calendar for those dates. Try dates within the next six months.",
                 new Dictionary<string, object?>
                 {
