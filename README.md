@@ -133,3 +133,10 @@ npm start
 
 Hotel data © OpenStreetMap contributors. Photos from Wikimedia Commons under their own licences, credited on
 each image. Map tiles © OpenStreetMap contributors.
+
+## How the tests run
+
+`npm test` runs the Angular unit tests through `@angular/build:unit-test` with the **vitest** runner,
+which is what `angular.json` configures. It is not karma: passing `--browsers=...` fails with
+"the browsers option requires @vitest/browser-playwright", because that flag belongs to a runner this
+project does not use. `npm test -- --watch=false` is the whole command, and CI runs exactly that.
