@@ -10,22 +10,22 @@ permissions:
 
 jobs:
   regen:
-    name: Add the test runner and commit the lockfile
+    name: Remove the runner this project does not use
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install the test runner
-        run: npm install --save-dev karma jasmine-core @types/jasmine karma-jasmine karma-chrome-launcher
-      - name: Write the karma config
-        run: npx ng generate config karma
+      - name: Uninstall the karma runner
+        run: npm uninstall karma jasmine-core @types/jasmine karma-jasmine karma-chrome-launcher
+      - name: Remove its config
+        run: rm -f karma.conf.js
       - name: Commit the result
         run: |
           git config user.name "instinct-agent"
           git config user.email "agent@users.noreply.github.com"
-          printf '%s\n\n%s\n' "test(web): add the karma runner the specs already needed [skip ci]" "The angular.json test target and the spec files were in the repository with no runner installed, so ng test could not start. This adds the runner and its config; nothing in the application changes." > /tmp/msg
-          git add package.json package-lock.json karma.conf.js
+          printf '%s\n\n%s\n' "chore(test): drop the karma runner this project never used [skip ci]" "The test target is @angular/build:unit-test with the vitest runner. Karma and its config were added by mistake while chasing a failure that was actually the --browsers flag." > /tmp/msg
+          git add -A
           git commit -F /tmp/msg
           git push
