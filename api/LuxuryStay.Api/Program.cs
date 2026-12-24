@@ -31,6 +31,7 @@ builder.Services.AddProblemDetails(options =>
         ctx.ProblemDetails.Instance = ctx.HttpContext.Request.Path;
     };
 });
+builder.Services.AddSingleton<IStorageProbe>(_ => new NpgsqlStorageProbe(connectionString));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
@@ -82,6 +83,9 @@ builder.Services.AddHostedService<HoldSweeper>();
 
 var app = builder.Build();
 
+// First: every request gets an id, and every answer says what it was.
+app.UseRequestId();
+
 // Response headers every browser should see on every answer. These APIs return JSON, so the content
 // policy can be strict; Swagger UI is exempt because it needs its own scripts.
 app.Use(async (ctx, next) =>
@@ -128,11 +132,8 @@ if (serveSwagger)
 app.MapHotelsEndpoints();
 app.MapBookingsEndpoints();
 
-app.MapGet("/api/health", async (LuxuryStayDbContext db, CancellationToken ct) =>
-{
-    var hotels = await db.Hotels.CountAsync(ct);
-    return Results.Ok(new HealthDto("ok", "up", hotels, schema));
-}).WithTags("Health").WithName("Health");
+// /health and /api/health both ask the database, so a monitor sees a 503 when storage is gone.
+app.MapHealth(schema);
 
 app.MapGet("/", () => Results.Ok(new { name = "LuxuryStay API", status = "up" }));
 

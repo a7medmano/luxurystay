@@ -1,0 +1,28 @@
+name: API tests
+
+# Runs the API's own tests. The health check and the request id live here because they cannot be
+# proved from outside: /health answering 200 shows the service is up, not that it would ever say 503.
+# Both directions are covered below, and both were seen failing before they were seen passing.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+      - name: Restore
+        run: dotnet restore tests/LuxuryStay.Api.Tests/LuxuryStay.Api.Tests.csproj
+      - name: Test
+        run: dotnet test tests/LuxuryStay.Api.Tests/LuxuryStay.Api.Tests.csproj --no-restore --nologo --logger "console;verbosity=normal"
