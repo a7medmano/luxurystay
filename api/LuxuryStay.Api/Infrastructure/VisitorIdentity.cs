@@ -12,6 +12,7 @@ public static class VisitorIdentity
 {
     public const string CookieName = "ls_visitor";
     private const string ItemKey = "visitor.id";
+    private const string VerifiedKey = "visitor.verified";
     private static byte[]? key;
 
     public static void Configure(IConfiguration config, ILogger logger)
@@ -41,6 +42,10 @@ public static class VisitorIdentity
         app.Use(async (ctx, next) =>
         {
             var id = Read(ctx);
+            // Whether the caller presented a signed identity, or the server is issuing one now. The
+            // rate limit may only count an identity the caller carries; a freshly minted one belongs
+            // to this request alone and would give every anonymous call its own allowance.
+            ctx.Items[VerifiedKey] = id is not null;
             if (id is null)
             {
                 id = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
@@ -64,6 +69,13 @@ public static class VisitorIdentity
     }
 
     /// <summary>The verified identity for this request. Never null once the middleware has run.</summary>
+    /// <summary>
+    /// The identity this request presented in a signed cookie, or null when the server is issuing one
+    /// now. Safe to key a limit or an ownership check on.
+    /// </summary>
+    public static string? VerifiedVisitorId(this HttpContext ctx) =>
+        ctx.Items[VerifiedKey] is true ? ctx.Items[ItemKey] as string : null;
+
     public static string VisitorId(this HttpContext ctx) =>
         ctx.Items[ItemKey] as string ?? throw new InvalidOperationException("Visitor identity middleware did not run.");
 

@@ -1,6 +1,5 @@
 using System.Text.Json.Serialization;
 using LuxuryStay.Api.Contracts;
-using System.Threading.RateLimiting;
 using LuxuryStay.Api.Data;
 using LuxuryStay.Api.Endpoints;
 using LuxuryStay.Api.Infrastructure;
@@ -59,26 +58,9 @@ VisitorIdentity.Configure(builder.Configuration, LoggerFactory.Create(b => b.Add
 
 // A booking is a hold on real rooms, so it is the most expensive write in any of these apps. Five
 // attempts a minute from one caller is more than a person needs and far less than a script wants;
-// a refusal carries Retry-After and the same problem document as every other failure.
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.OnRejected = async (context, cancellationToken) =>
-    {
-        if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
-            context.HttpContext.Response.Headers.RetryAfter =
-                ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString(System.Globalization.CultureInfo.InvariantCulture);
-        await ErrorHandling.WriteProblem(context.HttpContext, StatusCodes.Status429TooManyRequests,
-            "Too many booking requests", "Too many booking requests from this address. Wait a moment and try again.");
-    };
-    options.AddPolicy("bookings", context => RateLimitPartition.GetFixedWindowLimiter(
-        CallerAddress.Of(context), _ => new FixedWindowRateLimiterOptions
-        {
-            PermitLimit = 5,
-            Window = TimeSpan.FromMinutes(1),
-            QueueLimit = 0
-        }));
-});
+// a refusal carries Retry-After and the same problem document as every other failure. The partition
+// is the signed visitor, with the caller's address as the fallback for a request without a cookie.
+builder.Services.AddCallerBookingLimits();
 builder.Services.AddHostedService<HoldSweeper>();
 
 var app = builder.Build();
