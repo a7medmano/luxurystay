@@ -20,6 +20,7 @@ public static class BookingsEndpoints
         var g = app.MapGroup("/api/bookings").WithTags("Bookings");
 
         g.MapPost("/", CreateAsync)
+            .RequireRateLimiting("bookings")
             .WithName("CreateBooking")
             .WithSummary("Hold rooms for a stay and return the reservation")
             .Produces<BookingDto>(StatusCodes.Status201Created)
@@ -40,6 +41,7 @@ public static class BookingsEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         g.MapPost("/{reference}/cancel", CancelAsync)
+            .RequireRateLimiting("bookings")
             .WithName("CancelBooking")
             .WithSummary("Cancel a reservation and release its rooms")
             .Produces<BookingDto>(StatusCodes.Status200OK)
@@ -47,6 +49,7 @@ public static class BookingsEndpoints
             .ProducesProblem(StatusCodes.Status409Conflict);
 
         g.MapDelete("/{reference}", CancelAsync)
+            .RequireRateLimiting("bookings")
             .WithName("DeleteBooking")
             .WithSummary("Cancel a reservation and release its rooms")
             .Produces<BookingDto>(StatusCodes.Status200OK)
