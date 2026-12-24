@@ -23,6 +23,6 @@ jobs:
         with:
           dotnet-version: "11.0.x"
       - name: Restore
-        run: dotnet restore LuxuryStay.Api.Tests/LuxuryStay.Api.Tests.csproj
+        run: dotnet restore tests/LuxuryStay.Api.Tests/LuxuryStay.Api.Tests.csproj
       - name: Test
-        run: dotnet test LuxuryStay.Api.Tests/LuxuryStay.Api.Tests.csproj --no-restore --nologo --logger "console;verbosity=normal"
+        run: dotnet test tests/LuxuryStay.Api.Tests/LuxuryStay.Api.Tests.csproj --no-restore --nologo --logger "console;verbosity=normal"
