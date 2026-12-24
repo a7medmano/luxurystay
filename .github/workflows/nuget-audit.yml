@@ -32,3 +32,9 @@ jobs:
           COUNT=$(grep -c "^[[:space:]]*> " audit.txt)
           echo "### Vulnerable packages: $COUNT" >> "$GITHUB_STEP_SUMMARY"
           echo "Vulnerable packages: $COUNT"
+          # The gate. A count above zero fails the job: an audit that cannot go red is a green badge
+          # over a hole, and the point of the record is that someone acts on it.
+          if [ "$COUNT" -gt 0 ]; then
+            echo "::error::$COUNT package(s) carry a known advisory"
+            exit 1
+          fi
