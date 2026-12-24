@@ -23,27 +23,35 @@ jobs:
         with:
           dotnet-version: "11.0.x"
       - name: Restore
-        run: dotnet restore api/LuxuryStay.Api/LuxuryStay.Api.csproj
+        run: for f in $(find . -name '*.csproj' -not -path '*/obj/*' | sort); do dotnet restore "$f"; done
       - name: List vulnerable packages
         run: |
           set +e
-          dotnet list api/LuxuryStay.Api/LuxuryStay.Api.csproj package --vulnerable --include-transitive > audit.txt 2>&1
-          RC=$?
-          cat audit.txt
-          # Three ways this job can be wrong, and all three fail it.
-          if [ "$RC" -ne 0 ]; then
-            echo "::error::the audit command itself failed (exit $RC)"
-            exit 1
-          fi
-          if ! grep -q "has no vulnerable packages\|has the following vulnerable packages" audit.txt; then
-            echo "::error::the output says neither that there are none nor that there are some - silence is not zero"
-            exit 1
-          fi
-          COUNT=$(grep -c "^[[:space:]]*> " audit.txt)
-          echo "### Vulnerable packages: $COUNT" >> "$GITHUB_STEP_SUMMARY"
-          echo "Vulnerable packages: $COUNT"
-          if [ "$COUNT" -gt 0 ]; then
-            echo "::error::$COUNT package(s) carry a known advisory"
+          TOTAL=0
+          for f in $(find . -name '*.csproj' -not -path '*/obj/*' | sort); do
+            echo "::group::$f"
+            dotnet list "$f" package --vulnerable --include-transitive > audit.txt 2>&1
+            RC=$?
+            cat audit.txt
+            echo "::endgroup::"
+            # Three ways this job can be wrong about one project, and all three fail it.
+            if [ "$RC" -ne 0 ]; then
+              echo "::error::$f: the audit command itself failed (exit $RC)"
+              exit 1
+            fi
+            if ! grep -q "has no vulnerable packages\|has the following vulnerable packages" audit.txt; then
+              echo "::error::$f: the output says neither that there are none nor that there are some - silence is not zero"
+              exit 1
+            fi
+            COUNT=$(grep -c "^[[:space:]]*> " audit.txt)
+            echo "Vulnerable packages in $f: $COUNT"
+            echo "- $f: $COUNT" >> "$GITHUB_STEP_SUMMARY"
+            TOTAL=$((TOTAL + COUNT))
+          done
+          echo "### Vulnerable packages: $TOTAL" >> "$GITHUB_STEP_SUMMARY"
+          echo "Vulnerable packages: $TOTAL"
+          if [ "$TOTAL" -gt 0 ]; then
+            echo "::error::$TOTAL package(s) carry a known advisory"
             exit 1
           fi
 

@@ -44,4 +44,3 @@ public record CreateBookingRequest(
     string HotelId, string RoomType, string CheckIn, string CheckOut, int Adults, int Rooms,
     string GuestName, string GuestEmail, string GuestPhone, string? Notes);
 
-public record HealthDto(string Status, string Database, int Hotels, string Schema);
