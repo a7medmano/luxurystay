@@ -28,12 +28,20 @@ jobs:
         run: |
           set +e
           dotnet list api/LuxuryStay.Api/LuxuryStay.Api.csproj package --vulnerable --include-transitive > audit.txt 2>&1
+          RC=$?
           cat audit.txt
+          # Three ways this job can be wrong, and all three fail it.
+          if [ "$RC" -ne 0 ]; then
+            echo "::error::the audit command itself failed (exit $RC)"
+            exit 1
+          fi
+          if ! grep -q "has no vulnerable packages\|has the following vulnerable packages" audit.txt; then
+            echo "::error::the output says neither that there are none nor that there are some - silence is not zero"
+            exit 1
+          fi
           COUNT=$(grep -c "^[[:space:]]*> " audit.txt)
           echo "### Vulnerable packages: $COUNT" >> "$GITHUB_STEP_SUMMARY"
           echo "Vulnerable packages: $COUNT"
-          # The gate. A count above zero fails the job: an audit that cannot go red is a green badge
-          # over a hole, and the point of the record is that someone acts on it.
           if [ "$COUNT" -gt 0 ]; then
             echo "::error::$COUNT package(s) carry a known advisory"
             exit 1
