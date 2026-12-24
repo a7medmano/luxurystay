@@ -1,0 +1,34 @@
+name: NuGet audit
+
+# Reports known vulnerabilities in the API's package graph, transitive ones included, and writes the
+# count into the run summary. A zero is a result: it is what makes the next audit mean something.
+# It exists because a package pin nobody checks is a claim, and the audit is what caught one before.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Vulnerable packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+      - name: Restore
+        run: dotnet restore api/LuxuryStay.Api/LuxuryStay.Api.csproj
+      - name: List vulnerable packages
+        run: |
+          set +e
+          dotnet list api/LuxuryStay.Api/LuxuryStay.Api.csproj package --vulnerable --include-transitive > audit.txt 2>&1
+          cat audit.txt
+          COUNT=$(grep -c "^[[:space:]]*> " audit.txt)
+          echo "### Vulnerable packages: $COUNT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Vulnerable packages: $COUNT"
