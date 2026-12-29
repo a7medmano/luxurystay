@@ -47,20 +47,16 @@ const check = (ok, label, detail) => {
 async function visit(browser, route, { blockStorage }) {
   const page = await browser.newPage();
   const errors = [];
-  const warnings = [];
   page.on('pageerror', e => errors.push(e.message.split('\n')[0].slice(0, 200)));
-  // Only the page's own failures fail this test. A request the server refused is the server's
-  // business, and a Content-Security-Policy refusal is a policy question about an asset (a map
-  // tile, a font), not the page dying - both are reported and neither fails the run.
+  // Only the page's own failures count. A request the server refused is the server's business -
+  // this test is about whether the page itself survives - so transport and CORS noise is skipped.
   const transport = /Failed to load resource|net::ERR|blocked by CORS policy|No 'Access-Control|HTTP failure response|\[object bi/;
-  // The policy wording can sit past the 200 characters kept for the report, so classify on the
-  // whole message and keep only the short line.
-  const policy = /Content Security Policy|violates the following|has been blocked/;
+  // A Content-Security-Policy refusal is a failure too: it means the page is missing something it
+  // asked for - a map tile, a font, a script. The wording can sit past the 200 characters kept for
+  // the report, so the whole message is what gets matched.
   page.on('console', m => {
     if (m.type() !== 'error' || transport.test(m.text())) return;
-    const full = m.text();
-    const line = full.slice(0, 200);
-    if (policy.test(full)) warnings.push(line); else errors.push(line);
+    errors.push(m.text().slice(0, 200));
   });
   if (blockStorage) await page.evaluateOnNewDocument(denyStorage);
 
@@ -79,7 +75,7 @@ async function visit(browser, route, { blockStorage }) {
   const tag = `${route.name}-${blockStorage ? 'storage-denied' : 'storage-ok'}`;
   await page.screenshot({ path: `${SHOTS}/${tag}.png`, fullPage: false });
   await page.close();
-  return { tag, seen, errors, warnings };
+  return { tag, seen, errors };
 }
 
 const browser = await puppeteer.launch({
@@ -90,12 +86,11 @@ const browser = await puppeteer.launch({
 
 for (const route of routes) {
   for (const blockStorage of [false, true]) {
-    const { tag, seen, errors, warnings } = await visit(browser, route, { blockStorage });
+    const { tag, seen, errors } = await visit(browser, route, { blockStorage });
     check(seen.rootChildren > 0, `${tag}: the app booted`, `${seen.rootChildren} root children`);
     check(route.heading.test(seen.h1), `${tag}: the page rendered its heading`, `h1="${seen.h1}"`);
     check(seen.skeletons === 0, `${tag}: nothing is left on a loading skeleton`, `${seen.skeletons} skeletons`);
     check(errors.length === 0, `${tag}: no uncaught error in the page`, errors.join(' | '));
-    for (const w of warnings) console.log(`warn  ${tag}: blocked by policy - ${w.slice(0, 120)}`);
   }
 }
 
