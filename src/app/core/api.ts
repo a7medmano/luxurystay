@@ -15,14 +15,34 @@ export function apiBase(): string {
 }
 
 /** The browser's own id, so "My trips" works without an account. */
+const GUEST_KEY = 'ls_guest';
+
+/**
+ * The token for this page when the browser will not store one.
+ *
+ * Reading or writing localStorage throws in a browser that denies storage - Safari with cookies
+ * blocked, a page inside a sandboxed frame, some privacy modes. An unguarded read here threw while
+ * the trips page was still building itself, so the page could never load its list and "Try again"
+ * failed the same way every time. Storage is an optimisation for the next visit, never a
+ * requirement for this one.
+ */
+let pageToken: string | null = null;
+
+function storedGuestToken(): string | null {
+  try { return localStorage.getItem(GUEST_KEY); } catch { return null; }
+}
+
+function rememberGuestToken(token: string): void {
+  try { localStorage.setItem(GUEST_KEY, token); } catch { /* denied storage: the token lasts as long as this page */ }
+}
+
 export function guestToken(): string {
-  const key = 'ls_guest';
-  let token = localStorage.getItem(key);
-  if (!token) {
-    token = (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/-/g, '').slice(0, 24);
-    localStorage.setItem(key, token);
-  }
-  return token;
+  const stored = storedGuestToken();
+  if (stored) return stored;
+  if (pageToken) return pageToken;
+  pageToken = (crypto.randomUUID?.() ?? Math.random().toString(36).slice(2) + Date.now().toString(36)).replace(/-/g, '').slice(0, 24);
+  rememberGuestToken(pageToken);
+  return pageToken;
 }
 
 export class ApiError extends Error {
