@@ -103,6 +103,8 @@ public class LuxuryStayDbContext(DbContextOptions<LuxuryStayDbContext> options) 
             e.Property(x => x.Total).HasPrecision(10, 2);
             e.HasIndex(x => x.Reference).IsUnique();
             e.HasIndex(x => x.GuestToken);
+            // The hold sweeper asks for the held bookings whose deadline has passed, every minute.
+            e.HasIndex(x => new { x.Status, x.HoldExpiresAt });
             e.HasOne(x => x.Hotel).WithMany(h => h.Bookings).HasForeignKey(x => x.HotelId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(x => x.RoomType).WithMany().HasForeignKey(x => x.RoomTypeId).OnDelete(DeleteBehavior.Restrict);
         });
