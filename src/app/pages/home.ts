@@ -95,7 +95,7 @@ const CREDITS = [
     <div class="dests">
       @for (d of dests; track d.name) {
         <a class="dest" routerLink="/hotels" [queryParams]="{city: d.name, in: dates.checkIn, out: dates.checkOut, adults: 2, rooms: 1}">
-          <img [src]="'img/dest/' + d.slug + '.webp'" [alt]="d.name + ' city view'" width="900" height="675">
+          <img [src]="'img/dest/' + d.slug + '.webp'" [alt]="d.name + ' city view'" width="900" height="675" loading="lazy" decoding="async">
           <div class="dshade"></div>
           <div class="dtext"><b>{{ d.name }}</b><small>{{ d.note }}</small></div>
         </a>
